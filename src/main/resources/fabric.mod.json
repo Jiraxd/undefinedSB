@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "undefinedsb",
+	"version": "${version}",
+	"name": "undefinedSB",
+	"description": "A lightweight Hypixel SkyBlock utility mod template with server detection, location tracking and a HUD.",
+	"authors": [
+		"undefinedSB contributors"
+	],
+	"icon": "assets/undefinedsb/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"dev.undefinedsb.UndefinedSB"
+		],
+		"client": [
+			"dev.undefinedsb.client.UndefinedSBClient"
+		]
+	},
+	"mixins": [
+		"undefinedsb.mixins.json",
+		{
+			"config": "undefinedsb.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*",
+		"oneconfig": ">=${oneconfig_version}"
+	}
+}
