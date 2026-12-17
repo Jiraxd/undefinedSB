@@ -1,0 +1,1687 @@
+{
+  "schemaVersion": 1,
+  "drops": [
+    {
+      "id": "TIKI_MASK",
+      "name": "Tiki Mask",
+      "aliases": [
+        "Tiki Mask"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "TIKI_MASK",
+      "value": 104859998
+    },
+    {
+      "id": "PRINCE_CROWN_JEWEL",
+      "name": "Prince's Crown Jewel",
+      "aliases": [
+        "Prince's Crown Jewel",
+        "Prince Crown Jewel"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "PRINCE_CROWN_JEWEL",
+      "value": 89179999
+    },
+    {
+      "id": "TITANOBOA_SHED",
+      "name": "Titanoboa Shed",
+      "aliases": [
+        "Titanoboa Shed"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "TITANOBOA_SHED",
+      "value": 45000003
+    },
+    {
+      "id": "RADIOACTIVE_VIAL",
+      "name": "Radioactive Vial",
+      "aliases": [
+        "Radioactive Vial"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "RADIOACTIVE_VIAL",
+      "value": 13791387
+    },
+    {
+      "id": "POCKET_SIZED_IGLOO",
+      "name": "Pocket-sized Igloo",
+      "aliases": [
+        "Pocket-sized Igloo"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "POCKET_SIZED_IGLOO",
+      "value": 6050001
+    },
+    {
+      "id": "PET_BABY_YETI",
+      "name": "Baby Yeti Pet",
+      "aliases": [
+        "Baby Yeti Pet",
+        "Baby Yeti"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "PET_BABY_YETI",
+      "value": 980000
+    },
+    {
+      "id": "PET_SQUID",
+      "name": "Squid Pet",
+      "aliases": [
+        "Squid Pet",
+        "Squid"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "PET_SQUID",
+      "value": 49000
+    },
+    {
+      "id": "DIVAN_ALLOY",
+      "name": "Divan's Alloy",
+      "aliases": [
+        "Divan's Alloy"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DIVAN_ALLOY",
+      "value": 1666000000
+    },
+    {
+      "id": "DIVAN_FRAGMENT",
+      "name": "Divan Fragment",
+      "aliases": [
+        "Divan Fragment"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DIVAN_FRAGMENT",
+      "value": 474466
+    },
+    {
+      "id": "PLASMA",
+      "name": "Plasma",
+      "aliases": [
+        "Plasma"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "PLASMA",
+      "value": 290074
+    },
+    {
+      "id": "BEJEWELED_HANDLE",
+      "name": "Bejeweled Handle",
+      "aliases": [
+        "Bejeweled Handle"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "BEJEWELED_HANDLE",
+      "value": 269671
+    },
+    {
+      "id": "SUSPICIOUS_SCRAP",
+      "name": "Suspicious Scrap",
+      "aliases": [
+        "Suspicious Scrap"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "SUSPICIOUS_SCRAP",
+      "value": 121170
+    },
+    {
+      "id": "SORROW",
+      "name": "Sorrow",
+      "aliases": [
+        "Sorrow"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "SORROW",
+      "value": 111396
+    },
+    {
+      "id": "MOONGLADE_JEWEL",
+      "name": "Moonglade Jewel",
+      "aliases": [
+        "Moonglade Jewel"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "MOONGLADE_JEWEL",
+      "value": 107032
+    },
+    {
+      "id": "REFINED_MINERAL",
+      "name": "Refined Mineral",
+      "aliases": [
+        "Refined Mineral"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "REFINED_MINERAL",
+      "value": 97007
+    },
+    {
+      "id": "GLACITE_JEWEL",
+      "name": "Glacite Jewel",
+      "aliases": [
+        "Glacite Jewel"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "GLACITE_JEWEL",
+      "value": 80207
+    },
+    {
+      "id": "RAY_OF_HELIOS",
+      "name": "Ray of Helios",
+      "aliases": [
+        "Ray of Helios"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "RAY_OF_HELIOS",
+      "value": 1175020000
+    },
+    {
+      "id": "DYE_WILD_STRAWBERRY",
+      "name": "Wild Strawberry Dye",
+      "aliases": [
+        "Wild Strawberry Dye"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "DYE_WILD_STRAWBERRY",
+      "value": 130340000
+    },
+    {
+      "id": "BURROWING_SPORES",
+      "name": "Burrowing Spores",
+      "aliases": [
+        "Burrowing Spores"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "BURROWING_SPORES",
+      "value": 2105872
+    },
+    {
+      "id": "RAREFINDER_GARDEN_CHIP",
+      "name": "Rarefinder Chip",
+      "aliases": [
+        "Rarefinder Chip"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "RAREFINDER_GARDEN_CHIP",
+      "value": 988785
+    },
+    {
+      "id": "HELIANTHUS",
+      "name": "Helianthus",
+      "aliases": [
+        "Helianthus"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "HELIANTHUS",
+      "value": 493101
+    },
+    {
+      "id": "CANE_KNOT",
+      "name": "Cane Knot",
+      "aliases": [
+        "Cane Knot"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "CANE_KNOT",
+      "value": 312614
+    },
+    {
+      "id": "CARROT_ZEST",
+      "name": "Carrot Zest",
+      "aliases": [
+        "Carrot Zest"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "CARROT_ZEST",
+      "value": 250046
+    },
+    {
+      "id": "FERMENTO",
+      "name": "Fermento",
+      "aliases": [
+        "Fermento"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "FERMENTO",
+      "value": 245713
+    },
+    {
+      "id": "PET_SLUG",
+      "name": "Slug Pet",
+      "aliases": [
+        "Slug Pet",
+        "Slug"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "PET_SLUG",
+      "value": 245000
+    },
+    {
+      "id": "OVERCLOCKER_3000",
+      "name": "Overclocker 3000",
+      "aliases": [
+        "Overclocker 3000"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "OVERCLOCKER_3000",
+      "value": 243000
+    },
+    {
+      "id": "CRYSTALIZED_MOONLIGHT",
+      "name": "Crystalized Moonlight",
+      "aliases": [
+        "Crystalized Moonlight"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "CRYSTALIZED_MOONLIGHT",
+      "value": 180013
+    },
+    {
+      "id": "DESIGNER_COFFEE_BEANS",
+      "name": "Designer Coffee Beans",
+      "aliases": [
+        "Designer Coffee Beans"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "DESIGNER_COFFEE_BEANS",
+      "value": 178277
+    },
+    {
+      "id": "BOTROOT",
+      "name": "Botroot",
+      "aliases": [
+        "Botroot"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "BOTROOT",
+      "value": 119989
+    },
+    {
+      "id": "MELON_JUICE",
+      "name": "Melon Juice",
+      "aliases": [
+        "Melon Juice"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "MELON_JUICE",
+      "value": 117850
+    },
+    {
+      "id": "CACTUS_FLOWER",
+      "name": "Cactus Flower",
+      "aliases": [
+        "Cactus Flower"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "CACTUS_FLOWER",
+      "value": 117758
+    },
+    {
+      "id": "FLORAL_GELATIN",
+      "name": "Floral Gelatin",
+      "aliases": [
+        "Floral Gelatin"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "FLORAL_GELATIN",
+      "value": 104822
+    },
+    {
+      "id": "VINYL_CRICKET_CHOIR",
+      "name": "Cricket Choir Vinyl",
+      "aliases": [
+        "Cricket Choir Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_CRICKET_CHOIR",
+      "value": 97020
+    },
+    {
+      "id": "VINYL_BEETLE",
+      "name": "Not Just a Pest Vinyl",
+      "aliases": [
+        "Not Just a Pest Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_BEETLE",
+      "value": 97020
+    },
+    {
+      "id": "VINYL_IMAGINE_DRAGONFLIES",
+      "name": "Imagine Dragonflies Vinyl",
+      "aliases": [
+        "Imagine Dragonflies Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_IMAGINE_DRAGONFLIES",
+      "value": 95060
+    },
+    {
+      "id": "SALTED_SUNFLOWER_SEEDS",
+      "name": "Salted Sunflower Seeds",
+      "aliases": [
+        "Salted Sunflower Seeds"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "SALTED_SUNFLOWER_SEEDS",
+      "value": 94402
+    },
+    {
+      "id": "VINYL_FIREFLY",
+      "name": "Firefly in the Hole Vinyl",
+      "aliases": [
+        "Firefly in the Hole Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_FIREFLY",
+      "value": 92120
+    },
+    {
+      "id": "VINYL_CICADA_SYMPHONY",
+      "name": "Cicada Symphony Vinyl",
+      "aliases": [
+        "Cicada Symphony Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_CICADA_SYMPHONY",
+      "value": 88200
+    },
+    {
+      "id": "VINYL_EARTHWORM_ENSEMBLE",
+      "name": "Earthworm Ensemble Vinyl",
+      "aliases": [
+        "Earthworm Ensemble Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_EARTHWORM_ENSEMBLE",
+      "value": 88198
+    },
+    {
+      "id": "VINYL_PRAY_FOR_ME",
+      "name": "Pray For Me Vinyl",
+      "aliases": [
+        "Pray For Me Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_PRAY_FOR_ME",
+      "value": 87220
+    },
+    {
+      "id": "VINYL_PRETTY_FLY",
+      "name": "Pretty Fly Vinyl",
+      "aliases": [
+        "Pretty Fly Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_PRETTY_FLY",
+      "value": 87220
+    },
+    {
+      "id": "VINYL_RODENT_REVOLUTION",
+      "name": "Rodent Revolution Vinyl",
+      "aliases": [
+        "Rodent Revolution Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_RODENT_REVOLUTION",
+      "value": 81340
+    },
+    {
+      "id": "SQUASH",
+      "name": "Squash",
+      "aliases": [
+        "Squash"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "SQUASH",
+      "value": 78808
+    },
+    {
+      "id": "VINYL_BUZZIN_BEATS",
+      "name": "Buzzin' Beats Vinyl",
+      "aliases": [
+        "Buzzin' Beats Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_BUZZIN_BEATS",
+      "value": 68600
+    },
+    {
+      "id": "CORNUCOPIA",
+      "name": "Cornucopia",
+      "aliases": [
+        "Cornucopia"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "CORNUCOPIA",
+      "value": 65410
+    },
+    {
+      "id": "VINYL_DYNAMITES",
+      "name": "DynaMITES Vinyl",
+      "aliases": [
+        "DynaMITES Vinyl"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "VINYL_DYNAMITES",
+      "value": 62719
+    },
+    {
+      "id": "AGGOURDIAN",
+      "name": "Aggourdian",
+      "aliases": [
+        "Aggourdian"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "AGGOURDIAN",
+      "value": 60000
+    },
+    {
+      "id": "FEASTFUNGUS",
+      "name": "Feastfungus",
+      "aliases": [
+        "Feastfungus"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "FEASTFUNGUS",
+      "value": 48888
+    },
+    {
+      "id": "MUTANT_NETHER_STALK",
+      "name": "Mutant Nether Wart",
+      "aliases": [
+        "Mutant Nether Wart"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "MUTANT_NETHER_STALK",
+      "value": 37714
+    },
+    {
+      "id": "CROPIE",
+      "name": "Cropie",
+      "aliases": [
+        "Cropie"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "CROPIE",
+      "value": 24088
+    },
+    {
+      "id": "ETHEREAL_VINE",
+      "name": "Ethereal Vine",
+      "aliases": [
+        "Ethereal Vine"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "ETHEREAL_VINE",
+      "value": 18214
+    },
+    {
+      "id": "WARTY",
+      "name": "Warty",
+      "aliases": [
+        "Warty"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "WARTY",
+      "value": 8778
+    },
+    {
+      "id": "DEEPFRIES",
+      "name": "Deepfries",
+      "aliases": [
+        "Deepfries"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "DEEPFRIES",
+      "value": 1001
+    },
+    {
+      "id": "PRIMORDIAL_EYE",
+      "name": "Primordial Eye",
+      "aliases": [
+        "Primordial Eye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "PRIMORDIAL_EYE",
+      "value": 137199998
+    },
+    {
+      "id": "JUDGEMENT_CORE",
+      "name": "Judgement Core",
+      "aliases": [
+        "Judgement Core"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "JUDGEMENT_CORE",
+      "value": 102900000
+    },
+    {
+      "id": "WARDEN_HEART",
+      "name": "Warden Heart",
+      "aliases": [
+        "Warden Heart"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "WARDEN_HEART",
+      "value": 46060000
+    },
+    {
+      "id": "HIGH_CLASS_ARCHFIEND_DICE",
+      "name": "High Class Archfiend Dice",
+      "aliases": [
+        "High Class Archfiend Dice"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "HIGH_CLASS_ARCHFIEND_DICE",
+      "value": 28273000
+    },
+    {
+      "id": "ULTIMATE_CHIMERA;1",
+      "name": "Enchanted Book (Chimera I)",
+      "aliases": [
+        "Enchanted Book (Chimera I)",
+        "Chimera I"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "ENCHANTMENT_ULTIMATE_CHIMERA_1",
+      "value": 21000005
+    },
+    {
+      "id": "BRAIDED_GRIFFIN_FEATHER",
+      "name": "Braided Griffin Feather",
+      "aliases": [
+        "Braided Griffin Feather"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "BRAIDED_GRIFFIN_FEATHER",
+      "value": 20133502
+    },
+    {
+      "id": "MANTI_CORE",
+      "name": "Manti-core",
+      "aliases": [
+        "Manti-core"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "MANTI_CORE",
+      "value": 16562000
+    },
+    {
+      "id": "SHRIVELED_WASP",
+      "name": "Shriveled Wasp",
+      "aliases": [
+        "Shriveled Wasp"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SHRIVELED_WASP",
+      "value": 13720000
+    },
+    {
+      "id": "ENDSTONE_IDOL",
+      "name": "End Stone Idol",
+      "aliases": [
+        "End Stone Idol"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "ENDSTONE_IDOL",
+      "value": 11988867
+    },
+    {
+      "id": "SHIMMERING_WOOL",
+      "name": "Shimmering Wool",
+      "aliases": [
+        "Shimmering Wool"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SHIMMERING_WOOL",
+      "value": 10192000
+    },
+    {
+      "id": "MINOS_RELIC",
+      "name": "Minos Relic",
+      "aliases": [
+        "Minos Relic"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "MINOS_RELIC",
+      "value": 8819998
+    },
+    {
+      "id": "SEVERED_HAND",
+      "name": "Severed Hand",
+      "aliases": [
+        "Severed Hand"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SEVERED_HAND",
+      "value": 7611704
+    },
+    {
+      "id": "SCYTHE_BLADE",
+      "name": "Scythe Blade",
+      "aliases": [
+        "Scythe Blade"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SCYTHE_BLADE",
+      "value": 6076000
+    },
+    {
+      "id": "DIGESTED_MOSQUITO",
+      "name": "Digested Mosquito",
+      "aliases": [
+        "Digested Mosquito"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DIGESTED_MOSQUITO",
+      "value": 5644799
+    },
+    {
+      "id": "SHARD_OF_THE_SHREDDED",
+      "name": "Shredded Sinew",
+      "aliases": [
+        "Shredded Sinew"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SHARD_OF_THE_SHREDDED",
+      "value": 5390000
+    },
+    {
+      "id": "FATEFUL_STINGER",
+      "name": "Fateful Stinger",
+      "aliases": [
+        "Fateful Stinger"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "FATEFUL_STINGER",
+      "value": 4371595
+    },
+    {
+      "id": "OVERFLUX_CAPACITOR",
+      "name": "Overflux Capacitor",
+      "aliases": [
+        "Overflux Capacitor"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "OVERFLUX_CAPACITOR",
+      "value": 2744000
+    },
+    {
+      "id": "ENSNARED_SNAIL",
+      "name": "Ensnared Snail",
+      "aliases": [
+        "Ensnared Snail"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "ENSNARED_SNAIL",
+      "value": 1101913
+    },
+    {
+      "id": "RED_CLAW_EGG",
+      "name": "Red Claw Egg",
+      "aliases": [
+        "Red Claw Egg"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "RED_CLAW_EGG",
+      "value": 343000
+    },
+    {
+      "id": "PET_BAL",
+      "name": "Bal Pet",
+      "aliases": [
+        "Bal Pet",
+        "Bal"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "PET_BAL",
+      "value": 181300
+    },
+    {
+      "id": "SINFUL_DICE",
+      "name": "Sinful Dice",
+      "aliases": [
+        "Sinful Dice"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SINFUL_DICE",
+      "value": 143080
+    },
+    {
+      "id": "GRIFFIN_FEATHER",
+      "name": "Griffin Feather",
+      "aliases": [
+        "Griffin Feather"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "GRIFFIN_FEATHER",
+      "value": 110001
+    },
+    {
+      "id": "POCKET_ESPRESSO_MACHINE",
+      "name": "Pocket Espresso Machine",
+      "aliases": [
+        "Pocket Espresso Machine"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "POCKET_ESPRESSO_MACHINE",
+      "value": 97020
+    },
+    {
+      "id": "REVENANT_VISCERA",
+      "name": "Revenant Viscera",
+      "aliases": [
+        "Revenant Viscera"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "REVENANT_VISCERA",
+      "value": 36001
+    },
+    {
+      "id": "MYTHOS_FRAGMENT",
+      "name": "Mythos Fragment",
+      "aliases": [
+        "Mythos Fragment"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "MYTHOS_FRAGMENT",
+      "value": 20407
+    },
+    {
+      "id": "BLAZE_ROD_DISTILLATE",
+      "name": "Blaze Rod Distillate",
+      "aliases": [
+        "Blaze Rod Distillate"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "BLAZE_ROD_DISTILLATE",
+      "value": 18002
+    },
+    {
+      "id": "REVENANT_CATALYST",
+      "name": "Revenant Catalyst",
+      "aliases": [
+        "Revenant Catalyst"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "REVENANT_CATALYST",
+      "value": 8003
+    },
+    {
+      "id": "NULL_ATOM",
+      "name": "Null Atom",
+      "aliases": [
+        "Null Atom"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "NULL_ATOM",
+      "value": 5824
+    },
+    {
+      "id": "TRANSMISSION_TUNER",
+      "name": "Transmission Tuner",
+      "aliases": [
+        "Transmission Tuner"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "TRANSMISSION_TUNER",
+      "value": 4040
+    },
+    {
+      "id": "HAZMAT_ENDERMAN",
+      "name": "Hazmat Enderman",
+      "aliases": [
+        "Hazmat Enderman"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "HAZMAT_ENDERMAN",
+      "value": 3436
+    },
+    {
+      "id": "GLOWSTONE_DUST_DISTILLATE",
+      "name": "Glowstone Distillate",
+      "aliases": [
+        "Glowstone Distillate"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "GLOWSTONE_DUST_DISTILLATE",
+      "value": 3035
+    },
+    {
+      "id": "TOXIC_ARROW_POISON",
+      "name": "Toxic Arrow Poison",
+      "aliases": [
+        "Toxic Arrow Poison"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "TOXIC_ARROW_POISON",
+      "value": 2456
+    },
+    {
+      "id": "MAGMA_CREAM_DISTILLATE",
+      "name": "Magma Cream Distillate",
+      "aliases": [
+        "Magma Cream Distillate"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "MAGMA_CREAM_DISTILLATE",
+      "value": 2005
+    },
+    {
+      "id": "UNDEAD_CATALYST",
+      "name": "Undead Catalyst",
+      "aliases": [
+        "Undead Catalyst"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "UNDEAD_CATALYST",
+      "value": 1986
+    },
+    {
+      "id": "NECRON_HANDLE",
+      "name": "Necron's Handle",
+      "aliases": [
+        "Necron's Handle"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "NECRON_HANDLE",
+      "value": 427770000
+    },
+    {
+      "id": "KUUDRAS_HEART",
+      "name": "Kuudra's Heart",
+      "aliases": [
+        "Kuudra's Heart"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "KUUDRAS_HEART",
+      "value": 185220000
+    },
+    {
+      "id": "SHADOW_WARP_SCROLL",
+      "name": "Shadow Warp",
+      "aliases": [
+        "Shadow Warp"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SHADOW_WARP_SCROLL",
+      "value": 178237812
+    },
+    {
+      "id": "WITHER_SHIELD_SCROLL",
+      "name": "Wither Shield",
+      "aliases": [
+        "Wither Shield"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "WITHER_SHIELD_SCROLL",
+      "value": 168355035
+    },
+    {
+      "id": "IMPLOSION_SCROLL",
+      "name": "Implosion",
+      "aliases": [
+        "Implosion"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "IMPLOSION_SCROLL",
+      "value": 162569674
+    },
+    {
+      "id": "KUUDRAS_LUNG",
+      "name": "Kuudra's Lung",
+      "aliases": [
+        "Kuudra's Lung"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "KUUDRAS_LUNG",
+      "value": 86239999
+    },
+    {
+      "id": "GIANTS_SWORD",
+      "name": "Giant's Sword",
+      "aliases": [
+        "Giant's Sword"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "GIANTS_SWORD",
+      "value": 49000000
+    },
+    {
+      "id": "KUUDRAS_KIDNEY",
+      "name": "Kuudra's Kidney",
+      "aliases": [
+        "Kuudra's Kidney"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "KUUDRAS_KIDNEY",
+      "value": 28580940
+    },
+    {
+      "id": "SHADOW_FURY",
+      "name": "Shadow Fury",
+      "aliases": [
+        "Shadow Fury"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SHADOW_FURY",
+      "value": 15679999
+    },
+    {
+      "id": "RECOMBOBULATOR_3000",
+      "name": "Recombobulator 3000",
+      "aliases": [
+        "Recombobulator 3000"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "RECOMBOBULATOR_3000",
+      "value": 10831751
+    },
+    {
+      "id": "LAST_BREATH",
+      "name": "Last Breath",
+      "aliases": [
+        "Last Breath"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "LAST_BREATH",
+      "value": 5880000
+    },
+    {
+      "id": "LIVID_DAGGER",
+      "name": "Livid Dagger",
+      "aliases": [
+        "Livid Dagger"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "LIVID_DAGGER",
+      "value": 5880000
+    },
+    {
+      "id": "ICE_SPRAY_WAND",
+      "name": "Ice Spray Wand",
+      "aliases": [
+        "Ice Spray Wand"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "ICE_SPRAY_WAND",
+      "value": 5488000
+    },
+    {
+      "id": "BONZO_STAFF",
+      "name": "Bonzo's Staff",
+      "aliases": [
+        "Bonzo's Staff"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "BONZO_STAFF",
+      "value": 3233999
+    },
+    {
+      "id": "FLOWER_OF_TRUTH",
+      "name": "Flower of Truth",
+      "aliases": [
+        "Flower of Truth"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "FLOWER_OF_TRUTH",
+      "value": 2940000
+    },
+    {
+      "id": "KUUDRA_TENTACLE",
+      "name": "Kuudra Tentacle",
+      "aliases": [
+        "Kuudra Tentacle"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "KUUDRA_TENTACLE",
+      "value": 2850007
+    },
+    {
+      "id": "SPIRIT_SWORD",
+      "name": "Spirit Sword",
+      "aliases": [
+        "Spirit Sword"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SPIRIT_SWORD",
+      "value": 2646000
+    },
+    {
+      "id": "FUMING_POTATO_BOOK",
+      "name": "Fuming Potato Book",
+      "aliases": [
+        "Fuming Potato Book"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "FUMING_POTATO_BOOK",
+      "value": 1608129
+    },
+    {
+      "id": "SCARF_STUDIES",
+      "name": "Scarf's Studies",
+      "aliases": [
+        "Scarf's Studies"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SCARF_STUDIES",
+      "value": 1197778
+    },
+    {
+      "id": "KUUDRA_MANDIBLE",
+      "name": "Kuudra Mandible",
+      "aliases": [
+        "Kuudra Mandible"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "KUUDRA_MANDIBLE",
+      "value": 500006
+    },
+    {
+      "id": "RED_SCARF",
+      "name": "Red Scarf",
+      "aliases": [
+        "Red Scarf"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "RED_SCARF",
+      "value": 494608
+    },
+    {
+      "id": "WHEEL_OF_FATE",
+      "name": "Wheel of Fate",
+      "aliases": [
+        "Wheel of Fate"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "WHEEL_OF_FATE",
+      "value": 196000
+    },
+    {
+      "id": "NECROMANCER_BROOCH",
+      "name": "Necromancer's Brooch",
+      "aliases": [
+        "Necromancer's Brooch"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "NECROMANCER_BROOCH",
+      "value": 12594
+    },
+    {
+      "id": "KUUDRA_TEETH",
+      "name": "Kuudra Teeth",
+      "aliases": [
+        "Kuudra Teeth"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "KUUDRA_TEETH",
+      "value": 7176
+    },
+    {
+      "id": "SHARD_MOLTHORN",
+      "name": "Molthorn Shard",
+      "aliases": [
+        "Molthorn Shard",
+        "Molthorn",
+        "Almighty Echo"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_MOLTHORN",
+      "value": 9089801
+    },
+    {
+      "id": "SHARD_BITBUG",
+      "name": "Bitbug Shard",
+      "aliases": [
+        "Bitbug Shard",
+        "Bitbug",
+        "Cookie Eater"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_BITBUG",
+      "value": 4800000
+    },
+    {
+      "id": "SHARD_PACKMASTER",
+      "name": "Packmaster Shard",
+      "aliases": [
+        "Packmaster Shard",
+        "Packmaster",
+        "Fragment Extract"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_PACKMASTER",
+      "value": 3814697
+    },
+    {
+      "id": "SHARD_JORMUNG",
+      "name": "Jormung Shard",
+      "aliases": [
+        "Jormung Shard",
+        "Jormung",
+        "Unlimited Power"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_JORMUNG",
+      "value": 2039115
+    },
+    {
+      "id": "SHARD_ETHERDRAKE",
+      "name": "Etherdrake Shard",
+      "aliases": [
+        "Etherdrake Shard",
+        "Etherdrake",
+        "Unlimited Energy"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_ETHERDRAKE",
+      "value": 1589737
+    },
+    {
+      "id": "SHARD_STARBORN",
+      "name": "Starborn Shard",
+      "aliases": [
+        "Starborn Shard",
+        "Starborn",
+        "Echo of Elemental"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_STARBORN",
+      "value": 1582755
+    },
+    {
+      "id": "SHARD_PARAGON",
+      "name": "Paragon Shard",
+      "aliases": [
+        "Paragon Shard",
+        "Paragon",
+        "Slayer Discount"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_PARAGON",
+      "value": 1001664
+    },
+    {
+      "id": "SHARD_QUEEN_SNAKE",
+      "name": "Queen Snake Shard",
+      "aliases": [
+        "Queen Snake Shard",
+        "Queen Snake",
+        "Queenly Echo"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_QUEEN_SNAKE",
+      "value": 1000002
+    },
+    {
+      "id": "SHARD_COCOALEECH",
+      "name": "Cocoaleech Shard",
+      "aliases": [
+        "Cocoaleech Shard",
+        "Cocoaleech",
+        "Groovy Radar"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_COCOALEECH",
+      "value": 872768
+    },
+    {
+      "id": "SHARD_WOLVERINE",
+      "name": "Wolverine Shard",
+      "aliases": [
+        "Wolverine Shard",
+        "Wolverine",
+        "Slayer Progress"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_WOLVERINE",
+      "value": 843759
+    },
+    {
+      "id": "SHARD_MIMIC",
+      "name": "Mimic Shard",
+      "aliases": [
+        "Mimic Shard",
+        "Mimic",
+        "Faker"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_MIMIC",
+      "value": 820131
+    },
+    {
+      "id": "SHARD_HIDEONBOX",
+      "name": "Hideonbox Shard",
+      "aliases": [
+        "Hideonbox Shard",
+        "Hideonbox",
+        "Tuning Box"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_HIDEONBOX",
+      "value": 756545
+    },
+    {
+      "id": "SHARD_GECKO",
+      "name": "Gecko Shard",
+      "aliases": [
+        "Gecko Shard",
+        "Gecko",
+        "Echo of Sharpening"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_GECKO",
+      "value": 700000
+    },
+    {
+      "id": "SHARD_RABBIT_GODFATHER",
+      "name": "Rabbit Godfather Shard",
+      "aliases": [
+        "Rabbit Godfather Shard",
+        "Rabbit Godfather",
+        "Egg Finder"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_RABBIT_GODFATHER",
+      "value": 683218
+    },
+    {
+      "id": "SHARD_DAEMON",
+      "name": "Daemon Shard",
+      "aliases": [
+        "Daemon Shard",
+        "Daemon",
+        "Pity"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_DAEMON",
+      "value": 674143
+    },
+    {
+      "id": "SHARD_POWER_DRAGON",
+      "name": "Power Dragon Shard",
+      "aliases": [
+        "Power Dragon Shard",
+        "Power Dragon",
+        "Elite"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_POWER_DRAGON",
+      "value": 641756
+    },
+    {
+      "id": "SHARD_IGUANA",
+      "name": "Iguana Shard",
+      "aliases": [
+        "Iguana Shard",
+        "Iguana",
+        "Echo of Atomized"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_IGUANA",
+      "value": 618820
+    },
+    {
+      "id": "SHARD_CHAMELEON",
+      "name": "Chameleon Shard",
+      "aliases": [
+        "Chameleon Shard",
+        "Chameleon",
+        "Reptiloid"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_CHAMELEON",
+      "value": 600001
+    },
+    {
+      "id": "SHARD_BONZO",
+      "name": "Bonzo Shard",
+      "aliases": [
+        "Bonzo Shard",
+        "Bonzo",
+        "Catacombs Explorer"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_BONZO",
+      "value": 594002
+    },
+    {
+      "id": "SHARD_KOMODO_DRAGON",
+      "name": "Komodo Dragon Shard",
+      "aliases": [
+        "Komodo Dragon Shard",
+        "Komodo Dragon",
+        "Echo of Essence"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_KOMODO_DRAGON",
+      "value": 576140
+    },
+    {
+      "id": "SHARD_RABBIT_NEIGHBOR",
+      "name": "Rabbit Neighbor Shard",
+      "aliases": [
+        "Rabbit Neighbor Shard",
+        "Rabbit Neighbor",
+        "Mythic Rabbit Luck"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_RABBIT_NEIGHBOR",
+      "value": 547150
+    },
+    {
+      "id": "SHARD_QUEEN_BEE",
+      "name": "Queen Bee Shard",
+      "aliases": [
+        "Queen Bee Shard",
+        "Queen Bee",
+        "Honey Refill"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_QUEEN_BEE",
+      "value": 501802
+    },
+    {
+      "id": "SHARD_ANANKE",
+      "name": "Ananke Shard",
+      "aliases": [
+        "Ananke Shard",
+        "Ananke",
+        "Wings of Destiny"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_ANANKE",
+      "value": 500005
+    },
+    {
+      "id": "SHARD_BADGER",
+      "name": "Badger Shard",
+      "aliases": [
+        "Badger Shard",
+        "Badger",
+        "Battle Tracker"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_BADGER",
+      "value": 495000
+    },
+    {
+      "id": "SHARD_BLACK_WIDOW",
+      "name": "Black Widow Shard",
+      "aliases": [
+        "Black Widow Shard",
+        "Black Widow",
+        "Arthropod Fortune"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_BLACK_WIDOW",
+      "value": 493351
+    },
+    {
+      "id": "SHARD_VULTURE",
+      "name": "Vulture Shard",
+      "aliases": [
+        "Vulture Shard",
+        "Vulture",
+        "Helix Sharpening"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_VULTURE",
+      "value": 485112
+    },
+    {
+      "id": "SHARD_GALAXY_FISH",
+      "name": "Galaxy Fish Shard",
+      "aliases": [
+        "Galaxy Fish Shard",
+        "Galaxy Fish",
+        "Ultimate DNA"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_GALAXY_FISH",
+      "value": 475075
+    },
+    {
+      "id": "SHARD_SCARF",
+      "name": "Scarf Shard",
+      "aliases": [
+        "Scarf Shard",
+        "Scarf",
+        "Catacombs Graduate"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_SCARF",
+      "value": 471835
+    },
+    {
+      "id": "SHARD_WARTYBUG",
+      "name": "Wartybug Shard",
+      "aliases": [
+        "Wartybug Shard",
+        "Wartybug",
+        "Wart Eater"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_WARTYBUG",
+      "value": 450001
+    },
+    {
+      "id": "SHARD_WILD_HOG",
+      "name": "Wild Hog Shard",
+      "aliases": [
+        "Wild Hog Shard",
+        "Wild Hog",
+        "Animal Fortune"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_WILD_HOG",
+      "value": 430352
+    },
+    {
+      "id": "SHARD_APEX_DRAGON",
+      "name": "Apex Dragon Shard",
+      "aliases": [
+        "Apex Dragon Shard",
+        "Apex Dragon",
+        "Veteran"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_APEX_DRAGON",
+      "value": 409918
+    },
+    {
+      "id": "SHARD_RABBIT_GODMOTHER",
+      "name": "Rabbit Godmother Shard",
+      "aliases": [
+        "Rabbit Godmother Shard",
+        "Rabbit Godmother",
+        "Divine Rabbit Luck"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_RABBIT_GODMOTHER",
+      "value": 400011
+    },
+    {
+      "id": "SHARD_WYVERN",
+      "name": "Wyvern Shard",
+      "aliases": [
+        "Wyvern Shard",
+        "Wyvern",
+        "Echo of Wisdom"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_WYVERN",
+      "value": 400000
+    },
+    {
+      "id": "SHARD_BAYOU_SLUDGE",
+      "name": "Bayou Sludge Shard",
+      "aliases": [
+        "Bayou Sludge Shard",
+        "Bayou Sludge",
+        "Compost Speed"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_BAYOU_SLUDGE",
+      "value": 380618
+    },
+    {
+      "id": "SHARD_DODO",
+      "name": "Dodo Shard",
+      "aliases": [
+        "Dodo Shard",
+        "Dodo",
+        "Tracking"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "SHARD_DODO",
+      "value": 361913
+    }
+  ]
+}

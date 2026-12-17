@@ -31,10 +31,9 @@ public final class HudRenderer {
 	}
 
 	private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
-		UndefinedSBConfig config = UndefinedSBConfig.INSTANCE;
 		SkyBlockTracker tracker = SkyBlockTracker.INSTANCE;
 
-		if (!config.hudEnabled || !tracker.isInSkyBlock()) {
+		if (!UndefinedSBConfig.HUD_ENABLED.get() || !tracker.isInSkyBlock()) {
 			return;
 		}
 
@@ -52,8 +51,8 @@ public final class HudRenderer {
 			location = "SkyBlock";
 		}
 
-		int hudX = Math.max(0, config.hudX);
-		int hudY = Math.max(0, config.hudY);
+		int hudX = Math.max(0, UndefinedSBConfig.HUD_X.get());
+		int hudY = Math.max(0, UndefinedSBConfig.HUD_Y.get());
 		int contentX = hudX + ACCENT_WIDTH + PADDING;
 		int contentWidth = Math.max(font.width(title), font.width(location));
 		int width = ACCENT_WIDTH + PADDING + contentWidth + PADDING;

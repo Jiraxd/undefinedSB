@@ -3,7 +3,7 @@
 	"id": "undefinedsb",
 	"version": "${version}",
 	"name": "undefinedSB",
-	"description": "A lightweight Hypixel SkyBlock utility mod template with server detection, location tracking and a HUD.",
+	"description": "A Hypixel SkyBlock Fabric mod with server detection, a HUD, unified config and pixel-art rare drop animations.",
 	"authors": [
 		"undefinedSB contributors"
 	],
@@ -28,7 +28,9 @@
 		"fabricloader": ">=${loader_version}",
 		"minecraft": "~${minecraft_version}",
 		"java": ">=25",
-		"fabric-api": "*",
+		"fabric-api": "*"
+	},
+	"suggests": {
 		"oneconfig": ">=${oneconfig_version}"
 	}
 }
