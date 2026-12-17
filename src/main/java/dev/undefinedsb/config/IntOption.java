@@ -71,6 +71,11 @@ public final class IntOption extends ConfigOption<Integer> {
 	@Override
 	public String formatValue() {
 		String number = String.format(Locale.US, "%,d", this.get());
-		return this.unit.isEmpty() ? number : number + " " + this.unit;
+
+		if (this.unit.isEmpty()) {
+			return number;
+		}
+
+		return number + ("%".equals(this.unit) ? "" : " ") + this.unit;
 	}
 }

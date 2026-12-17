@@ -6,10 +6,12 @@ import dev.undefinedsb.client.compat.OneConfigCompat;
 import dev.undefinedsb.client.drops.DropDetector;
 import dev.undefinedsb.client.drops.DropValueManager;
 import dev.undefinedsb.client.hud.HudRenderer;
+import dev.undefinedsb.client.notes.NotesOverlay;
 import dev.undefinedsb.client.ping.PingService;
 import dev.undefinedsb.config.UndefinedConfig;
 import dev.undefinedsb.config.UndefinedSBConfig;
 import dev.undefinedsb.drops.DropRegistry;
+import dev.undefinedsb.notes.NotesManager;
 import dev.undefinedsb.skyblock.SkyBlockTracker;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -20,6 +22,7 @@ public final class UndefinedSBClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		UndefinedSBConfig.registerAll();
 		UndefinedConfig.INSTANCE.load();
+		NotesManager.INSTANCE.load();
 		DropRegistry.INSTANCE.loadBundled();
 		DropValueManager.INSTANCE.loadCache();
 		OneConfigCompat.init();
@@ -29,6 +32,7 @@ public final class UndefinedSBClient implements ClientModInitializer {
 		DropAnimationManager.INSTANCE.register();
 		DropValueManager.INSTANCE.refreshIfEnabled();
 		PingService.INSTANCE.register();
+		NotesOverlay.register();
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> SkyBlockTracker.INSTANCE.update(client));
 

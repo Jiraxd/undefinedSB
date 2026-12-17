@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "dev.undefinedsb.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"LivingEntitySwingMixin",
+		"SwingStateAccessor",
+		"ViewmodelMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

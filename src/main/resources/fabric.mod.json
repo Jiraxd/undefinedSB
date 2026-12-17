@@ -22,6 +22,10 @@
 		{
 			"config": "undefinedsb.client.mixins.json",
 			"environment": "client"
+		},
+		{
+			"config": "undefinedsb.client.version.mixins.json",
+			"environment": "client"
 		}
 	],
 	"depends": {

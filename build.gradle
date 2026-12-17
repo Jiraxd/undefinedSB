@@ -49,7 +49,9 @@ subprojects {
 		}
 		client {
 			java.setSrcDirs([rootProject.file('src/client/java')])
+			java.srcDir(project.file('src/client/java'))
 			resources.setSrcDirs([rootProject.file('src/client/resources')])
+			resources.srcDir(project.file('src/client/resources'))
 		}
 	}
 

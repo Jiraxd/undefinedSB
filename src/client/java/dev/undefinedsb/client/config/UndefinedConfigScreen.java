@@ -3,6 +3,8 @@ package dev.undefinedsb.client.config;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import dev.undefinedsb.client.animation.DropAnimationManager;
 import dev.undefinedsb.client.compat.OneConfigCompat;
 import dev.undefinedsb.client.drops.DropValueManager;
@@ -556,7 +558,7 @@ public final class UndefinedConfigScreen extends Screen {
 		double mouseX = event.x();
 		double mouseY = event.y();
 
-		if (event.button() == 1) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
 			for (int i = this.clickZones.size() - 1; i >= 0; i--) {
 				ClickZone zone = this.clickZones.get(i);
 
@@ -571,7 +573,7 @@ public final class UndefinedConfigScreen extends Screen {
 			return false;
 		}
 
-		if (event.button() != 0) {
+		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
 			return false;
 		}
 

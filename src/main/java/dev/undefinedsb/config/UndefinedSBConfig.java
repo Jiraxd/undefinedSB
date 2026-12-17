@@ -4,6 +4,8 @@ public final class UndefinedSBConfig {
 	public static final String CATEGORY_HUD = "HUD";
 	public static final String CATEGORY_RARE_DROP_ANIMATIONS = "Rare Drop Animations";
 	public static final String CATEGORY_CHAT = "Chat";
+	public static final String CATEGORY_NOTES = "Notes";
+	public static final String CATEGORY_VIEWMODEL = "Viewmodel";
 
 	public static final BooleanOption HUD_ENABLED = new BooleanOption(
 			"hud.enabled",
@@ -105,6 +107,50 @@ public final class UndefinedSBConfig {
 			true
 	);
 
+	public static final BooleanOption NOTES_ENABLED = new BooleanOption(
+			"notes.enabled",
+			"Show Inventory Notes",
+			"Show the notes panel in the top-left corner of your inventory.",
+			CATEGORY_NOTES,
+			true
+	);
+
+	public static final IntOption VISUAL_HAND_SCALE = new IntOption(
+			"visuals.handScale",
+			"Hand Size",
+			"Scale of the empty first-person hand model (100% = vanilla).",
+			CATEGORY_VIEWMODEL,
+			100,
+			25,
+			150,
+			5,
+			"%"
+	);
+
+	public static final IntOption VISUAL_ITEM_SCALE = new IntOption(
+			"visuals.itemScale",
+			"Held Item Size",
+			"Scale of the item held in first person (100% = vanilla).",
+			CATEGORY_VIEWMODEL,
+			100,
+			25,
+			150,
+			5,
+			"%"
+	);
+
+	public static final IntOption VISUAL_SWING_SPEED = new IntOption(
+			"visuals.swingSpeed",
+			"Swing Animation Speed",
+			"Lower values slow the hand swing animation. New swings restart it; holding attack keeps it looping slowly.",
+			CATEGORY_VIEWMODEL,
+			100,
+			10,
+			100,
+			5,
+			"%"
+	);
+
 	private static boolean registered;
 
 	private UndefinedSBConfig() {
@@ -127,5 +173,9 @@ public final class UndefinedSBConfig {
 		config.register(RARE_DROP_TIER_CENTER);
 		config.register(RARE_DROP_REFRESH_ON_STARTUP);
 		config.register(CHAT_AUTO_PING_REPLY);
+		config.register(NOTES_ENABLED);
+		config.register(VISUAL_HAND_SCALE);
+		config.register(VISUAL_ITEM_SCALE);
+		config.register(VISUAL_SWING_SPEED);
 	}
 }
