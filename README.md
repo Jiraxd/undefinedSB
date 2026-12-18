@@ -2,10 +2,12 @@
 
 A client-side Hypixel SkyBlock Fabric mod for **Minecraft 26.2** and **Minecraft 26.3**, built as a foundation for SkyBlock QoL features.
 
+> **About this project:** Pull requests are open, and you can also report issues on GitHub. undefinedSB is not on Modrinth and won't be listed there until it has enough features. Contributions usually focus on features that are **not already present in the most popular SkyBlock mods**, unless the feature is clearly **better** than the existing implementation in those mods.
+
 ## What's included
 
 - **SkyBlock tracker** (`SkyBlockTracker`) — checks that you are on Hypixel, then reads the scoreboard sidebar to detect SkyBlock and your current location.
-- **Rare drop animations** — no-background scenes using your Minecraft skin to mine/farm/fish/etc. the target block, then reveal the dropped item icon and text underneath. They play for up to 3 seconds.
+- **Rare drop animations** — no-background scenes using your Minecraft skin to mine/farm/fish/etc. the target block, then reveal the dropped item icon and text underneath. The action animation lasts 1.5 seconds, followed by a longer item/text hold (up to 4 seconds total depending on tier).
   - Value tiers: **250K+** corner animation, **1M+** enlarged corner animation, **5M+** center-screen animation.
   - Drop values are bundled in `assets/undefinedsb/drops.json` and refreshed on every startup from Hypixel Bazaar and Coflnet, with an offline cache.
 - **Drop detection** — Hypixel rare-drop chat messages (`RARE DROP!`, `CRAZY RARE DROP!`, `PET DROP!`, `GOOD/GREAT CATCH!`, `RARE CROP!`, etc.), loot chest screens (dungeon/Kuudra/Croesus rewards), and `[Sacks]` notifications.
@@ -40,8 +42,6 @@ This builds both versions:
 - `versions/26.3/build/libs/undefinedsb-1.0.0+26.3.jar`
 
 Build a single version with `./gradlew :mc26_2:build` or `./gradlew :mc26_3:build`.
-
-> Agent note: do not launch or manually test the game. See [AGENTS.md](AGENTS.md) for the testing policy.
 
 ## Project layout
 
@@ -90,8 +90,6 @@ Inside the menu:
 - **Viewmodel** - first-person hand size, held item size, held item X/Y offset, and swing animation speed. Lowering swing speed stretches the swing animation; a new swing restarts it, and holding attack keeps the slowed animation cycling.
 - **Edit UI** — opens the draggable UI position editor.
 
-Status information (Hypixel/SkyBlock/location and price refresh state) is shown in the menu footer.
-
 ## Inventory notes
 
 Open your inventory to see the **Notes** panel in the top-left corner:
@@ -110,4 +108,7 @@ Notes, panel size and expanded state are saved in `config/undefinedsb-notes.json
 - This is a client-side mod (`"environment": "client"`).
 - OneConfig is optional and is not bundled into the jar.
 - Drop animations and drop toggles only depend on the bundled table and built-in config; OneConfig is an optional sync layer.
+- Pull requests are open, and issues can be reported on GitHub.
+- undefinedSB is not on Modrinth and won't be listed there until it has enough features.
+- New features usually target things not already covered by the most popular SkyBlock mods, unless this implementation is better.
 - Not affiliated with Hypixel, Polyfrost or Mojang.

@@ -34,9 +34,9 @@ public final class DropAnimation {
 
 	public long durationNanos() {
 		return switch (this.tier) {
-			case CENTER -> 3_000_000_000L;
-			case LARGE -> 2_800_000_000L;
-			default -> 2_600_000_000L;
+			case CENTER -> 4_000_000_000L;
+			case LARGE -> 3_500_000_000L;
+			default -> 3_000_000_000L;
 		};
 	}
 

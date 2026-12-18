@@ -51,23 +51,23 @@ public final class DropSceneRenderer {
 	private DropSceneRenderer() {
 	}
 
-	public static void render(GuiGraphicsExtractor graphics, DropDefinition drop, int amount, int ox, int oy, int scale, float progress, DropTier tier) {
+	public static void render(GuiGraphicsExtractor graphics, DropDefinition drop, int amount, int ox, int oy, int scale, float progress, float timeSeconds, DropTier tier) {
 		float p = clamp(progress);
 		SkinVisual skin = currentSkin();
 
 		switch (drop.scene()) {
-			case FISHING -> renderFishing(graphics, drop, skin, ox, oy, scale, p, tier);
-			case MINING -> renderMining(graphics, drop, skin, ox, oy, scale, p, tier);
-			case FARMING -> renderFarming(graphics, drop, skin, ox, oy, scale, p, tier);
-			case FORAGING -> renderForaging(graphics, drop, skin, ox, oy, scale, p, tier);
-			case COMBAT -> renderCombat(graphics, drop, skin, ox, oy, scale, p, tier);
-			case CHEST -> renderChest(graphics, drop, skin, ox, oy, scale, p, tier);
+			case FISHING -> renderFishing(graphics, drop, skin, ox, oy, scale, p, timeSeconds, tier);
+			case MINING -> renderMining(graphics, drop, skin, ox, oy, scale, p, timeSeconds, tier);
+			case FARMING -> renderFarming(graphics, drop, skin, ox, oy, scale, p, timeSeconds, tier);
+			case FORAGING -> renderForaging(graphics, drop, skin, ox, oy, scale, p, timeSeconds, tier);
+			case COMBAT -> renderCombat(graphics, drop, skin, ox, oy, scale, p, timeSeconds, tier);
+			case CHEST -> renderChest(graphics, drop, skin, ox, oy, scale, p, timeSeconds, tier);
 		}
 
 		renderText(graphics, drop, amount, ox, oy, scale, p, tier);
 	}
 
-	private static void renderMining(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+	private static void renderMining(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, float time, DropTier tier) {
 		int bx = 30;
 		int by = 21;
 
@@ -91,10 +91,10 @@ public final class DropSceneRenderer {
 		}
 
 		drawPerson(g, skin, ox, oy, s, DropScene.MINING, p);
-		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 24, 10);
+		drawRevealedItem(g, drop, ox, oy, s, p, time, tier, 34, 24, 10);
 	}
 
-	private static void renderFarming(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+	private static void renderFarming(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, float time, DropTier tier) {
 		int bx = 30;
 		int by = 27;
 		rect(g, ox, oy, s, bx, by, 8, 7, DIRT);
@@ -122,10 +122,10 @@ public final class DropSceneRenderer {
 		}
 
 		drawPerson(g, skin, ox, oy, s, DropScene.FARMING, p);
-		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 23, 9);
+		drawRevealedItem(g, drop, ox, oy, s, p, time, tier, 34, 23, 9);
 	}
 
-	private static void renderForaging(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+	private static void renderForaging(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, float time, DropTier tier) {
 		int bx = 30;
 		int by = 16;
 		int bw = 8;
@@ -162,10 +162,10 @@ public final class DropSceneRenderer {
 		rect(g, ox, oy, s, 28, 10, 2, 4, LEAF_LIGHT);
 		rect(g, ox, oy, s, 39, 9, 2, 4, LEAF);
 		drawPerson(g, skin, ox, oy, s, DropScene.FORAGING, p);
-		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 23, 9);
+		drawRevealedItem(g, drop, ox, oy, s, p, time, tier, 34, 23, 9);
 	}
 
-	private static void renderCombat(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+	private static void renderCombat(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, float time, DropTier tier) {
 		int bx = 30;
 		int by = 23;
 		float slash = phase(p, 0.08F, 0.54F);
@@ -185,10 +185,10 @@ public final class DropSceneRenderer {
 
 		drawPerson(g, skin, ox, oy, s, DropScene.COMBAT, p);
 		drawSlashTrail(g, ox, oy, s, p);
-		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 23, 9);
+		drawRevealedItem(g, drop, ox, oy, s, p, time, tier, 34, 23, 9);
 	}
 
-	private static void renderFishing(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+	private static void renderFishing(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, float time, DropTier tier) {
 		int poolX = 29;
 		int poolY = 29;
 		int poolW = 11;
@@ -196,7 +196,7 @@ public final class DropSceneRenderer {
 		rect(g, ox, oy, s, poolX, poolY, poolW, poolH, WATER);
 		rect(g, ox, oy, s, poolX, poolY, poolW, 1, WATER_LIGHT);
 		rect(g, ox, oy, s, poolX, poolY + poolH - 1, poolW, 1, WATER_DARK);
-		int wave = (int) (p * 28.0F);
+		int wave = (int) (time * 18.0F);
 
 		for (int x = poolX + 1; x < poolX + poolW - 1; x += 3) {
 			if ((x + wave) % 5 < 2) {
@@ -206,7 +206,7 @@ public final class DropSceneRenderer {
 
 		float bob = phase(p, 0.0F, ACTION_END);
 		int bobX = 34;
-		int bobY = poolY - 1 + (((int) (p * 24.0F)) % 2);
+		int bobY = poolY - 1 + (((int) (time * 16.0F)) % 2);
 		int tipX = 26;
 		int tipY = 7;
 		line(g, ox, oy, s, 19, 20, tipX, tipY, WOOD_DARK);
@@ -230,10 +230,10 @@ public final class DropSceneRenderer {
 		}
 
 		drawPerson(g, skin, ox, oy, s, DropScene.FISHING, p);
-		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 25, 10);
+		drawRevealedItem(g, drop, ox, oy, s, p, time, tier, 34, 25, 10);
 	}
 
-	private static void renderChest(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+	private static void renderChest(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, float time, DropTier tier) {
 		int bx = 29;
 		int by = 26;
 		float open = easeOut(phase(p, 0.14F, 0.44F));
@@ -251,7 +251,7 @@ public final class DropSceneRenderer {
 		rect(g, ox, oy, s, bx + 9, by - 3 - lidLift, 1, 3, WOOD_DARK);
 
 		if (open > 0.4F && p < REVEAL_END + 0.08F) {
-			int frame = (int) (p * 42.0F);
+			int frame = (int) (time * 30.0F);
 
 			for (int i = 0; i < 4; i++) {
 				if ((frame + i) % 3 != 0) {
@@ -261,10 +261,10 @@ public final class DropSceneRenderer {
 		}
 
 		drawPerson(g, skin, ox, oy, s, DropScene.CHEST, p);
-		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 27, 9);
+		drawRevealedItem(g, drop, ox, oy, s, p, time, tier, 34, 27, 9);
 	}
 
-	private static void drawRevealedItem(GuiGraphicsExtractor g, DropDefinition drop, int ox, int oy, int s, float p, DropTier tier, int cx, float fromY, float toY) {
+	private static void drawRevealedItem(GuiGraphicsExtractor g, DropDefinition drop, int ox, int oy, int s, float p, float time, DropTier tier, int cx, float fromY, float toY) {
 		if (p < REVEAL_START) {
 			return;
 		}
@@ -276,7 +276,7 @@ public final class DropSceneRenderer {
 				tier == DropTier.NONE ? WHITE : tier.lightColor(),
 				tier == DropTier.NONE ? 0xFF38BDF8 : tier.accentColor(),
 				radius);
-		drawSparkles(g, ox, oy, s, cx, itemY, p, tier);
+		drawSparkles(g, ox, oy, s, cx, itemY, p, time, tier);
 	}
 
 	private static void drawStoneBlock(GuiGraphicsExtractor g, int ox, int oy, int s, int x, int y, int w, int h, DropTier tier) {
@@ -418,12 +418,12 @@ public final class DropSceneRenderer {
 		}
 	}
 
-	private static void drawSparkles(GuiGraphicsExtractor g, int ox, int oy, int s, int cx, int cy, float p, DropTier tier) {
+	private static void drawSparkles(GuiGraphicsExtractor g, int ox, int oy, int s, int cx, int cy, float p, float time, DropTier tier) {
 		if (p < 0.7F) {
 			return;
 		}
 
-		int frame = (int) (p * 44.0F);
+		int frame = (int) (time * 24.0F);
 		int[][] positions = {{-7, -4}, {7, -4}, {-6, 4}, {6, 4}, {0, -7}, {-1, 6}};
 		int sparkleColor = tier == DropTier.NONE ? WHITE : tier.lightColor();
 

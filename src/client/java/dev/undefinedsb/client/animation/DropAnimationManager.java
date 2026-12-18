@@ -189,7 +189,8 @@ public final class DropAnimationManager {
 		int guiHeight = graphics.guiHeight();
 		long elapsedMs = animation.elapsedNanos() / 1_000_000L;
 		long durationMs = animation.durationNanos() / 1_000_000L;
-		float progress = clamp01(animation.elapsedNanos() / (float) animation.durationNanos());
+		float progress = clamp01(elapsedMs / 1500.0F);
+		float timeSeconds = elapsedMs / 1000.0F;
 		float intro = clamp01(elapsedMs / 220.0F);
 		float outro = clamp01((durationMs - elapsedMs) / 200.0F);
 		int baseScale = tier == DropTier.CENTER ? 4 : (tier == DropTier.LARGE ? 3 : 2);
@@ -219,7 +220,7 @@ public final class DropAnimationManager {
 		graphics.pose().translate(x, y);
 		graphics.pose().scale(uiScale, uiScale);
 		graphics.pose().translate(-x, -y);
-		DropSceneRenderer.render(graphics, animation.drop(), animation.amount(), x, y, baseScale, progress, tier);
+		DropSceneRenderer.render(graphics, animation.drop(), animation.amount(), x, y, baseScale, progress, timeSeconds, tier);
 		graphics.pose().popMatrix();
 	}
 
