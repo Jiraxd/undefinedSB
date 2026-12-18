@@ -22,8 +22,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 
 public final class NotesOverlay {
-	private static final int PANEL_X = 8;
-	private static final int PANEL_Y = 8;
 	private static final int MARGIN = 8;
 	private static final int HEADER_HEIGHT = 16;
 	private static final int MIN_WIDTH = 100;
@@ -35,7 +33,6 @@ public final class NotesOverlay {
 	private static final int PANEL_BG = 0xE60E1117;
 	private static final int HEADER_BG = 0xFF141D29;
 	private static final int BORDER = 0xFF2A3B52;
-	private static final int ACCENT = 0xFF38BDF8;
 	private static final int TEXT = 0xFFE5E7EB;
 	private static final int MUTED = 0xFF94A3B8;
 	private static final int DANGER = 0xFFF87171;
@@ -49,6 +46,12 @@ public final class NotesOverlay {
 	private int maxScroll;
 	private boolean scrollToEnd;
 	private boolean resizing;
+	private boolean moving;
+	private boolean moveMoved;
+	private double moveStartScreenX;
+	private double moveStartScreenY;
+	private int moveStartPanelX;
+	private int moveStartPanelY;
 
 	private long editingNoteId = -1L;
 	private String editingText = "";
@@ -60,6 +63,32 @@ public final class NotesOverlay {
 	private int editingTextTop;
 	private List<Integer> editingLineStarts = new ArrayList<>();
 	private List<String> editingLines = new ArrayList<>();
+
+	private static int panelX() {
+		return UndefinedSBConfig.NOTES_X.get();
+	}
+
+	private static int panelY() {
+		return UndefinedSBConfig.NOTES_Y.get();
+	}
+
+	private static int accent() {
+		return UndefinedSBConfig.UI_ACCENT_COLOR.get();
+	}
+
+	private static float notesScale() {
+		return Math.max(0.05F, (UndefinedSBConfig.UI_GLOBAL_SCALE.get() / 100.0F) * (UndefinedSBConfig.NOTES_SCALE.get() / 100.0F));
+	}
+
+	private static double toLocalX(double screenX) {
+		float scale = notesScale();
+		return panelX() + (screenX - panelX()) / scale;
+	}
+
+	private static double toLocalY(double screenY) {
+		float scale = notesScale();
+		return panelY() + (screenY - panelY()) / scale;
+	}
 
 	private NotesOverlay() {
 	}
@@ -97,7 +126,8 @@ public final class NotesOverlay {
 	}
 
 	private int panelWidth(Screen screen) {
-		int maxWidth = Math.max(60, screen.width - PANEL_X - MARGIN);
+		float scale = notesScale();
+		int maxWidth = Math.max(40, (int) ((screen.width - panelX() - MARGIN) / scale));
 		int minWidth = Math.min(MIN_WIDTH, maxWidth);
 		return Math.max(minWidth, Math.min(NotesManager.INSTANCE.panelWidth(), maxWidth));
 	}
@@ -107,17 +137,18 @@ public final class NotesOverlay {
 			return HEADER_HEIGHT;
 		}
 
-		int maxHeight = Math.max(HEADER_HEIGHT, screen.height - PANEL_Y - MARGIN);
+		float scale = notesScale();
+		int maxHeight = Math.max(HEADER_HEIGHT, (int) ((screen.height - panelY() - MARGIN) / scale));
 		int minHeight = Math.min(MIN_HEIGHT, maxHeight);
 		return Math.max(minHeight, Math.min(NotesManager.INSTANCE.panelHeight(), maxHeight));
 	}
 
 	private int addButtonX(Screen screen) {
-		return PANEL_X + this.panelWidth(screen) - 16;
+		return panelX() + this.panelWidth(screen) - 16;
 	}
 
 	private int addButtonY() {
-		return PANEL_Y + 2;
+		return panelY() + 2;
 	}
 
 	private boolean inAddButton(Screen screen, double mouseX, double mouseY) {
@@ -127,13 +158,13 @@ public final class NotesOverlay {
 	}
 
 	private boolean inResizeHandle(Screen screen, double mouseX, double mouseY) {
-		int right = PANEL_X + this.panelWidth(screen);
-		int bottom = PANEL_Y + this.panelHeight(screen);
+		int right = panelX() + this.panelWidth(screen);
+		int bottom = panelY() + this.panelHeight(screen);
 		return mouseX >= right - 12 && mouseX < right && mouseY >= bottom - 12 && mouseY < bottom;
 	}
 
 	private boolean inHeader(Screen screen, double mouseX, double mouseY) {
-		return mouseX >= PANEL_X && mouseX < PANEL_X + this.panelWidth(screen) && mouseY >= PANEL_Y && mouseY < PANEL_Y + HEADER_HEIGHT;
+		return mouseX >= panelX() && mouseX < panelX() + this.panelWidth(screen) && mouseY >= panelY() && mouseY < panelY() + HEADER_HEIGHT;
 	}
 
 	private void render(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
@@ -143,17 +174,24 @@ public final class NotesOverlay {
 
 		NotesManager manager = NotesManager.INSTANCE;
 		boolean expanded = manager.isExpanded();
-		int px = PANEL_X;
-		int py = PANEL_Y;
+		int px = panelX();
+		int py = panelY();
 		int pw = this.panelWidth(screen);
 		int ph = this.panelHeight(screen);
 		Font font = Minecraft.getInstance().font;
+		float scale = notesScale();
+		int localMouseX = (int) Math.round(toLocalX(mouseX));
+		int localMouseY = (int) Math.round(toLocalY(mouseY));
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(px, py);
+		graphics.pose().scale(scale, scale);
+		graphics.pose().translate(-px, -py);
 
 		graphics.fill(px + 2, py + 2, px + pw + 2, py + ph + 2, 0x66000000);
 		graphics.fill(px, py, px + pw, py + ph, PANEL_BG);
 		graphics.outline(px, py, pw, ph, BORDER);
 		graphics.fill(px, py, px + pw, py + HEADER_HEIGHT, HEADER_BG);
-		graphics.fill(px, py, px + 2, py + HEADER_HEIGHT, ACCENT);
+		graphics.fill(px, py, px + 2, py + HEADER_HEIGHT, accent());
 
 		this.drawArrow(graphics, px + 6, py + 5, expanded);
 		String title = "Notes (" + manager.notes().size() + ")";
@@ -161,33 +199,35 @@ public final class NotesOverlay {
 
 		int addX = this.addButtonX(screen);
 		int addY = this.addButtonY();
-		boolean addHover = mouseX >= addX && mouseX < addX + 12 && mouseY >= addY && mouseY < addY + 12;
+		boolean addHover = localMouseX >= addX && localMouseX < addX + 12 && localMouseY >= addY && localMouseY < addY + 12;
 
 		if (addHover) {
 			graphics.fill(addX, addY, addX + 12, addY + 12, 0x5538BDF8);
 		}
 
-		graphics.fill(addX + 3, addY + 5, addX + 9, addY + 7, addHover ? 0xFFFFFFFF : ACCENT);
-		graphics.fill(addX + 5, addY + 3, addX + 7, addY + 9, addHover ? 0xFFFFFFFF : ACCENT);
+		graphics.fill(addX + 3, addY + 5, addX + 9, addY + 7, addHover ? 0xFFFFFFFF : accent());
+		graphics.fill(addX + 5, addY + 3, addX + 7, addY + 9, addHover ? 0xFFFFFFFF : accent());
 
 		if (!expanded) {
 			this.noteHits.clear();
+			graphics.pose().popMatrix();
 			return;
 		}
 
-		this.drawResizeHandle(graphics, px, py, pw, ph, mouseX, mouseY);
-		this.renderNotes(screen, graphics, font, px, py, pw, ph, mouseX, mouseY);
+		this.drawResizeHandle(graphics, px, py, pw, ph, localMouseX, localMouseY);
+		this.renderNotes(screen, graphics, font, px, py, pw, ph, localMouseX, localMouseY);
+		graphics.pose().popMatrix();
 	}
 
 	private void drawArrow(GuiGraphicsExtractor graphics, int x, int y, boolean expanded) {
 		if (expanded) {
-			graphics.fill(x, y, x + 5, y + 1, ACCENT);
-			graphics.fill(x + 1, y + 1, x + 4, y + 2, ACCENT);
-			graphics.fill(x + 2, y + 2, x + 3, y + 3, ACCENT);
+			graphics.fill(x, y, x + 5, y + 1, accent());
+			graphics.fill(x + 1, y + 1, x + 4, y + 2, accent());
+			graphics.fill(x + 2, y + 2, x + 3, y + 3, accent());
 		} else {
-			graphics.fill(x + 1, y, x + 2, y + 5, ACCENT);
-			graphics.fill(x + 2, y + 1, x + 3, y + 4, ACCENT);
-			graphics.fill(x + 3, y + 2, x + 4, y + 3, ACCENT);
+			graphics.fill(x + 1, y, x + 2, y + 5, accent());
+			graphics.fill(x + 2, y + 1, x + 3, y + 4, accent());
+			graphics.fill(x + 3, y + 2, x + 4, y + 3, accent());
 		}
 	}
 
@@ -195,7 +235,7 @@ public final class NotesOverlay {
 		int right = px + pw;
 		int bottom = py + ph;
 		boolean hover = mouseX >= right - 12 && mouseX < right && mouseY >= bottom - 12 && mouseY < bottom;
-		int color = this.resizing || hover ? ACCENT : MUTED;
+		int color = this.resizing || hover ? accent() : MUTED;
 		graphics.fill(right - 9, bottom - 4, right - 3, bottom - 3, color);
 		graphics.fill(right - 4, bottom - 9, right - 3, bottom - 3, color);
 		graphics.fill(right - 7, bottom - 7, right - 5, bottom - 5, color);
@@ -258,7 +298,7 @@ public final class NotesOverlay {
 
 				if (editing) {
 					graphics.fill(px + 2, y, px + pw - 3, y + rowHeight, 0xCC1B2A3A);
-					graphics.outline(px + 2, y, pw - 5, rowHeight, ACCENT);
+					graphics.outline(px + 2, y, pw - 5, rowHeight, accent());
 				} else if (hover) {
 					graphics.fill(px + 2, y, px + pw - 3, y + rowHeight, ROW_HOVER);
 				} else {
@@ -310,7 +350,7 @@ public final class NotesOverlay {
 			graphics.fill(trackX, viewTop, trackX + 2, viewBottom, 0x441E293B);
 			int thumbHeight = Math.max(10, (int) ((long) viewHeight * viewHeight / Math.max(1, totalHeight)));
 			int thumbY = viewTop + (int) ((long) this.scrollOffset * (viewHeight - thumbHeight) / this.maxScroll);
-			graphics.fill(trackX, thumbY, trackX + 2, thumbY + thumbHeight, ACCENT);
+			graphics.fill(trackX, thumbY, trackX + 2, thumbY + thumbHeight, accent());
 		}
 	}
 
@@ -381,10 +421,10 @@ public final class NotesOverlay {
 			return true;
 		}
 
-		double mouseX = event.x();
-		double mouseY = event.y();
-		int px = PANEL_X;
-		int py = PANEL_Y;
+		double mouseX = toLocalX(event.x());
+		double mouseY = toLocalY(event.y());
+		int px = panelX();
+		int py = panelY();
 		int pw = this.panelWidth(screen);
 		int ph = this.panelHeight(screen);
 		boolean inside = mouseX >= px && mouseX < px + pw && mouseY >= py && mouseY < py + ph;
@@ -408,11 +448,12 @@ public final class NotesOverlay {
 		}
 
 		if (this.inHeader(screen, mouseX, mouseY)) {
-			if (this.editingNoteId != -1L) {
-				this.finishEditing(true);
-			}
-
-			NotesManager.INSTANCE.setExpanded(!NotesManager.INSTANCE.isExpanded());
+			this.moving = true;
+			this.moveMoved = false;
+			this.moveStartScreenX = event.x();
+			this.moveStartScreenY = event.y();
+			this.moveStartPanelX = panelX();
+			this.moveStartPanelY = panelY();
 			return false;
 		}
 
@@ -478,20 +519,67 @@ public final class NotesOverlay {
 			return false;
 		}
 
+		if (this.moving) {
+			boolean toggleExpanded = !this.moveMoved;
+			this.moving = false;
+			this.moveMoved = false;
+
+			if (this.editingNoteId != -1L) {
+				this.finishEditing(true);
+			}
+
+			if (toggleExpanded) {
+				NotesManager.INSTANCE.setExpanded(!NotesManager.INSTANCE.isExpanded());
+			}
+
+			return false;
+		}
+
 		return true;
 	}
 
 	private boolean mouseDragged(Screen screen, MouseButtonEvent event) {
-		if (!UndefinedSBConfig.NOTES_ENABLED.get() || !this.resizing) {
+		if (!UndefinedSBConfig.NOTES_ENABLED.get()) {
 			return true;
 		}
 
-		int maxWidth = Math.max(MIN_WIDTH, screen.width - PANEL_X - MARGIN);
-		int maxHeight = Math.max(MIN_HEIGHT, screen.height - PANEL_Y - MARGIN);
-		int width = Math.max(Math.min(MIN_WIDTH, maxWidth), Math.min(maxWidth, (int) Math.round(event.x()) - PANEL_X));
-		int height = Math.max(Math.min(MIN_HEIGHT, maxHeight), Math.min(maxHeight, (int) Math.round(event.y()) - PANEL_Y));
-		NotesManager.INSTANCE.setPanelSize(width, height);
-		return false;
+		if (this.resizing) {
+			float scale = notesScale();
+			double localMouseX = toLocalX(event.x());
+			double localMouseY = toLocalY(event.y());
+			int maxWidth = Math.max(MIN_WIDTH, (int) ((screen.width - panelX() - MARGIN) / scale));
+			int maxHeight = Math.max(MIN_HEIGHT, (int) ((screen.height - panelY() - MARGIN) / scale));
+			int width = Math.max(Math.min(MIN_WIDTH, maxWidth), Math.min(maxWidth, (int) Math.round(localMouseX) - panelX()));
+			int height = Math.max(Math.min(MIN_HEIGHT, maxHeight), Math.min(maxHeight, (int) Math.round(localMouseY) - panelY()));
+			NotesManager.INSTANCE.setPanelSize(width, height);
+			return false;
+		}
+
+		if (this.moving) {
+			double dx = event.x() - this.moveStartScreenX;
+			double dy = event.y() - this.moveStartScreenY;
+
+			if (!this.moveMoved && (Math.abs(dx) > 2.0 || Math.abs(dy) > 2.0)) {
+				this.moveMoved = true;
+			}
+
+			if (this.moveMoved) {
+				float scale = notesScale();
+				int logicalHeight = NotesManager.INSTANCE.isExpanded() ? NotesManager.INSTANCE.panelHeight() : HEADER_HEIGHT;
+				int drawnWidth = Math.max(1, Math.round(NotesManager.INSTANCE.panelWidth() * scale));
+				int drawnHeight = Math.max(1, Math.round(logicalHeight * scale));
+				int maxX = Math.max(0, screen.width - drawnWidth);
+				int maxY = Math.max(0, screen.height - drawnHeight);
+				int newX = Math.max(0, Math.min(maxX, (int) Math.round(this.moveStartPanelX + dx)));
+				int newY = Math.max(0, Math.min(maxY, (int) Math.round(this.moveStartPanelY + dy)));
+				UndefinedSBConfig.NOTES_X.set(newX);
+				UndefinedSBConfig.NOTES_Y.set(newY);
+			}
+
+			return false;
+		}
+
+		return true;
 	}
 
 	private boolean mouseScrolled(Screen screen, double mouseX, double mouseY, double scrollY) {
@@ -499,12 +587,14 @@ public final class NotesOverlay {
 			return true;
 		}
 
-		int px = PANEL_X;
-		int py = PANEL_Y;
+		double localMouseX = toLocalX(mouseX);
+		double localMouseY = toLocalY(mouseY);
+		int px = panelX();
+		int py = panelY();
 		int pw = this.panelWidth(screen);
 		int ph = this.panelHeight(screen);
 
-		if (mouseX < px || mouseX >= px + pw || mouseY < py + HEADER_HEIGHT || mouseY >= py + ph) {
+		if (localMouseX < px || localMouseX >= px + pw || localMouseY < py + HEADER_HEIGHT || localMouseY >= py + ph) {
 			return true;
 		}
 

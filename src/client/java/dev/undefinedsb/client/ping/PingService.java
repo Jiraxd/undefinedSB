@@ -6,11 +6,15 @@ import java.util.regex.Pattern;
 import dev.undefinedsb.config.UndefinedSBConfig;
 import dev.undefinedsb.skyblock.SkyBlockTracker;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.ping.ServerboundPingRequestPacket;
+import net.minecraft.util.Util;
 
 public final class PingService {
 	public static final PingService INSTANCE = new PingService();
@@ -18,8 +22,12 @@ public final class PingService {
 	private static final Pattern PARTY_MESSAGE = Pattern.compile("^Party\\s*>\\s*([^:]+):\\s*(.*)$");
 	private static final Pattern USERNAME_TOKEN = Pattern.compile("[A-Za-z0-9_]+");
 	private static final long REPLY_COOLDOWN_NANOS = 3_000_000_000L;
+	private static final long PING_INTERVAL_NANOS = 1_000_000_000L;
 
 	private long lastReplyNanos;
+	private long lastPingSentNanos;
+	private ClientPacketListener lastConnection;
+	private volatile int measuredPingMs = -1;
 
 	private PingService() {
 	}
@@ -31,6 +39,38 @@ public final class PingService {
 			}
 		});
 		ClientReceiveMessageEvents.CHAT.register((message, signedMessage, sender, params, timestamp) -> this.onChatMessage(message));
+		ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
+	}
+
+	private void onTick(Minecraft client) {
+		ClientPacketListener connection = client.getConnection();
+
+		if (connection != this.lastConnection) {
+			this.lastConnection = connection;
+			this.measuredPingMs = -1;
+			this.lastPingSentNanos = 0L;
+		}
+
+		if (connection == null || client.player == null) {
+			return;
+		}
+
+		long now = System.nanoTime();
+
+		if (now - this.lastPingSentNanos >= PING_INTERVAL_NANOS) {
+			this.lastPingSentNanos = now;
+			connection.send(new ServerboundPingRequestPacket(Util.getMillis()));
+		}
+	}
+
+	public void onPong(long sentTimeMillis) {
+		long elapsed = Util.getMillis() - sentTimeMillis;
+
+		if (elapsed < 0L || elapsed > 30_000L) {
+			return;
+		}
+
+		this.measuredPingMs = (int) Math.min(60_000L, elapsed);
 	}
 
 	public static int currentPing() {
@@ -38,6 +78,12 @@ public final class PingService {
 
 		if (client.player == null || client.player.connection == null) {
 			return 0;
+		}
+
+		int measured = INSTANCE.measuredPingMs;
+
+		if (measured >= 0) {
+			return measured;
 		}
 
 		PlayerInfo info = client.player.connection.getPlayerInfo(client.player.getUUID());

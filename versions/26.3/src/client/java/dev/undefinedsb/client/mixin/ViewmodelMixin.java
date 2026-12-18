@@ -65,6 +65,12 @@ public abstract class ViewmodelMixin {
 			int outlineColor
 	) {
 		float scale = SwingController.itemScale();
+		float offsetX = SwingController.itemOffsetX();
+		float offsetY = SwingController.itemOffsetY();
+
+		if (offsetX != 0.0F || offsetY != 0.0F) {
+			poseStack.translate(offsetX, offsetY, 0.0F);
+		}
 
 		if (scale != 1.0F) {
 			poseStack.scale(scale, scale, scale);
@@ -84,6 +90,12 @@ public abstract class ViewmodelMixin {
 			CallbackInfo ci
 	) {
 		float scale = SwingController.itemScale();
+		float offsetX = SwingController.itemOffsetX();
+		float offsetY = SwingController.itemOffsetY();
+
+		if (offsetX != 0.0F || offsetY != 0.0F) {
+			poseStack.translate(offsetX, offsetY, 0.0F);
+		}
 
 		if (scale != 1.0F) {
 			poseStack.scale(scale, scale, scale);

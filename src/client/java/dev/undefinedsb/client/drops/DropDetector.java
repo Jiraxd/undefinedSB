@@ -41,6 +41,7 @@ public final class DropDetector {
 	private static final Pattern PET_LEVEL_PATTERN = Pattern.compile("^\\[Lvl \\d+\\]\\s*");
 	private static final Pattern SACK_COMPACT_PATTERN = Pattern.compile("([+-])([\\d,]+)\\s+(.+?)\\s+\\((.+?)\\)");
 	private static final Pattern SACK_LINE_COUNT_PATTERN = Pattern.compile("^[+-][\\d,]+$");
+	private static final Pattern SACK_LINE_COMBINED_PATTERN = Pattern.compile("^([+-])\\s*([\\d,]+)x?\\s+(.+)$");
 	private static final Pattern LOOT_SCREEN_TITLE = Pattern.compile(
 			"(?i)(?:\\b(?:wood|gold|diamond|emerald|obsidian|bedrock|free|paid)\\s+chest(?:\\s+chest)?\\b"
 					+ "|\\brewards?\\b|\\bloot\\b|\\bcroesus\\b|\\bvesuvius\\b|catacombs\\s*-\\s*floor|kuudra\\s*-)"
@@ -56,6 +57,8 @@ public final class DropDetector {
 	public void register() {
 		ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
 			if (!overlay) {
+				this.onChatMessage(message);
+			} else if (cleanText(message.getString()).startsWith("[Sacks]")) {
 				this.onChatMessage(message);
 			}
 		});
@@ -290,10 +293,12 @@ public final class DropDetector {
 			}
 
 			if (additions.isEmpty()) {
-				Matcher simple = Pattern.compile("^([+-])([\\d,]+)\\s+(.+)$").matcher(visible);
+				for (String part : visible.split("\\s*[,;]\\s*")) {
+					Matcher combined = SACK_LINE_COMBINED_PATTERN.matcher(part.trim());
 
-				if (simple.matches() && "+".equals(simple.group(1))) {
-					addSackEntry(additions, simple.group(3), simple.group(2));
+					if (combined.matches() && "+".equals(combined.group(1))) {
+						addSackEntry(additions, combined.group(3), combined.group(2));
+					}
 				}
 			}
 		}
@@ -320,16 +325,27 @@ public final class DropDetector {
 	}
 
 	private static void parseStructuredHover(Component hover, Map<String, Integer> additions) {
-		List<String> lines = new ArrayList<>();
-		collectLeafTexts(hover, lines);
 		List<String> trimmed = new ArrayList<>();
 
-		for (String leaf : lines) {
-			for (String part : leaf.split("\\R")) {
-				String clean = cleanText(part);
+		for (String part : hover.getString().split("\\R")) {
+			String clean = cleanText(part);
 
-				if (!clean.isEmpty()) {
-					trimmed.add(clean);
+			if (!clean.isEmpty()) {
+				trimmed.add(clean);
+			}
+		}
+
+		if (trimmed.size() <= 1) {
+			List<String> leaves = new ArrayList<>();
+			collectLeafTexts(hover, leaves);
+
+			for (String leaf : leaves) {
+				for (String part : leaf.split("\\R")) {
+					String clean = cleanText(part);
+
+					if (!clean.isEmpty()) {
+						trimmed.add(clean);
+					}
 				}
 			}
 		}
@@ -342,21 +358,37 @@ public final class DropDetector {
 
 		index++;
 
-		while (index + 2 < trimmed.size()) {
-			String count = trimmed.get(index);
+		while (index < trimmed.size()) {
+			String line = trimmed.get(index);
 
-			if (!SACK_LINE_COUNT_PATTERN.matcher(count).matches()) {
-				break;
+			if (SACK_LINE_COUNT_PATTERN.matcher(line).matches()) {
+				String sign = line.substring(0, 1);
+				String count = line.substring(1);
+				int itemIndex = index + 1;
+
+				while (itemIndex < trimmed.size() && SACK_LINE_COUNT_PATTERN.matcher(trimmed.get(itemIndex)).matches()) {
+					itemIndex++;
+				}
+
+				if (itemIndex >= trimmed.size()) {
+					break;
+				}
+
+				if ("+".equals(sign)) {
+					addSackEntry(additions, trimmed.get(itemIndex), count);
+				}
+
+				index = itemIndex + 1;
+				continue;
 			}
 
-			String item = trimmed.get(index + 1);
-			String sign = count.substring(0, 1);
+			Matcher combined = SACK_LINE_COMBINED_PATTERN.matcher(line);
 
-			if ("+".equals(sign)) {
-				addSackEntry(additions, item, count.substring(1));
+			if (combined.matches() && "+".equals(combined.group(1))) {
+				addSackEntry(additions, combined.group(3), combined.group(2));
 			}
 
-			index += 3;
+			index++;
 		}
 	}
 

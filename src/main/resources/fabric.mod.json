@@ -3,7 +3,7 @@
 	"id": "undefinedsb",
 	"version": "${version}",
 	"name": "undefinedSB",
-	"description": "A Hypixel SkyBlock Fabric mod with server detection, a HUD, unified config and pixel-art rare drop animations.",
+	"description": "A Hypixel SkyBlock Fabric mod with server detection, unified config and animated rare drop notifications using your skin and the dropped item.",
 	"authors": [
 		"undefinedSB contributors"
 	],

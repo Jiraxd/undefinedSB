@@ -5,12 +5,13 @@ A client-side Hypixel SkyBlock Fabric mod for **Minecraft 26.2** and **Minecraft
 ## What's included
 
 - **SkyBlock tracker** (`SkyBlockTracker`) — checks that you are on Hypixel, then reads the scoreboard sidebar to detect SkyBlock and your current location.
-- **HUD** (`HudRenderer`) — shows the undefinedSB title and your current SkyBlock location while you are in SkyBlock.
-- **Rare drop animations** — code-drawn pixel-art scenes (fishing, mining, farming, foraging, combat, dungeon chest) that play for up to 3 seconds and show the drop name and value.
-  - Value tiers: **250K+** corner card, **1M+** enlarged corner card with extra pull animation, **5M+** center-screen card.
+- **Rare drop animations** — no-background scenes using your Minecraft skin to mine/farm/fish/etc. the target block, then reveal the dropped item icon and text underneath. They play for up to 3 seconds.
+  - Value tiers: **250K+** corner animation, **1M+** enlarged corner animation, **5M+** center-screen animation.
   - Drop values are bundled in `assets/undefinedsb/drops.json` and refreshed on every startup from Hypixel Bazaar and Coflnet, with an offline cache.
 - **Drop detection** — Hypixel rare-drop chat messages (`RARE DROP!`, `CRAZY RARE DROP!`, `PET DROP!`, `GOOD/GREAT CATCH!`, `RARE CROP!`, etc.), loot chest screens (dungeon/Kuudra/Croesus rewards), and `[Sacks]` notifications.
-- **Unified config menu** — `/undefinedsb` opens the in-game settings menu with all mod options, status, price refresh, and a searchable, category-filterable drop toggle list. Drops worth showing are enabled by default; right-click a drop row to preview its animation.
+- **Unified config menu** — `/undefinedsb` opens the in-game settings menu with a global search across settings and rare drops, status-free footer, customizable blue accent color with a custom color picker, and a searchable, category-filterable drop toggle list with actual SkyBlock item icons. Drops worth showing are enabled by default; left-click a drop row to toggle it, right-click to preview its animation.
+- **Event drops** — event-exclusive drops (Mining Fiesta, Harvest Feast, Mythological Ritual, Fishing Festival, Spooky Festival and Jerry's Workshop) are grouped under the **Event** category and detected from sack messages too.
+- **UI position editor** — `/undefinedsb gui` or the **Edit UI** button in the config menu lets you drag and scroll-scale the notes panel and rare-drop animation positions, with global and per-item scale controls.
 - **Optional OneConfig integration** — if OneConfig is installed, all options and every drop toggle are also available in OneConfig and stay in sync with the built-in config. The mod works without OneConfig.
 - **Config storage** — standalone JSON at `config/undefinedsb.json`; price cache at `config/undefinedsb-prices.json`.
 - **Multi-version Gradle build** — one shared codebase compiled into a separate jar for each Minecraft version.
@@ -54,12 +55,11 @@ src/client/java/dev/undefinedsb/
   client/UndefinedSBClient.java    client entrypoint and tick handling
   client/command/                  client-side /undefinedsb command
   client/compat/                   optional OneConfig bridge
-  client/config/                   built-in config and drop toggle screen
+  client/config/                   built-in config, UI position editor and drop toggle screen
   client/drops/                    chat/sack/loot-screen detection and value refresh
   client/animation/                pixel-art scene renderer and animation manager
   client/notes/                    inventory notes overlay and input handling
   client/ping/                     ping lookup and party !ping reply
-  client/hud/HudRenderer.java      HUD element rendering
 src/main/java/dev/undefinedsb/skyblock/
   SkyBlockTracker.java             Hypixel and SkyBlock sidebar detection
 src/main/resources/assets/undefinedsb/
@@ -77,16 +77,18 @@ settings.gradle                    version subprojects
 | Command | Description |
 | --- | --- |
 | `/undefinedsb` | Open the unified config menu |
+| `/undefinedsb gui` | Open the UI position editor |
 | `/undefinedsb ping` | Print `Current ping: xxxms` in your local chat |
 
 Inside the menu:
 
-- **HUD** — toggle the HUD and adjust its offsets.
-- **Rare Drop Animations** — animation master switch, sound, tier thresholds and startup price refresh.
-- **Rare Drops** — search/filter drops, left-click to toggle, right-click to preview, plus **Refresh** and **Defaults** actions.
+- **Interface** — customize the mod UI accent color with the custom color picker (blue by default) and global UI scale.
+- **Rare Drop Animations** — animation master switch, sound, tier thresholds, prices refresh and corner/center animation offsets.
+- **Rare Drops** — search/filter drops with item icons, left-click to toggle, right-click to preview, plus **Refresh** and **Defaults** actions.
 - **Chat** - toggle automatic party-chat replies to another player's `!ping` message with your current ping (3-second reply cooldown; own messages are ignored).
-- **Notes** - toggle the inventory notes panel.
-- **Viewmodel** - first-person hand size, held item size, and swing animation speed. Lowering swing speed stretches the swing animation; a new swing restarts it, and holding attack keeps the slowed animation cycling.
+- **Notes** - toggle the inventory notes panel and set its position.
+- **Viewmodel** - first-person hand size, held item size, held item X/Y offset, and swing animation speed. Lowering swing speed stretches the swing animation; a new swing restarts it, and holding attack keeps the slowed animation cycling.
+- **Edit UI** — opens the draggable UI position editor.
 
 Status information (Hypixel/SkyBlock/location and price refresh state) is shown in the menu footer.
 
@@ -97,7 +99,7 @@ Open your inventory to see the **Notes** panel in the top-left corner:
 - Click the **+** button to add a note and start typing.
 - Click a note to edit it; **Enter** saves, **Esc** cancels, arrow keys/Home/End/Backspace/Delete work while editing.
 - Click **x** on a note to delete it.
-- Click the header to expand/collapse the panel.
+- Drag the header to move the panel; click the header to expand/collapse the panel.
 - Scroll with the mouse wheel through the note list.
 - Drag the bottom-right grip to resize the panel.
 

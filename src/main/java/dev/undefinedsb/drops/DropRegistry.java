@@ -87,6 +87,7 @@ public final class DropRegistry {
 						DropCategory.parse(string(object, "category", "")),
 						DropScene.parse(string(object, "scene", "")),
 						string(object, "priceKey", id),
+						string(object, "icon", ""),
 						number(object, "value", 0L)
 				);
 				this.addDrop(drop);

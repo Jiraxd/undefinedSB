@@ -8,7 +8,9 @@ public enum DropCategory {
 	FARMING("Farming"),
 	SLAYER("Slayer"),
 	DUNGEON("Dungeon"),
+	KUUDRA("Kuudra"),
 	FORAGING("Foraging"),
+	EVENT("Event"),
 	OTHER("Other");
 
 	private final String label;

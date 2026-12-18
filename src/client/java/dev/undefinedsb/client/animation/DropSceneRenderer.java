@@ -1,495 +1,420 @@
 package dev.undefinedsb.client.animation;
 
+import dev.undefinedsb.drops.DropDefinition;
+import dev.undefinedsb.drops.DropFormat;
 import dev.undefinedsb.drops.DropScene;
 import dev.undefinedsb.drops.DropTier;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.resources.DefaultPlayerSkin;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.minecraft.world.entity.player.PlayerSkin;
+import net.minecraft.world.item.ItemStack;
 
 public final class DropSceneRenderer {
-	private static final int SKIN = 0xFFF2C18D;
-	private static final int SKIN_SHADE = 0xFFD9A066;
-	private static final int EYE = 0xFF0F172A;
-	private static final int PANTS = 0xFF334155;
-	private static final int BOOTS = 0xFF111827;
-	private static final int STONE = 0xFF475569;
-	private static final int STONE_DARK = 0xFF334155;
-	private static final int STONE_LIGHT = 0xFF64748B;
-	private static final int DIRT = 0xFF78350F;
-	private static final int DIRT_DARK = 0xFF451A03;
-	private static final int WATER = 0xFF2563EB;
-	private static final int WATER_DARK = 0xFF1D4ED8;
-	private static final int WATER_LIGHT = 0xFF60A5FA;
-	private static final int WOOD = 0xFF92400E;
-	private static final int WOOD_DARK = 0xFF5B2608;
-	private static final int LEAF = 0xFF15803D;
-	private static final int LEAF_LIGHT = 0xFF22C55E;
-	private static final int LEAF_DARK = 0xFF0F5132;
-	private static final int STEEL = 0xFFCBD5E1;
-	private static final int STEEL_DARK = 0xFF64748B;
-	private static final int WHITE = 0xFFFFFFFF;
+	public static final int CANVAS_WIDTH = 48;
+	public static final int CANVAS_HEIGHT = 36;
 
-	private static final PixelSprite ANGLER = person(0xFFFBBF24, 0xFFB45309, 0xFF3B82F6, 0xFF1E3A8A);
-	private static final PixelSprite MINER = person(0xFFFDE047, 0xFF64748B, 0xFFF97316, 0xFF7C2D12);
-	private static final PixelSprite FARMER = person(0xFFFACC15, 0xFFDC2626, 0xFF16A34A, 0xFF14532D);
-	private static final PixelSprite LUMBERJACK = person(0xFF3B82F6, 0xFF1D4ED8, 0xFFDC2626, 0xFF7F1D1D);
-	private static final PixelSprite HERO = person(0xFF94A3B8, 0xFFEF4444, 0xFF475569, 0xFF1E293B);
+	private static final float ACTION_END = 0.58F;
+	private static final float REVEAL_START = 0.54F;
+	private static final float REVEAL_END = 0.84F;
+	private static final float TEXT_START = REVEAL_START;
+
+	private static final int WHITE = 0xFFFFFFFF;
+	private static final int TEXT_COLOR = 0xFFE5E7EB;
+	private static final int MUTED = 0xFF94A3B8;
+	private static final int VALUE_COLOR = 0xFFFDE68A;
+
+	private static final int STONE = 0xFF7C8799;
+	private static final int STONE_LIGHT = 0xFFA4B0C2;
+	private static final int STONE_DARK = 0xFF495468;
+	private static final int DIRT = 0xFF8B5A2B;
+	private static final int DIRT_DARK = 0xFF5C3A1A;
+	private static final int WOOD = 0xFF9A6B3F;
+	private static final int WOOD_DARK = 0xFF5B3A1E;
+	private static final int LEAF = 0xFF3F8B3D;
+	private static final int LEAF_LIGHT = 0xFF6BC45C;
+	private static final int WATER = 0xFF2F7DE1;
+	private static final int WATER_LIGHT = 0xFF8CC8FF;
+	private static final int WATER_DARK = 0xFF1D4FA8;
+	private static final int STEEL = 0xFFD7DEE8;
+	private static final int STEEL_DARK = 0xFF8C97A8;
+	private static final int GOLD = 0xFFF7C948;
+	private static final int GOLD_DARK = 0xFFB8860B;
+	private static final int SLIME = 0xFF8B5CF6;
+	private static final int SLIME_DARK = 0xFF5B21B6;
 
 	private DropSceneRenderer() {
 	}
 
-	private static PixelSprite person(int hat, int hatBand, int shirt, int accent) {
-		return PixelSprite.builder()
-				.color('H', hat)
-				.color('A', hatBand)
-				.color('S', SKIN)
-				.color('T', shirt)
-				.color('P', PANTS)
-				.color('B', BOOTS)
-				.color('E', EYE)
-				.add(
-						"..HHHH..",
-						".HHAAHH.",
-						"..SSSS..",
-						"..SESE..",
-						"..SSSS..",
-						".TTTTTT.",
-						"TTTAATTT",
-						".TTTTTT.",
-						"..PPPP..",
-						"..P..P..",
-						"..BBBB.."
-				)
-				.build();
+	public static void render(GuiGraphicsExtractor graphics, DropDefinition drop, int amount, int ox, int oy, int scale, float progress, DropTier tier) {
+		float p = clamp(progress);
+		SkinVisual skin = currentSkin();
+
+		switch (drop.scene()) {
+			case FISHING -> renderFishing(graphics, drop, skin, ox, oy, scale, p, tier);
+			case MINING -> renderMining(graphics, drop, skin, ox, oy, scale, p, tier);
+			case FARMING -> renderFarming(graphics, drop, skin, ox, oy, scale, p, tier);
+			case FORAGING -> renderForaging(graphics, drop, skin, ox, oy, scale, p, tier);
+			case COMBAT -> renderCombat(graphics, drop, skin, ox, oy, scale, p, tier);
+			case CHEST -> renderChest(graphics, drop, skin, ox, oy, scale, p, tier);
+		}
+
+		renderText(graphics, drop, amount, ox, oy, scale, p, tier);
 	}
 
-	public static void render(GuiGraphicsExtractor graphics, DropScene scene, int ox, int oy, int scale, float progress, DropTier tier) {
-		switch (scene) {
-			case FISHING -> renderFishing(graphics, ox, oy, scale, progress, tier);
-			case MINING -> renderMining(graphics, ox, oy, scale, progress, tier);
-			case FARMING -> renderFarming(graphics, ox, oy, scale, progress, tier);
-			case FORAGING -> renderForaging(graphics, ox, oy, scale, progress, tier);
-			case COMBAT -> renderCombat(graphics, ox, oy, scale, progress, tier);
-			case CHEST -> renderChest(graphics, ox, oy, scale, progress, tier);
-		}
-	}
+	private static void renderMining(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+		int bx = 30;
+		int by = 21;
 
-	private static void renderFishing(GuiGraphicsExtractor g, int ox, int oy, int s, float p, DropTier tier) {
-		rect(g, ox, oy, s, 0, 19, 11, 5, WOOD);
-		rect(g, ox, oy, s, 0, 19, 11, 1, 0xFFB45309);
-		rect(g, ox, oy, s, 0, 21, 11, 1, WOOD_DARK);
-		rect(g, ox, oy, s, 0, 23, 11, 1, WOOD_DARK);
-		rect(g, ox, oy, s, 11, 19, 25, 5, WATER);
-		rect(g, ox, oy, s, 11, 19, 25, 1, WATER_LIGHT);
-		rect(g, ox, oy, s, 11, 23, 25, 1, WATER_DARK);
+		if (p < ACTION_END) {
+			drawStoneBlock(g, ox, oy, s, bx, by, 8, 8, tier);
+			float damage = phase(p, 0.08F, ACTION_END);
+			int crackCount = Math.min(7, (int) (damage * 8.0F));
+			int[][] cracks = {{3, 2}, {4, 3}, {3, 4}, {5, 4}, {4, 5}, {2, 5}, {5, 6}};
 
-		int wave = (int) (p * 32.0F);
-
-		for (int x = 12; x < 35; x += 4) {
-			int shifted = (x + wave) % 6;
-
-			if (shifted < 2) {
-				rect(g, ox, oy, s, x, 20, 2, 1, WATER_LIGHT);
+			for (int i = 0; i < crackCount && i < cracks.length; i++) {
+				rect(g, ox, oy, s, bx + cracks[i][0], by + cracks[i][1], 1, 1, 0xFF1A2230);
 			}
 
-			if (shifted >= 3 && shifted < 5) {
-				rect(g, ox, oy, s, x, 22, 1, 1, WATER_LIGHT);
-			}
-		}
-
-		ANGLER.draw(g, ox + 4 * s, oy + 8 * s, s);
-		int handX = 11;
-		int handY = 13;
-		float action = phase(p, 0.18F, 0.55F);
-		int reel = (int) (Math.abs(Math.sin(action * Math.PI * 3.0F)) * 3.0F);
-		int tipX = 20 - reel;
-		int tipY = 6 + reel;
-		line(g, ox, oy, s, handX, handY, tipX, tipY, WOOD_DARK);
-		rect(g, ox, oy, s, tipX, tipY, 1, 1, WOOD);
-		int bobY = 19 + (((int) (p * 24.0F)) % 2);
-
-		if (p < 0.55F) {
-			line(g, ox, oy, s, tipX, tipY, 27, bobY, 0xFFE2E8F0);
-			rect(g, ox, oy, s, 27, bobY, 1, 2, 0xFFEF4444);
-			rect(g, ox, oy, s, 27, bobY, 1, 1, WHITE);
-		}
-
-		float splashT = phase(p, 0.22F, 0.56F);
-
-		if (splashT > 0.0F && splashT < 1.0F) {
-			for (int i = 0; i < 6; i++) {
-				double angle = Math.PI * (0.2 + i * 0.12);
-				int radius = 1 + (int) (splashT * 5.0F);
-				int px = 27 + (int) Math.round(Math.cos(angle) * radius);
-				int py = 20 - (int) Math.round(Math.sin(angle) * radius * 0.7F);
-
-				if (py < 19) {
-					py = 19;
-				}
-
-				rect(g, ox, oy, s, px, py, 1, 1, i % 2 == 0 ? WHITE : WATER_LIGHT);
-			}
-		}
-
-		if (p >= 0.55F) {
-			int itemY = revealY(19.0F, 8.0F, p, 0.55F, 0.82F, tier);
-			line(g, ox, oy, s, tipX, tipY, 27, itemY - 3, 0xFFE2E8F0);
-			drawGem(g, ox, oy, s, 27, itemY, tier);
-			drawPullBurst(g, ox, oy, s, 27, itemY, p, tier);
-			drawSparkles(g, ox, oy, s, 27, itemY, p, tier);
-		}
-	}
-
-	private static void renderMining(GuiGraphicsExtractor g, int ox, int oy, int s, float p, DropTier tier) {
-		rect(g, ox, oy, s, 0, 20, 36, 4, STONE_DARK);
-		rect(g, ox, oy, s, 0, 20, 36, 1, STONE);
-		rect(g, ox, oy, s, 2, 22, 4, 1, STONE);
-		rect(g, ox, oy, s, 30, 21, 3, 1, STONE);
-		int blockX = 21;
-		int blockY = 12;
-
-		if (p < 0.58F) {
-			rect(g, ox, oy, s, blockX, blockY, 8, 8, STONE);
-			rect(g, ox, oy, s, blockX, blockY, 8, 1, STONE_LIGHT);
-			rect(g, ox, oy, s, blockX, blockY + 7, 8, 1, 0xFF1E293B);
-			rect(g, ox, oy, s, blockX, blockY, 1, 8, STONE_LIGHT);
-			rect(g, ox, oy, s, blockX + 7, blockY, 1, 8, 0xFF1E293B);
-			drawOre(g, ox, oy, s, tier);
-
-			if (p > 0.25F) {
-				int cracks = Math.min(6, 1 + (int) ((p - 0.25F) * 18.0F));
-				int[][] crackCells = {{4, 2}, {3, 3}, {4, 4}, {5, 4}, {4, 5}, {3, 6}};
-
-				for (int i = 0; i < cracks && i < crackCells.length; i++) {
-					rect(g, ox, oy, s, blockX + crackCells[i][0], blockY + crackCells[i][1], 1, 1, 0xFF0F172A);
-				}
+			if (damage > 0.3F) {
+				int sparkX = bx + 4 + ((int) (p * 80.0F) % 3 - 1);
+				int sparkY = by + 2 + ((int) (p * 60.0F) % 4);
+				rect(g, ox, oy, s, sparkX, sparkY, 1, 1, tier == DropTier.NONE ? WHITE : tier.lightColor());
 			}
 		} else {
-			float burst = phase(p, 0.58F, 0.82F);
-
-			for (int i = 0; i < 8; i++) {
-				double angle = i * Math.PI / 4.0;
-				int dist = 2 + (int) (burst * 6.0F);
-				int px = 25 + (int) Math.round(Math.cos(angle) * dist);
-				int py = 16 + (int) Math.round(Math.sin(angle) * dist * 0.7F);
-				rect(g, ox, oy, s, px, py, 1, 1, i % 2 == 0 ? STONE_LIGHT : STONE);
-			}
+			drawBurst(g, ox, oy, s, bx + 4, by + 4, p, ACTION_END, 0.88F, tier == DropTier.NONE ? WHITE : tier.lightColor(), tier == DropTier.NONE ? STONE_LIGHT : tier.accentColor(), 8);
 		}
 
-		MINER.draw(g, ox + 4 * s, oy + 9 * s, s);
-		int handX = 12;
-		int handY = 14;
-		float swingT = phase(p, 0.12F, 0.58F);
-		float swing = (float) Math.abs(Math.sin(swingT * Math.PI * 3.0F));
-		int tipX = Math.round(lerp(15.0F, 21.0F, swing));
-		int tipY = Math.round(lerp(4.0F, 13.0F, swing));
-		line(g, ox, oy, s, handX, handY, tipX, tipY, WOOD_DARK);
-		rect(g, ox, oy, s, tipX - 1, tipY - 1, 3, 2, STEEL);
-		rect(g, ox, oy, s, tipX, tipY, 1, 1, WHITE);
-
-		if (p < 0.58F && swing > 0.9F) {
-			rect(g, ox, oy, s, 21, 13, 1, 1, WHITE);
-			rect(g, ox, oy, s, 20, 12, 1, 1, STEEL);
-		}
-
-		if (p >= 0.55F) {
-			int itemY = revealY(16.0F, 8.0F, p, 0.55F, 0.82F, tier);
-			drawGem(g, ox, oy, s, 25, itemY, tier);
-			drawPullBurst(g, ox, oy, s, 25, itemY, p, tier);
-			drawSparkles(g, ox, oy, s, 25, itemY, p, tier);
-		}
+		drawPerson(g, skin, ox, oy, s, DropScene.MINING, p);
+		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 24, 10);
 	}
 
-	private static void drawOre(GuiGraphicsExtractor g, int ox, int oy, int s, DropTier tier) {
-		int main = tier == DropTier.NONE ? 0xFF38BDF8 : tier.accentColor();
-		int light = tier == DropTier.NONE ? 0xFFBAE6FD : tier.lightColor();
-		int[][] spots = {{2, 2}, {5, 2}, {3, 4}, {6, 4}, {2, 6}, {5, 6}};
-
-		for (int[] spot : spots) {
-			rect(g, ox, oy, s, 21 + spot[0], 12 + spot[1], 1, 1, main);
-			rect(g, ox, oy, s, 21 + spot[0] + 1, 12 + spot[1], 1, 1, light);
-		}
-	}
-
-	private static void renderFarming(GuiGraphicsExtractor g, int ox, int oy, int s, float p, DropTier tier) {
-		rect(g, ox, oy, s, 0, 20, 36, 4, DIRT);
-		rect(g, ox, oy, s, 0, 20, 36, 1, 0xFFA16207);
-		rect(g, ox, oy, s, 0, 22, 36, 1, DIRT_DARK);
-		float cut = phase(p, 0.18F, 0.55F);
-		int[] stalks = {19, 23, 27, 31};
+	private static void renderFarming(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+		int bx = 30;
+		int by = 27;
+		rect(g, ox, oy, s, bx, by, 8, 7, DIRT);
+		rect(g, ox, oy, s, bx, by, 8, 1, 0xFFB98550);
+		rect(g, ox, oy, s, bx, by + 6, 8, 1, DIRT_DARK);
+		float cut = phase(p, 0.1F, 0.55F);
+		int[] stalks = {31, 34, 37};
 
 		for (int i = 0; i < stalks.length; i++) {
 			int x = stalks[i];
-			boolean cutThis = cut > (i + 1) * 0.2F + 0.05F;
+			boolean cutNow = cut > (i + 1) * 0.26F + 0.08F;
 
-			if (!cutThis) {
-				rect(g, ox, oy, s, x, 14, 1, 6, LEAF_LIGHT);
-				rect(g, ox, oy, s, x - 1, 16, 1, 1, LEAF);
-				rect(g, ox, oy, s, x + 1, 17, 1, 1, LEAF);
-				rect(g, ox, oy, s, x - 1, 12, 3, 1, 0xFFFACC15);
-				rect(g, ox, oy, s, x, 11, 1, 1, 0xFFFDE047);
-			} else {
-				float fly = (cut - ((i + 1) * 0.2F + 0.05F)) * 12.0F;
-				int px = x + (i % 2 == 0 ? 1 : -1) * (1 + (int) (fly * 0.4F));
-				int py = Math.max(2, 12 - (int) (fly * 0.9F));
-				rect(g, ox, oy, s, px, py, 2, 1, 0xFFFACC15);
+			if (!cutNow) {
+				rect(g, ox, oy, s, x, 18, 1, 9, LEAF_LIGHT);
+				rect(g, ox, oy, s, x - 1, 21, 1, 2, LEAF);
+				rect(g, ox, oy, s, x + 1, 23, 1, 2, LEAF);
+				rect(g, ox, oy, s, x - 1, 16, 3, 2, GOLD);
+				rect(g, ox, oy, s, x, 15, 1, 1, WHITE);
+			} else if (p < ACTION_END + 0.08F) {
+				float fly = phase(p, 0.1F + i * 0.1F, 0.62F);
+				int px = x + (i % 2 == 0 ? 2 : -2);
+				int py = Math.max(6, 16 - (int) (fly * 10.0F));
+				rect(g, ox, oy, s, px, py, 2, 1, GOLD);
 			}
 		}
 
-		FARMER.draw(g, ox + 4 * s, oy + 9 * s, s);
-		int handX = 12;
-		int handY = 14;
-		float swingT = phase(p, 0.12F, 0.55F);
-		float swing = (float) Math.abs(Math.sin(swingT * Math.PI * 2.0F));
-		int tipX = Math.round(lerp(14.0F, 20.0F, swing));
-		int tipY = Math.round(lerp(4.0F, 14.0F, swing));
-		line(g, ox, oy, s, handX, handY, tipX, tipY, WOOD_DARK);
-		rect(g, ox, oy, s, tipX, tipY, 2, 1, STEEL);
-		rect(g, ox, oy, s, tipX + 1, tipY + 1, 1, 1, STEEL_DARK);
-
-		if (p >= 0.55F) {
-			int itemY = revealY(16.0F, 8.0F, p, 0.55F, 0.82F, tier);
-			drawGem(g, ox, oy, s, 25, itemY, tier);
-			drawPullBurst(g, ox, oy, s, 25, itemY, p, tier);
-			drawSparkles(g, ox, oy, s, 25, itemY, p, tier);
-		}
+		drawPerson(g, skin, ox, oy, s, DropScene.FARMING, p);
+		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 23, 9);
 	}
 
-	private static void renderForaging(GuiGraphicsExtractor g, int ox, int oy, int s, float p, DropTier tier) {
-		rect(g, ox, oy, s, 0, 20, 36, 4, LEAF_DARK);
-		rect(g, ox, oy, s, 0, 20, 36, 1, LEAF_LIGHT);
-		int[] leafWidths = {6, 10, 12, 14, 14, 12, 12, 10, 8};
-		int leafTop = 2;
+	private static void renderForaging(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+		int bx = 30;
+		int by = 16;
+		int bw = 8;
+		int bh = 16;
 
-		for (int i = 0; i < leafWidths.length; i++) {
-			int width = leafWidths[i];
-			int x = 26 - width / 2;
-			rect(g, ox, oy, s, x, leafTop + i, width, 1, i < 3 ? LEAF_LIGHT : LEAF);
-		}
+		if (p < ACTION_END) {
+			rect(g, ox, oy, s, bx, by, bw, bh, WOOD);
+			rect(g, ox, oy, s, bx, by, 1, bh, 0xFFB68450);
+			rect(g, ox, oy, s, bx + bw - 1, by, 1, bh, WOOD_DARK);
+			rect(g, ox, oy, s, bx + 3, by + 2, 1, 10, WOOD_DARK);
+			rect(g, ox, oy, s, bx + 5, by + 5, 1, 8, WOOD_DARK);
+			float damage = phase(p, 0.1F, ACTION_END);
+			int marks = (int) (damage * 5.0F);
 
-		rect(g, ox, oy, s, 25, 11, 3, 9, WOOD);
-		rect(g, ox, oy, s, 25, 11, 1, 9, WOOD_DARK);
-		rect(g, ox, oy, s, 26, 14, 1, 2, WOOD_DARK);
-		rect(g, ox, oy, s, 27, 17, 1, 2, WOOD_DARK);
+			for (int i = 0; i < marks; i++) {
+				rect(g, ox, oy, s, bx + 2 + (i % 3), by + 7 + i * 2 % 8, 1, 1, 0xFF2E1B0C);
+			}
 
-		float hitT = phase(p, 0.2F, 0.55F);
+			if (damage > 0.25F) {
+				int frame = (int) (p * 70.0F);
+				int[] chipX = {34, 36, 33, 37};
+				int[] chipY = {20, 17, 15, 22};
 
-		if (hitT > 0.15F && hitT < 0.95F) {
-			int frame = (int) (p * 50.0F);
-			int[][] chips = {{21, 13}, {22, 10}, {20, 9}, {23, 7}};
-
-			for (int i = 0; i < chips.length; i++) {
-				if ((frame + i) % 3 != 0) {
-					int dy = (int) (hitT * 4.0F);
-					rect(g, ox, oy, s, chips[i][0], Math.max(0, chips[i][1] - dy), 1, 1, i % 2 == 0 ? WOOD : 0xFFF59E0B);
+				for (int i = 0; i < chipX.length; i++) {
+					if ((frame + i) % 3 != 0) {
+						rect(g, ox, oy, s, chipX[i], chipY[i], 1, 1, i % 2 == 0 ? GOLD : WOOD);
+					}
 				}
-			}
-		}
-
-		LUMBERJACK.draw(g, ox + 4 * s, oy + 9 * s, s);
-		int handX = 12;
-		int handY = 14;
-		float swingT = phase(p, 0.12F, 0.55F);
-		float swing = (float) Math.abs(Math.sin(swingT * Math.PI * 3.0F));
-		int tipX = Math.round(lerp(15.0F, 23.0F, swing));
-		int tipY = Math.round(lerp(4.0F, 12.0F, swing));
-		line(g, ox, oy, s, handX, handY, tipX, tipY, WOOD_DARK);
-		rect(g, ox, oy, s, tipX, tipY - 1, 2, 3, STEEL);
-		rect(g, ox, oy, s, tipX + 1, tipY, 1, 1, WHITE);
-
-		if (p >= 0.55F) {
-			int itemY = revealY(14.0F, 8.0F, p, 0.55F, 0.82F, tier);
-			drawGem(g, ox, oy, s, 26, itemY, tier);
-			drawPullBurst(g, ox, oy, s, 26, itemY, p, tier);
-			drawSparkles(g, ox, oy, s, 26, itemY, p, tier);
-		}
-	}
-
-	private static void renderCombat(GuiGraphicsExtractor g, int ox, int oy, int s, float p, DropTier tier) {
-		rect(g, ox, oy, s, 0, 20, 36, 4, 0xFF1E1B4B);
-		rect(g, ox, oy, s, 0, 20, 36, 1, 0xFF4338CA);
-		int[][] slab = {{3, 21, 5}, {22, 22, 6}, {31, 21, 4}};
-
-		for (int[] part : slab) {
-			rect(g, ox, oy, s, part[0], part[1], part[2], 1, 0xFF312E81);
-		}
-
-		float slash = phase(p, 0.1F, 0.42F);
-		int handX = 12;
-		int handY = 13;
-
-		if (p < 0.55F) {
-			int[] blobWidths = {4, 6, 8, 8, 8, 8, 8, 8};
-			boolean flash = slash > 0.42F && slash < 0.6F;
-			int body = flash ? WHITE : 0xFF7C3AED;
-			int shade = flash ? 0xFFE9D5FF : 0xFF4C1D95;
-
-			for (int i = 0; i < blobWidths.length; i++) {
-				int width = blobWidths[i];
-				int x = 27 - width / 2;
-				rect(g, ox, oy, s, x, 12 + i, width, 1, i >= blobWidths.length - 2 ? shade : body);
-			}
-
-			if (!flash) {
-				rect(g, ox, oy, s, 25, 14, 1, 2, 0xFFFDE047);
-				rect(g, ox, oy, s, 29, 14, 1, 2, 0xFFFDE047);
-				rect(g, ox, oy, s, 26, 17, 2, 1, 0xFF1E1B4B);
 			}
 		} else {
-			float poof = phase(p, 0.55F, 0.82F);
-
-			for (int i = 0; i < 8; i++) {
-				double angle = i * Math.PI / 4.0 + 0.3;
-				int dist = 2 + (int) (poof * 7.0F);
-				int px = 27 + (int) Math.round(Math.cos(angle) * dist);
-				int py = 15 + (int) Math.round(Math.sin(angle) * dist * 0.7F);
-				rect(g, ox, oy, s, px, py, 1, 1, i % 2 == 0 ? 0xFFA78BFA : WHITE);
-			}
+			drawBurst(g, ox, oy, s, bx + 4, by + 9, p, ACTION_END, 0.88F, tier == DropTier.NONE ? WHITE : tier.lightColor(), WOOD_DARK, 9);
 		}
 
-		HERO.draw(g, ox + 4 * s, oy + 9 * s, s);
-		double angle = lerp(-1.2, 1.1, slash);
-		int tipX = handX + (int) Math.round(Math.cos(angle) * 11.0);
-		int tipY = handY + (int) Math.round(Math.sin(angle) * 11.0);
-		tipX = Math.max(13, Math.min(23, tipX));
-		tipY = Math.max(3, Math.min(19, tipY));
-		line(g, ox, oy, s, handX, handY, tipX, tipY, STEEL);
-		rect(g, ox, oy, s, tipX, tipY, 1, 1, WHITE);
-
-		if (slash > 0.05F && slash < 0.85F) {
-			for (int i = 1; i <= 3; i++) {
-				double trail = angle - i * 0.16 * (slash - 0.05F) * 2.0F;
-				int trailX = handX + (int) Math.round(Math.cos(trail) * (11 - i));
-				int trailY = handY + (int) Math.round(Math.sin(trail) * (11 - i));
-
-				if (i == 3 || ((int) (p * 60.0F) + i) % 2 == 0) {
-					rect(g, ox, oy, s, Math.max(12, Math.min(23, trailX)), Math.max(3, Math.min(19, trailY)), 1, 1, 0xFF67E8F9);
-				}
-			}
-		}
-
-		if (p >= 0.55F) {
-			int itemY = revealY(15.0F, 8.0F, p, 0.55F, 0.82F, tier);
-			drawGem(g, ox, oy, s, 27, itemY, tier);
-			drawPullBurst(g, ox, oy, s, 27, itemY, p, tier);
-			drawSparkles(g, ox, oy, s, 27, itemY, p, tier);
-		}
+		rect(g, ox, oy, s, 28, 10, 2, 4, LEAF_LIGHT);
+		rect(g, ox, oy, s, 39, 9, 2, 4, LEAF);
+		drawPerson(g, skin, ox, oy, s, DropScene.FORAGING, p);
+		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 23, 9);
 	}
 
-	private static void renderChest(GuiGraphicsExtractor g, int ox, int oy, int s, float p, DropTier tier) {
-		rect(g, ox, oy, s, 0, 20, 36, 4, STONE_DARK);
-		rect(g, ox, oy, s, 0, 20, 36, 1, STONE);
-		float open = easeOut(phase(p, 0.18F, 0.42F));
+	private static void renderCombat(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+		int bx = 30;
+		int by = 23;
+		float slash = phase(p, 0.08F, 0.54F);
+		boolean flash = slash > 0.28F && slash < 0.48F;
+
+		if (p < ACTION_END) {
+			int body = flash ? WHITE : SLIME;
+			int shade = flash ? 0xFFEDE9FE : SLIME_DARK;
+			rect(g, ox, oy, s, bx + 1, by, 6, 8, body);
+			rect(g, ox, oy, s, bx, by + 2, 8, 4, body);
+			rect(g, ox, oy, s, bx + 1, by + 7, 6, 1, shade);
+			rect(g, ox, oy, s, bx + 2, by + 2, 2, 2, 0xFF1B1035);
+			rect(g, ox, oy, s, bx + 4, by + 2, 2, 2, 0xFF1B1035);
+		} else {
+			drawBurst(g, ox, oy, s, bx + 4, by + 4, p, ACTION_END, 0.88F, tier == DropTier.NONE ? WHITE : tier.lightColor(), SLIME, 9);
+		}
+
+		drawPerson(g, skin, ox, oy, s, DropScene.COMBAT, p);
+		drawSlashTrail(g, ox, oy, s, p);
+		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 23, 9);
+	}
+
+	private static void renderFishing(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+		int poolX = 29;
+		int poolY = 29;
+		int poolW = 11;
+		int poolH = 4;
+		rect(g, ox, oy, s, poolX, poolY, poolW, poolH, WATER);
+		rect(g, ox, oy, s, poolX, poolY, poolW, 1, WATER_LIGHT);
+		rect(g, ox, oy, s, poolX, poolY + poolH - 1, poolW, 1, WATER_DARK);
+		int wave = (int) (p * 28.0F);
+
+		for (int x = poolX + 1; x < poolX + poolW - 1; x += 3) {
+			if ((x + wave) % 5 < 2) {
+				rect(g, ox, oy, s, x, poolY + 1, 2, 1, WATER_LIGHT);
+			}
+		}
+
+		float bob = phase(p, 0.0F, ACTION_END);
+		int bobX = 34;
+		int bobY = poolY - 1 + (((int) (p * 24.0F)) % 2);
+		int tipX = 26;
+		int tipY = 7;
+		line(g, ox, oy, s, 19, 20, tipX, tipY, WOOD_DARK);
+		rect(g, ox, oy, s, tipX, tipY, 1, 1, WOOD);
+		boolean splashTime = splashActive(p);
+
+		if (!splashTime) {
+			line(g, ox, oy, s, tipX, tipY, bobX, bobY, 0xFFE2E8F0);
+			rect(g, ox, oy, s, bobX, bobY, 1, 2, 0xFFEF4444);
+			rect(g, ox, oy, s, bobX, bobY, 1, 1, WHITE);
+		} else {
+			float splash = phase(p, 0.48F, 0.72F);
+
+			for (int i = 0; i < 7; i++) {
+				double angle = Math.PI * (0.15 + i * 0.115);
+				int radius = 1 + (int) (splash * 5.0F);
+				int px = bobX + (int) Math.round(Math.cos(angle) * radius);
+				int py = poolY - (int) Math.round(Math.sin(angle) * radius * 0.7F);
+				rect(g, ox, oy, s, px, Math.max(poolY - 6, py), 1, 1, i % 2 == 0 ? WHITE : WATER_LIGHT);
+			}
+		}
+
+		drawPerson(g, skin, ox, oy, s, DropScene.FISHING, p);
+		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 25, 10);
+	}
+
+	private static void renderChest(GuiGraphicsExtractor g, DropDefinition drop, SkinVisual skin, int ox, int oy, int s, float p, DropTier tier) {
+		int bx = 29;
+		int by = 26;
+		float open = easeOut(phase(p, 0.14F, 0.44F));
 		int lidLift = Math.round(open * 4.0F);
-		rect(g, ox, oy, s, 21, 13 - lidLift, 12, 3, 0xFFB45309);
-		rect(g, ox, oy, s, 21, 13 - lidLift, 12, 1, 0xFFFBBF24);
-		rect(g, ox, oy, s, 21, 13 - lidLift, 1, 3, WOOD_DARK);
-		rect(g, ox, oy, s, 32, 13 - lidLift, 1, 3, WOOD_DARK);
-		rect(g, ox, oy, s, 22, 16, 10, 5, WOOD);
-		rect(g, ox, oy, s, 22, 16, 10, 1, open > 0.4F ? 0xFF1E293B : 0xFFB45309);
-		rect(g, ox, oy, s, 22, 20, 10, 1, WOOD_DARK);
-		rect(g, ox, oy, s, 22, 16, 1, 5, WOOD_DARK);
-		rect(g, ox, oy, s, 31, 16, 1, 5, WOOD_DARK);
-		rect(g, ox, oy, s, 26, 17, 2, 2, 0xFFFBBF24);
-		rect(g, ox, oy, s, 26, 17, 1, 1, 0xFFFEF3C7);
+		rect(g, ox, oy, s, bx, by, 10, 7, WOOD);
+		rect(g, ox, oy, s, bx, by, 10, 1, WOOD_DARK);
+		rect(g, ox, oy, s, bx, by + 6, 10, 1, WOOD_DARK);
+		rect(g, ox, oy, s, bx, by, 1, 7, WOOD_DARK);
+		rect(g, ox, oy, s, bx + 9, by, 1, 7, WOOD_DARK);
+		rect(g, ox, oy, s, bx + 4, by + 2, 2, 2, GOLD);
+		rect(g, ox, oy, s, bx + 4, by + 2, 1, 1, WHITE);
+		rect(g, ox, oy, s, bx, by - 3 - lidLift, 10, 3, 0xFFB98550);
+		rect(g, ox, oy, s, bx, by - 3 - lidLift, 10, 1, GOLD);
+		rect(g, ox, oy, s, bx, by - 3 - lidLift, 1, 3, WOOD_DARK);
+		rect(g, ox, oy, s, bx + 9, by - 3 - lidLift, 1, 3, WOOD_DARK);
 
-		if (open > 0.4F) {
-			int frame = (int) (p * 36.0F);
+		if (open > 0.4F && p < REVEAL_END + 0.08F) {
+			int frame = (int) (p * 42.0F);
+
 			for (int i = 0; i < 4; i++) {
-				int beamX = 23 + i * 3;
-
 				if ((frame + i) % 3 != 0) {
-					rect(g, ox, oy, s, beamX, 12 - (int) (open * 3.0F), 1, 3, i % 2 == 0 ? tier.lightColor() : WHITE);
+					rect(g, ox, oy, s, bx + 1 + i * 2, by - 5 - lidLift - (i % 2), 1, 2, i % 2 == 0 ? WHITE : GOLD);
 				}
 			}
 		}
 
-		if (p >= 0.4F) {
-			int itemY = revealY(15.0F, 7.0F, p, 0.4F, 0.76F, tier);
-			drawGem(g, ox, oy, s, 27, itemY, tier);
-			drawPullBurst(g, ox, oy, s, 27, itemY, p, tier);
-			drawSparkles(g, ox, oy, s, 27, itemY, p, tier);
-		}
+		drawPerson(g, skin, ox, oy, s, DropScene.CHEST, p);
+		drawRevealedItem(g, drop, ox, oy, s, p, tier, 34, 27, 9);
 	}
 
-	private static void drawGem(GuiGraphicsExtractor g, int ox, int oy, int s, int cx, int cy, DropTier tier) {
-		int main = tier == DropTier.NONE ? 0xFF38BDF8 : tier.accentColor();
-		int light = tier == DropTier.NONE ? 0xFFBAE6FD : tier.lightColor();
-		int[] widths = {1, 3, 5, 7, 5, 3, 1};
-
-		for (int row = 0; row < widths.length; row++) {
-			int width = widths[row];
-			int x = cx - width / 2;
-			int y = cy - 3 + row;
-			int color = row == 0 ? light : main;
-			rect(g, ox, oy, s, x, y, width, 1, color);
-
-			if (row == 2) {
-				rect(g, ox, oy, s, x + 1, y, 1, 1, WHITE);
-			}
-
-			if (row == 3) {
-				rect(g, ox, oy, s, x + 2, y, 1, 1, WHITE);
-				rect(g, ox, oy, s, x + 4, y, 1, 1, light);
-			}
-
-			if (row == 4) {
-				rect(g, ox, oy, s, x, y, 2, 1, light);
-			}
-		}
-	}
-
-	private static int revealY(float fromY, float toY, float p, float start, float end, DropTier tier) {
-		float rise = easeOut(phase(p, start, end));
-		float y = lerp(fromY, toY, rise);
-
-		if (rise >= 1.0F) {
-			float bounce = phase(p, end, end + 0.16F);
-
-			if (tier == DropTier.LARGE || tier == DropTier.CENTER) {
-				if (bounce > 0.0F && bounce < 1.0F) {
-					y -= (float) (Math.sin(bounce * Math.PI) * 1.8F);
-				}
-			} else if (((int) (p * 30.0F)) % 2 == 0) {
-				y += 1.0F;
-			}
-		}
-
-		return Math.round(y);
-	}
-
-	private static void drawPullBurst(GuiGraphicsExtractor g, int ox, int oy, int s, int cx, int cy, float p, DropTier tier) {
-		if (tier != DropTier.LARGE && tier != DropTier.CENTER) {
+	private static void drawRevealedItem(GuiGraphicsExtractor g, DropDefinition drop, int ox, int oy, int s, float p, DropTier tier, int cx, float fromY, float toY) {
+		if (p < REVEAL_START) {
 			return;
 		}
 
-		float burst = phase(p, 0.56F, 0.86F);
+		int itemY = revealY(fromY, toY, p, REVEAL_START, REVEAL_END, tier);
+		drawItem(g, drop, cx, itemY, ox, oy, s);
+		int radius = tier == DropTier.CENTER ? 9 : (tier == DropTier.LARGE ? 7 : 5);
+		drawBurst(g, ox, oy, s, cx, itemY, p, REVEAL_START + 0.02F, 0.86F,
+				tier == DropTier.NONE ? WHITE : tier.lightColor(),
+				tier == DropTier.NONE ? 0xFF38BDF8 : tier.accentColor(),
+				radius);
+		drawSparkles(g, ox, oy, s, cx, itemY, p, tier);
+	}
+
+	private static void drawStoneBlock(GuiGraphicsExtractor g, int ox, int oy, int s, int x, int y, int w, int h, DropTier tier) {
+		rect(g, ox, oy, s, x, y, w, h, STONE);
+		rect(g, ox, oy, s, x, y, w, 1, STONE_LIGHT);
+		rect(g, ox, oy, s, x, y + h - 1, w, 1, STONE_DARK);
+		rect(g, ox, oy, s, x, y, 1, h, STONE_LIGHT);
+		rect(g, ox, oy, s, x + w - 1, y, 1, h, STONE_DARK);
+		int oreMain = tier == DropTier.NONE ? 0xFF38BDF8 : tier.accentColor();
+		int oreLight = tier == DropTier.NONE ? 0xFFBAE6FD : tier.lightColor();
+		int[][] spots = {{2, 2}, {5, 2}, {3, 4}, {6, 4}, {2, 6}, {5, 6}};
+
+		for (int[] spot : spots) {
+			rect(g, ox, oy, s, x + spot[0], y + spot[1], 1, 1, oreMain);
+			rect(g, ox, oy, s, x + spot[0] + 1, y + spot[1], 1, 1, oreLight);
+		}
+	}
+
+	private static void drawPerson(GuiGraphicsExtractor g, SkinVisual skin, int ox, int oy, int s, DropScene scene, float p) {
+		int armW = skin.slim() ? 3 : 4;
+		int armX = 17;
+		// Back arm (screen left)
+		skinPart(g, skin, ox, oy, s, 9 - armW, 10, armW, 12, 44, 20, 44, 36);
+		// Legs
+		skinPart(g, skin, ox, oy, s, 9, 22, 4, 12, 4, 20, 4, 36);
+		skinPart(g, skin, ox, oy, s, 13, 22, 4, 12, 20, 52, 4, 52);
+		// Body
+		skinPart(g, skin, ox, oy, s, 9, 10, 8, 12, 20, 20, 20, 36);
+		// Head
+		skinPart(g, skin, ox, oy, s, 9, 2, 8, 8, 8, 8, 40, 8);
+		// Action arm (screen right) rotates around the shoulder
+		float pivotX = armX + armW / 2.0F;
+		float pivotY = 11.0F;
+		float angle = armAngle(scene, p);
+		float pivotPx = ox + pivotX * s;
+		float pivotPy = oy + pivotY * s;
+		g.pose().pushMatrix();
+		g.pose().translate(pivotPx, pivotPy);
+		g.pose().rotate(angle);
+		g.pose().translate(-pivotPx, -pivotPy);
+		skinPart(g, skin, ox, oy, s, armX, 10, armW, 12, 36, 52, 52, 52);
+
+		if (scene != DropScene.FISHING && scene != DropScene.CHEST) {
+			drawTool(g, ox, oy, s, scene, armX + armW / 2.0F, 20.5F);
+		}
+
+		g.pose().popMatrix();
+	}
+
+	private static float armAngle(DropScene scene, float p) {
+		float action = phase(p, 0.06F, 0.54F);
+
+		if (scene == DropScene.FISHING) {
+			return -0.35F + (float) Math.sin(action * Math.PI * 2.0F) * 0.05F;
+		}
+
+		if (scene == DropScene.CHEST) {
+			float open = easeOut(phase(p, 0.1F, 0.45F));
+			return -0.25F - open * 0.8F;
+		}
+
+		int swings = scene == DropScene.FARMING ? 2 : 3;
+		float swing = (float) Math.abs(Math.sin(action * Math.PI * swings));
+		return -0.15F - swing * 1.2F;
+	}
+
+	private static void drawTool(GuiGraphicsExtractor g, int ox, int oy, int s, DropScene scene, float handX, float handY) {
+		int hx = Math.round(handX);
+		int hy = Math.round(handY);
+
+		switch (scene) {
+			case MINING -> {
+				line(g, ox, oy, s, hx, hy, hx + 8, hy - 3, WOOD_DARK);
+				line(g, ox, oy, s, hx + 5, hy - 7, hx + 11, hy - 3, STEEL);
+				line(g, ox, oy, s, hx + 6, hy - 8, hx + 10, hy - 5, STEEL_DARK);
+				rect(g, ox, oy, s, hx + 8, hy - 4, 1, 1, WHITE);
+			}
+			case FARMING -> {
+				line(g, ox, oy, s, hx, hy, hx + 9, hy - 2, WOOD_DARK);
+				line(g, ox, oy, s, hx + 8, hy - 4, hx + 12, hy - 2, STEEL);
+				line(g, ox, oy, s, hx + 9, hy - 4, hx + 12, hy - 3, STEEL_DARK);
+			}
+			case FORAGING -> {
+				line(g, ox, oy, s, hx, hy, hx + 8, hy - 3, WOOD_DARK);
+				rect(g, ox, oy, s, hx + 7, hy - 7, 4, 4, STEEL);
+				rect(g, ox, oy, s, hx + 10, hy - 6, 1, 4, STEEL_DARK);
+				rect(g, ox, oy, s, hx + 8, hy - 7, 2, 1, WHITE);
+			}
+			case COMBAT -> {
+				line(g, ox, oy, s, hx, hy, hx + 3, hy - 5, WOOD_DARK);
+				line(g, ox, oy, s, hx + 2, hy - 4, hx + 10, hy - 9, STEEL);
+				line(g, ox, oy, s, hx + 3, hy - 3, hx + 10, hy - 8, STEEL_DARK);
+				line(g, ox, oy, s, hx + 1, hy - 6, hx + 5, hy - 3, GOLD);
+			}
+			default -> {
+			}
+		}
+	}
+
+	private static void drawSlashTrail(GuiGraphicsExtractor g, int ox, int oy, int s, float p) {
+		float slash = phase(p, 0.08F, 0.54F);
+
+		if (slash <= 0.05F || slash >= 0.9F) {
+			return;
+		}
+
+		int centerX = 25;
+		int centerY = 15;
+		int radius = 12;
+
+		for (int i = 0; i < 4; i++) {
+			double angle = -0.7 + slash * 1.5 + i * 0.12;
+			int px = centerX + (int) Math.round(Math.cos(angle) * radius);
+			int py = centerY + (int) Math.round(Math.sin(angle) * radius);
+			rect(g, ox, oy, s, px, py, 1, 1, i % 2 == 0 ? WHITE : 0xFF67E8F9);
+		}
+	}
+
+	private static void drawBurst(GuiGraphicsExtractor g, int ox, int oy, int s, int cx, int cy, float p, float start, float end, int color, int innerColor, int radiusMax) {
+		float burst = phase(p, start, end);
 
 		if (burst <= 0.0F || burst >= 1.0F) {
 			return;
 		}
 
-		int radius = 4 + (int) (burst * (tier == DropTier.CENTER ? 7.0F : 5.0F));
-		int color = tier.lightColor();
-		int innerColor = tier.accentColor();
+		int radius = 2 + (int) (burst * radiusMax);
 
 		for (int i = 0; i < 8; i++) {
 			double angle = i * Math.PI / 4.0 + 0.2;
 			int px = cx + (int) Math.round(Math.cos(angle) * radius);
-			int py = cy + (int) Math.round(Math.sin(angle) * radius * 0.7);
+			int py = cy + (int) Math.round(Math.sin(angle) * radius * 0.72);
+			rect(g, ox, oy, s, px, py, 1, 1, i % 2 == 0 ? color : innerColor);
 
-			dot(g, ox, oy, s, px, py, i % 2 == 0 ? color : innerColor);
-
-			if (i % 2 == 0 && radius > 5) {
+			if (i % 2 == 0 && radius > 4) {
 				int trailX = cx + (int) Math.round(Math.cos(angle) * (radius - 2));
-				int trailY = cy + (int) Math.round(Math.sin(angle) * (radius - 2) * 0.7);
-				dot(g, ox, oy, s, trailX, trailY, color);
+				int trailY = cy + (int) Math.round(Math.sin(angle) * (radius - 2) * 0.72);
+				rect(g, ox, oy, s, trailX, trailY, 1, 1, color);
 			}
-		}
-	}
-
-	private static void dot(GuiGraphicsExtractor g, int ox, int oy, int s, int x, int y, int color) {
-		if (x >= 0 && x < 36 && y >= 0 && y < 24) {
-			rect(g, ox, oy, s, x, y, 1, 1, color);
 		}
 	}
 
@@ -498,16 +423,16 @@ public final class DropSceneRenderer {
 			return;
 		}
 
-		int frame = (int) (p * 46.0F);
-		int[][] positions = {{-8, -4}, {8, -5}, {-7, 4}, {7, 5}, {0, -8}, {-2, 6}};
+		int frame = (int) (p * 44.0F);
+		int[][] positions = {{-7, -4}, {7, -4}, {-6, 4}, {6, 4}, {0, -7}, {-1, 6}};
 		int sparkleColor = tier == DropTier.NONE ? WHITE : tier.lightColor();
 
 		for (int i = 0; i < positions.length; i++) {
 			int f = (frame + i * 2) % 4;
 
 			if (f == 0 || f == 2) {
-				int x = Math.max(1, Math.min(34, cx + positions[i][0]));
-				int y = Math.max(1, Math.min(22, cy + positions[i][1]));
+				int x = cx + positions[i][0];
+				int y = cy + positions[i][1];
 				rect(g, ox, oy, s, x, y, 1, 1, WHITE);
 
 				if (f == 0) {
@@ -518,6 +443,113 @@ public final class DropSceneRenderer {
 				}
 			}
 		}
+	}
+
+	private static void drawItem(GuiGraphicsExtractor g, DropDefinition drop, int cx, int cy, int ox, int oy, int s) {
+		ItemStack stack = drop.iconStack();
+
+		if (stack.isEmpty()) {
+			return;
+		}
+
+		float itemScale = s / 2.0F;
+		int px = ox + Math.round((cx - 4.0F) * s);
+		int py = oy + Math.round((cy - 4.0F) * s);
+		g.pose().pushMatrix();
+		g.pose().translate(px, py);
+		g.pose().scale(itemScale, itemScale);
+		g.fakeItem(stack, 0, 0);
+		g.pose().popMatrix();
+	}
+
+	private static void renderText(GuiGraphicsExtractor g, DropDefinition drop, int amount, int ox, int oy, int s, float p, DropTier tier) {
+		if (p < TEXT_START) {
+			return;
+		}
+
+		Font font = Minecraft.getInstance().font;
+		int centerX = ox + (CANVAS_WIDTH / 2) * s;
+		int baseY = oy + CANVAS_HEIGHT * s + 2;
+		String name = drop.name();
+		float nameScale = 1.0F;
+
+		if (tier == DropTier.CENTER && font.width(name) * 2 + 16 <= g.guiWidth()) {
+			nameScale = 2.0F;
+		}
+
+		int nameColor = tier == DropTier.NONE ? TEXT_COLOR : tier.lightColor();
+		drawScaledCenteredText(g, font, name, centerX, baseY, nameColor, nameScale);
+		int valueY = baseY + (nameScale > 1.0F ? 22 : 14);
+		String value = valueText(drop, amount) + "  |  " + drop.category().label();
+		drawScaledCenteredText(g, font, value, centerX, valueY, VALUE_COLOR, 1.0F);
+	}
+
+	private static String valueText(DropDefinition drop, int amount) {
+		String coins = DropFormat.compactCoins(drop.value()) + " coins";
+		return amount > 1 ? "x" + amount + "  " + coins : coins;
+	}
+
+	private static void drawScaledCenteredText(GuiGraphicsExtractor g, Font font, String text, int centerX, int y, int color, float scale) {
+		if (scale == 1.0F) {
+			g.centeredText(font, text, centerX, y, color);
+			return;
+		}
+
+		g.pose().pushMatrix();
+		g.pose().translate(centerX, y);
+		g.pose().scale(scale, scale);
+		g.centeredText(font, text, 0, 0, color);
+		g.pose().popMatrix();
+	}
+
+	private static void skinPart(GuiGraphicsExtractor g, SkinVisual skin, int ox, int oy, int s, int x, int y, int w, int h, int u, int v, int overlayU, int overlayV) {
+		blitSkin(g, skin.texture(), ox, oy, s, x, y, w, h, u, v);
+		blitSkin(g, skin.texture(), ox, oy, s, x, y, w, h, overlayU, overlayV);
+	}
+
+	private static void blitSkin(GuiGraphicsExtractor g, Identifier texture, int ox, int oy, int s, int x, int y, int w, int h, int u, int v) {
+		g.blit(RenderPipelines.GUI_TEXTURED, texture, ox + x * s, oy + y * s, (float) u, (float) v, w * s, h * s, w, h, 64, 64);
+	}
+
+	private static SkinVisual currentSkin() {
+		Minecraft client = Minecraft.getInstance();
+
+		if (client.player != null) {
+			PlayerSkin skin = client.player.getSkin();
+
+			if (skin != null && skin.body() != null) {
+				Identifier texture = skin.body().texturePath();
+
+				if (texture != null) {
+					return new SkinVisual(texture, skin.model() == PlayerModelType.SLIM);
+				}
+			}
+		}
+
+		return new SkinVisual(DefaultPlayerSkin.getDefaultTexture(), false);
+	}
+
+	private static boolean splashActive(float p) {
+		return p >= 0.48F && p < 0.78F;
+	}
+
+	private static int revealY(float fromY, float toY, float p, float start, float end, DropTier tier) {
+		float rise = easeOut(phase(p, start, end));
+		float y = lerp(fromY, toY, rise);
+
+		if (rise >= 1.0F) {
+			float bounce = phase(p, end, Math.min(1.0F, end + 0.14F));
+
+			if (bounce > 0.0F && bounce < 1.0F) {
+				if (tier == DropTier.LARGE || tier == DropTier.CENTER) {
+					y -= (float) (Math.sin(bounce * Math.PI) * 1.6F);
+				} else if (((int) (p * 30.0F)) % 2 == 0) {
+					y -= 0.8F;
+				}
+			}
+		}
+
+		return Math.round(y);
 	}
 
 	private static void rect(GuiGraphicsExtractor g, int ox, int oy, int s, int x, int y, int w, int h, int color) {
@@ -553,11 +585,15 @@ public final class DropSceneRenderer {
 	}
 
 	private static float phase(float progress, float start, float end) {
-		return Math.max(0.0F, Math.min(1.0F, (progress - start) / (end - start)));
+		return clamp((progress - start) / (end - start));
+	}
+
+	private static float clamp(float value) {
+		return Math.max(0.0F, Math.min(1.0F, value));
 	}
 
 	private static float easeOut(float value) {
-		float inverted = 1.0F - value;
+		float inverted = 1.0F - clamp(value);
 		return 1.0F - inverted * inverted;
 	}
 
@@ -565,7 +601,6 @@ public final class DropSceneRenderer {
 		return from + (to - from) * t;
 	}
 
-	private static double lerp(double from, double to, double t) {
-		return from + (to - from) * t;
+	private record SkinVisual(Identifier texture, boolean slim) {
 	}
 }

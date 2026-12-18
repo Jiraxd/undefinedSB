@@ -24,6 +24,9 @@ public final class UndefinedConfig {
 	public static final UndefinedConfig INSTANCE = new UndefinedConfig();
 
 	private static final String FILE_NAME = UndefinedSB.MOD_ID + ".json";
+	private static final int SCHEMA_VERSION = 2;
+	private static final int OLD_PURPLE_ACCENT = 0xFFA855F7;
+	private static final int DEFAULT_BLUE_ACCENT = 0xFF38BDF8;
 
 	private final Map<String, ConfigOption<?>> options = new LinkedHashMap<>();
 	private final Map<String, Boolean> dropOverrides = new LinkedHashMap<>();
@@ -116,6 +119,8 @@ public final class UndefinedConfig {
 			resetOption(option);
 		}
 
+		int loadedSchema = SCHEMA_VERSION;
+
 		if (Files.isRegularFile(file)) {
 			try {
 				String json = Files.readString(file, StandardCharsets.UTF_8);
@@ -123,6 +128,17 @@ public final class UndefinedConfig {
 
 				if (rootElement.isJsonObject()) {
 					JsonObject root = rootElement.getAsJsonObject();
+
+					if (root.has("schemaVersion")) {
+						try {
+							loadedSchema = root.get("schemaVersion").getAsInt();
+						} catch (RuntimeException ignored) {
+							loadedSchema = 0;
+						}
+					} else {
+						loadedSchema = 0;
+					}
+
 					JsonElement optionsElement = root.get("options");
 
 					if (optionsElement != null && optionsElement.isJsonObject()) {
@@ -154,6 +170,14 @@ public final class UndefinedConfig {
 			}
 		}
 
+		if (loadedSchema < 2) {
+			ConfigOption<?> accent = this.options.get("ui.accentColor");
+
+			if (accent instanceof ColorOption color && color.get() == OLD_PURPLE_ACCENT) {
+				color.load(DEFAULT_BLUE_ACCENT);
+			}
+		}
+
 		this.loaded = true;
 		this.save();
 	}
@@ -176,7 +200,7 @@ public final class UndefinedConfig {
 		}
 
 		JsonObject root = new JsonObject();
-		root.addProperty("schemaVersion", 1);
+		root.addProperty("schemaVersion", SCHEMA_VERSION);
 
 		JsonObject optionsObject = new JsonObject();
 

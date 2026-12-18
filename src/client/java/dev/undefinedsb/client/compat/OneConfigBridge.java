@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import org.polyfrost.compose.render.PolyColor;
 import org.polyfrost.oneconfig.api.config.v1.Config;
 import org.polyfrost.oneconfig.api.config.v1.MetaKeys;
 import org.polyfrost.oneconfig.api.config.v1.MetaKeysKt;
@@ -18,6 +19,7 @@ import org.polyfrost.oneconfig.api.config.v1.Visualizer;
 
 import dev.undefinedsb.UndefinedSB;
 import dev.undefinedsb.config.BooleanOption;
+import dev.undefinedsb.config.ColorOption;
 import dev.undefinedsb.config.ConfigOption;
 import dev.undefinedsb.config.IntOption;
 import dev.undefinedsb.config.UndefinedConfig;
@@ -83,6 +85,19 @@ public final class OneConfigBridge extends Config {
 
 				tree.put(numberProperty);
 				property = numberProperty;
+			} else if (option instanceof ColorOption color) {
+				Property<PolyColor> colorProperty = Properties.simple(
+						propertyId,
+						color.title(),
+						color.description(),
+						new PolyColor(color.defaultValue()),
+						PolyColor.class
+				);
+				MetaKeysKt.set(colorProperty, MetaKeys.VISUALIZER, Visualizer.ColorVisualizer.class);
+				MetaKeysKt.set(colorProperty, MetaKeys.CATEGORY, color.category());
+				MetaKeysKt.set(colorProperty, MetaKeys.SUBCATEGORY, "General");
+				tree.put(colorProperty);
+				property = colorProperty;
 			}
 
 			if (property != null) {
@@ -148,7 +163,11 @@ public final class OneConfigBridge extends Config {
 			Property<?> property = this.optionProperties.get(option.id());
 
 			if (property != null) {
-				bindOption(option, property);
+				if (option instanceof ColorOption color) {
+					bindColorOption(color, property);
+				} else {
+					bindOption(option, property);
+				}
 			}
 		}
 
@@ -180,7 +199,25 @@ public final class OneConfigBridge extends Config {
 
 	@SuppressWarnings("unchecked")
 	private static <T> void writeOption(ConfigOption<T> option, Property<?> rawProperty) {
+		if (option instanceof ColorOption color && rawProperty instanceof Property<?> rawColorProperty) {
+			((Property<PolyColor>) rawColorProperty).setAsSilently(new PolyColor(color.get()));
+			return;
+		}
+
 		((Property<T>) rawProperty).setAsSilently(option.get());
+	}
+
+	@SuppressWarnings("unchecked")
+	private static void bindColorOption(ColorOption option, Property<?> rawProperty) {
+		Property<PolyColor> property = (Property<PolyColor>) rawProperty;
+		property.setAsSilently(new PolyColor(option.get()));
+		property.addCallback(value -> {
+			if (value != null) {
+				option.set(value.getArgb());
+			}
+
+			return false;
+		});
 	}
 
 	private void attachListeners() {

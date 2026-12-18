@@ -10,7 +10,8 @@ import com.google.gson.JsonElement;
 public abstract class ConfigOption<T> {
 	public enum Kind {
 		BOOLEAN,
-		INT
+		INT,
+		COLOR
 	}
 
 	private final String id;

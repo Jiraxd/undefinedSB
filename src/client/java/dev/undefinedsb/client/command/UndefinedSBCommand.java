@@ -3,6 +3,7 @@ package dev.undefinedsb.client.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 
+import dev.undefinedsb.client.config.GuiPositionsScreen;
 import dev.undefinedsb.client.config.UndefinedConfigScreen;
 import dev.undefinedsb.client.ping.PingService;
 
@@ -20,6 +21,7 @@ public final class UndefinedSBCommand {
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
 				ClientCommands.literal("undefinedsb")
 						.executes(UndefinedSBCommand::openConfig)
+						.then(ClientCommands.literal("gui").executes(UndefinedSBCommand::openGui))
 						.then(ClientCommands.literal("ping").executes(UndefinedSBCommand::ping))
 		));
 	}
@@ -27,6 +29,12 @@ public final class UndefinedSBCommand {
 	private static int openConfig(CommandContext<FabricClientCommandSource> context) {
 		FabricClientCommandSource source = context.getSource();
 		source.getClient().execute(() -> source.getClient().setScreenAndShow(new UndefinedConfigScreen()));
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int openGui(CommandContext<FabricClientCommandSource> context) {
+		FabricClientCommandSource source = context.getSource();
+		source.getClient().execute(() -> source.getClient().setScreenAndShow(new GuiPositionsScreen(false)));
 		return Command.SINGLE_SUCCESS;
 	}
 

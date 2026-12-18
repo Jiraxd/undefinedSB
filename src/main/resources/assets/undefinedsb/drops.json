@@ -10,6 +10,7 @@
       "category": "FISHING",
       "scene": "FISHING",
       "priceKey": "TIKI_MASK",
+      "icon": "minecraft:player_head",
       "value": 104859998
     },
     {
@@ -22,6 +23,7 @@
       "category": "FISHING",
       "scene": "FISHING",
       "priceKey": "PRINCE_CROWN_JEWEL",
+      "icon": "minecraft:diamond",
       "value": 89179999
     },
     {
@@ -33,6 +35,7 @@
       "category": "FISHING",
       "scene": "FISHING",
       "priceKey": "TITANOBOA_SHED",
+      "icon": "minecraft:leather",
       "value": 45000003
     },
     {
@@ -44,6 +47,7 @@
       "category": "FISHING",
       "scene": "FISHING",
       "priceKey": "RADIOACTIVE_VIAL",
+      "icon": "minecraft:experience_bottle",
       "value": 13791387
     },
     {
@@ -55,6 +59,7 @@
       "category": "FISHING",
       "scene": "FISHING",
       "priceKey": "POCKET_SIZED_IGLOO",
+      "icon": "minecraft:snow_block",
       "value": 6050001
     },
     {
@@ -67,6 +72,7 @@
       "category": "FISHING",
       "scene": "FISHING",
       "priceKey": "PET_BABY_YETI",
+      "icon": "minecraft:snowball",
       "value": 980000
     },
     {
@@ -79,6 +85,7 @@
       "category": "FISHING",
       "scene": "FISHING",
       "priceKey": "PET_SQUID",
+      "icon": "minecraft:ink_sac",
       "value": 49000
     },
     {
@@ -90,6 +97,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "DIVAN_ALLOY",
+      "icon": "minecraft:netherite_ingot",
       "value": 1666000000
     },
     {
@@ -101,6 +109,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "DIVAN_FRAGMENT",
+      "icon": "minecraft:amethyst_shard",
       "value": 474466
     },
     {
@@ -112,6 +121,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "PLASMA",
+      "icon": "minecraft:glowstone_dust",
       "value": 290074
     },
     {
@@ -123,6 +133,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "BEJEWELED_HANDLE",
+      "icon": "minecraft:blaze_rod",
       "value": 269671
     },
     {
@@ -134,6 +145,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "SUSPICIOUS_SCRAP",
+      "icon": "minecraft:paper",
       "value": 121170
     },
     {
@@ -145,6 +157,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "SORROW",
+      "icon": "minecraft:ghast_tear",
       "value": 111396
     },
     {
@@ -156,6 +169,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "MOONGLADE_JEWEL",
+      "icon": "minecraft:emerald",
       "value": 107032
     },
     {
@@ -164,9 +178,10 @@
       "aliases": [
         "Refined Mineral"
       ],
-      "category": "MINING",
+      "category": "EVENT",
       "scene": "MINING",
       "priceKey": "REFINED_MINERAL",
+      "icon": "minecraft:iron_ingot",
       "value": 97007
     },
     {
@@ -178,6 +193,7 @@
       "category": "MINING",
       "scene": "MINING",
       "priceKey": "GLACITE_JEWEL",
+      "icon": "minecraft:packed_ice",
       "value": 80207
     },
     {
@@ -189,6 +205,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "RAY_OF_HELIOS",
+      "icon": "minecraft:blaze_powder",
       "value": 1175020000
     },
     {
@@ -200,7 +217,8 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "DYE_WILD_STRAWBERRY",
-      "value": 130340000
+      "icon": "minecraft:red_dye",
+      "value": 107800000
     },
     {
       "id": "BURROWING_SPORES",
@@ -211,6 +229,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "BURROWING_SPORES",
+      "icon": "minecraft:spore_blossom",
       "value": 2105872
     },
     {
@@ -222,6 +241,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "RAREFINDER_GARDEN_CHIP",
+      "icon": "minecraft:redstone",
       "value": 988785
     },
     {
@@ -233,6 +253,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "HELIANTHUS",
+      "icon": "minecraft:sunflower",
       "value": 493101
     },
     {
@@ -241,9 +262,10 @@
       "aliases": [
         "Cane Knot"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "CANE_KNOT",
+      "icon": "minecraft:sugar_cane",
       "value": 312614
     },
     {
@@ -252,9 +274,10 @@
       "aliases": [
         "Carrot Zest"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "CARROT_ZEST",
+      "icon": "minecraft:carrot",
       "value": 250046
     },
     {
@@ -266,6 +289,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "FERMENTO",
+      "icon": "minecraft:brown_mushroom",
       "value": 245713
     },
     {
@@ -278,6 +302,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "PET_SLUG",
+      "icon": "minecraft:slime_ball",
       "value": 245000
     },
     {
@@ -289,6 +314,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "OVERCLOCKER_3000",
+      "icon": "minecraft:clock",
       "value": 243000
     },
     {
@@ -297,9 +323,10 @@
       "aliases": [
         "Crystalized Moonlight"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "CRYSTALIZED_MOONLIGHT",
+      "icon": "minecraft:quartz",
       "value": 180013
     },
     {
@@ -308,9 +335,10 @@
       "aliases": [
         "Designer Coffee Beans"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "DESIGNER_COFFEE_BEANS",
+      "icon": "minecraft:cocoa_beans",
       "value": 178277
     },
     {
@@ -319,9 +347,10 @@
       "aliases": [
         "Botroot"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "BOTROOT",
+      "icon": "minecraft:beetroot",
       "value": 119989
     },
     {
@@ -330,9 +359,10 @@
       "aliases": [
         "Melon Juice"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "MELON_JUICE",
+      "icon": "minecraft:melon_slice",
       "value": 117850
     },
     {
@@ -341,9 +371,10 @@
       "aliases": [
         "Cactus Flower"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "CACTUS_FLOWER",
+      "icon": "minecraft:cactus",
       "value": 117758
     },
     {
@@ -352,9 +383,10 @@
       "aliases": [
         "Floral Gelatin"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "FLORAL_GELATIN",
+      "icon": "minecraft:pink_dye",
       "value": 104822
     },
     {
@@ -366,6 +398,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_CRICKET_CHOIR",
+      "icon": "minecraft:music_disc_cat",
       "value": 97020
     },
     {
@@ -377,6 +410,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_BEETLE",
+      "icon": "minecraft:music_disc_cat",
       "value": 97020
     },
     {
@@ -388,6 +422,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_IMAGINE_DRAGONFLIES",
+      "icon": "minecraft:music_disc_cat",
       "value": 95060
     },
     {
@@ -396,9 +431,10 @@
       "aliases": [
         "Salted Sunflower Seeds"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "SALTED_SUNFLOWER_SEEDS",
+      "icon": "minecraft:wheat_seeds",
       "value": 94402
     },
     {
@@ -410,6 +446,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_FIREFLY",
+      "icon": "minecraft:music_disc_cat",
       "value": 92120
     },
     {
@@ -421,6 +458,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_CICADA_SYMPHONY",
+      "icon": "minecraft:music_disc_cat",
       "value": 88200
     },
     {
@@ -432,6 +470,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_EARTHWORM_ENSEMBLE",
+      "icon": "minecraft:music_disc_cat",
       "value": 88198
     },
     {
@@ -443,6 +482,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_PRAY_FOR_ME",
+      "icon": "minecraft:music_disc_cat",
       "value": 87220
     },
     {
@@ -454,6 +494,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_PRETTY_FLY",
+      "icon": "minecraft:music_disc_cat",
       "value": 87220
     },
     {
@@ -465,6 +506,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_RODENT_REVOLUTION",
+      "icon": "minecraft:music_disc_cat",
       "value": 81340
     },
     {
@@ -476,6 +518,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "SQUASH",
+      "icon": "minecraft:pumpkin",
       "value": 78808
     },
     {
@@ -487,6 +530,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_BUZZIN_BEATS",
+      "icon": "minecraft:music_disc_cat",
       "value": 68600
     },
     {
@@ -495,9 +539,10 @@
       "aliases": [
         "Cornucopia"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "CORNUCOPIA",
+      "icon": "minecraft:golden_apple",
       "value": 65410
     },
     {
@@ -509,6 +554,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "VINYL_DYNAMITES",
+      "icon": "minecraft:music_disc_cat",
       "value": 62719
     },
     {
@@ -517,9 +563,10 @@
       "aliases": [
         "Aggourdian"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "AGGOURDIAN",
+      "icon": "minecraft:iron_ingot",
       "value": 60000
     },
     {
@@ -528,9 +575,10 @@
       "aliases": [
         "Feastfungus"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "FEASTFUNGUS",
+      "icon": "minecraft:brown_mushroom",
       "value": 48888
     },
     {
@@ -542,6 +590,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "MUTANT_NETHER_STALK",
+      "icon": "minecraft:nether_wart",
       "value": 37714
     },
     {
@@ -553,6 +602,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "CROPIE",
+      "icon": "minecraft:wheat",
       "value": 24088
     },
     {
@@ -564,6 +614,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "ETHEREAL_VINE",
+      "icon": "minecraft:vine",
       "value": 18214
     },
     {
@@ -575,6 +626,7 @@
       "category": "FARMING",
       "scene": "FARMING",
       "priceKey": "WARTY",
+      "icon": "minecraft:nether_wart",
       "value": 8778
     },
     {
@@ -583,9 +635,10 @@
       "aliases": [
         "Deepfries"
       ],
-      "category": "FARMING",
+      "category": "EVENT",
       "scene": "FARMING",
       "priceKey": "DEEPFRIES",
+      "icon": "minecraft:potato",
       "value": 1001
     },
     {
@@ -597,6 +650,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "PRIMORDIAL_EYE",
+      "icon": "minecraft:ender_eye",
       "value": 137199998
     },
     {
@@ -608,6 +662,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "JUDGEMENT_CORE",
+      "icon": "minecraft:nether_star",
       "value": 102900000
     },
     {
@@ -619,6 +674,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "WARDEN_HEART",
+      "icon": "minecraft:heart_of_the_sea",
       "value": 46060000
     },
     {
@@ -630,6 +686,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "HIGH_CLASS_ARCHFIEND_DICE",
+      "icon": "minecraft:bone",
       "value": 28273000
     },
     {
@@ -639,9 +696,10 @@
         "Enchanted Book (Chimera I)",
         "Chimera I"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "ENCHANTMENT_ULTIMATE_CHIMERA_1",
+      "icon": "minecraft:enchanted_book",
       "value": 21000005
     },
     {
@@ -650,9 +708,10 @@
       "aliases": [
         "Braided Griffin Feather"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "BRAIDED_GRIFFIN_FEATHER",
+      "icon": "minecraft:feather",
       "value": 20133502
     },
     {
@@ -661,9 +720,10 @@
       "aliases": [
         "Manti-core"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "MANTI_CORE",
+      "icon": "minecraft:spider_eye",
       "value": 16562000
     },
     {
@@ -675,6 +735,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "SHRIVELED_WASP",
+      "icon": "minecraft:spider_eye",
       "value": 13720000
     },
     {
@@ -686,6 +747,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "ENDSTONE_IDOL",
+      "icon": "minecraft:end_stone",
       "value": 11988867
     },
     {
@@ -694,9 +756,10 @@
       "aliases": [
         "Shimmering Wool"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "SHIMMERING_WOOL",
+      "icon": "minecraft:white_wool",
       "value": 10192000
     },
     {
@@ -705,9 +768,10 @@
       "aliases": [
         "Minos Relic"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "MINOS_RELIC",
+      "icon": "minecraft:gold_ingot",
       "value": 8819998
     },
     {
@@ -719,6 +783,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "SEVERED_HAND",
+      "icon": "minecraft:rotten_flesh",
       "value": 7611704
     },
     {
@@ -730,6 +795,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "SCYTHE_BLADE",
+      "icon": "minecraft:iron_sword",
       "value": 6076000
     },
     {
@@ -741,6 +807,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "DIGESTED_MOSQUITO",
+      "icon": "minecraft:rotten_flesh",
       "value": 5644799
     },
     {
@@ -752,6 +819,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "SHARD_OF_THE_SHREDDED",
+      "icon": "minecraft:phantom_membrane",
       "value": 5390000
     },
     {
@@ -760,9 +828,10 @@
       "aliases": [
         "Fateful Stinger"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "FATEFUL_STINGER",
+      "icon": "minecraft:arrow",
       "value": 4371595
     },
     {
@@ -774,6 +843,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "OVERFLUX_CAPACITOR",
+      "icon": "minecraft:redstone_block",
       "value": 2744000
     },
     {
@@ -785,6 +855,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "ENSNARED_SNAIL",
+      "icon": "minecraft:nautilus_shell",
       "value": 1101913
     },
     {
@@ -796,6 +867,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "RED_CLAW_EGG",
+      "icon": "minecraft:egg",
       "value": 343000
     },
     {
@@ -808,6 +880,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "PET_BAL",
+      "icon": "minecraft:blaze_powder",
       "value": 181300
     },
     {
@@ -819,6 +892,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "SINFUL_DICE",
+      "icon": "minecraft:bone",
       "value": 143080
     },
     {
@@ -827,9 +901,10 @@
       "aliases": [
         "Griffin Feather"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "GRIFFIN_FEATHER",
+      "icon": "minecraft:feather",
       "value": 110001
     },
     {
@@ -841,6 +916,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "POCKET_ESPRESSO_MACHINE",
+      "icon": "minecraft:brewing_stand",
       "value": 97020
     },
     {
@@ -852,6 +928,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "REVENANT_VISCERA",
+      "icon": "minecraft:rotten_flesh",
       "value": 36001
     },
     {
@@ -860,9 +937,10 @@
       "aliases": [
         "Mythos Fragment"
       ],
-      "category": "SLAYER",
+      "category": "EVENT",
       "scene": "COMBAT",
       "priceKey": "MYTHOS_FRAGMENT",
+      "icon": "minecraft:quartz",
       "value": 20407
     },
     {
@@ -874,6 +952,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "BLAZE_ROD_DISTILLATE",
+      "icon": "minecraft:blaze_powder",
       "value": 18002
     },
     {
@@ -885,6 +964,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "REVENANT_CATALYST",
+      "icon": "minecraft:ghast_tear",
       "value": 8003
     },
     {
@@ -896,6 +976,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "NULL_ATOM",
+      "icon": "minecraft:ender_pearl",
       "value": 5824
     },
     {
@@ -907,6 +988,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "TRANSMISSION_TUNER",
+      "icon": "minecraft:redstone",
       "value": 4040
     },
     {
@@ -918,6 +1000,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "HAZMAT_ENDERMAN",
+      "icon": "minecraft:ender_pearl",
       "value": 3436
     },
     {
@@ -929,6 +1012,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "GLOWSTONE_DUST_DISTILLATE",
+      "icon": "minecraft:glowstone_dust",
       "value": 3035
     },
     {
@@ -940,6 +1024,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "TOXIC_ARROW_POISON",
+      "icon": "minecraft:arrow",
       "value": 2456
     },
     {
@@ -951,6 +1036,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "MAGMA_CREAM_DISTILLATE",
+      "icon": "minecraft:magma_cream",
       "value": 2005
     },
     {
@@ -962,6 +1048,7 @@
       "category": "SLAYER",
       "scene": "COMBAT",
       "priceKey": "UNDEAD_CATALYST",
+      "icon": "minecraft:bone",
       "value": 1986
     },
     {
@@ -973,6 +1060,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "NECRON_HANDLE",
+      "icon": "minecraft:stick",
       "value": 427770000
     },
     {
@@ -981,9 +1069,10 @@
       "aliases": [
         "Kuudra's Heart"
       ],
-      "category": "DUNGEON",
+      "category": "KUUDRA",
       "scene": "CHEST",
       "priceKey": "KUUDRAS_HEART",
+      "icon": "minecraft:heart_of_the_sea",
       "value": 185220000
     },
     {
@@ -995,6 +1084,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "SHADOW_WARP_SCROLL",
+      "icon": "minecraft:paper",
       "value": 178237812
     },
     {
@@ -1006,6 +1096,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "WITHER_SHIELD_SCROLL",
+      "icon": "minecraft:paper",
       "value": 168355035
     },
     {
@@ -1017,6 +1108,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "IMPLOSION_SCROLL",
+      "icon": "minecraft:paper",
       "value": 162569674
     },
     {
@@ -1025,9 +1117,10 @@
       "aliases": [
         "Kuudra's Lung"
       ],
-      "category": "DUNGEON",
+      "category": "KUUDRA",
       "scene": "CHEST",
       "priceKey": "KUUDRAS_LUNG",
+      "icon": "minecraft:phantom_membrane",
       "value": 86239999
     },
     {
@@ -1039,6 +1132,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "GIANTS_SWORD",
+      "icon": "minecraft:netherite_sword",
       "value": 49000000
     },
     {
@@ -1047,9 +1141,10 @@
       "aliases": [
         "Kuudra's Kidney"
       ],
-      "category": "DUNGEON",
+      "category": "KUUDRA",
       "scene": "CHEST",
       "priceKey": "KUUDRAS_KIDNEY",
+      "icon": "minecraft:rotten_flesh",
       "value": 28580940
     },
     {
@@ -1061,6 +1156,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "SHADOW_FURY",
+      "icon": "minecraft:netherite_sword",
       "value": 15679999
     },
     {
@@ -1072,6 +1168,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "RECOMBOBULATOR_3000",
+      "icon": "minecraft:redstone_block",
       "value": 10831751
     },
     {
@@ -1083,6 +1180,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "LAST_BREATH",
+      "icon": "minecraft:bow",
       "value": 5880000
     },
     {
@@ -1094,6 +1192,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "LIVID_DAGGER",
+      "icon": "minecraft:iron_sword",
       "value": 5880000
     },
     {
@@ -1105,6 +1204,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "ICE_SPRAY_WAND",
+      "icon": "minecraft:blue_ice",
       "value": 5488000
     },
     {
@@ -1116,6 +1216,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "BONZO_STAFF",
+      "icon": "minecraft:blaze_rod",
       "value": 3233999
     },
     {
@@ -1127,6 +1228,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "FLOWER_OF_TRUTH",
+      "icon": "minecraft:poppy",
       "value": 2940000
     },
     {
@@ -1135,9 +1237,10 @@
       "aliases": [
         "Kuudra Tentacle"
       ],
-      "category": "DUNGEON",
+      "category": "KUUDRA",
       "scene": "CHEST",
       "priceKey": "KUUDRA_TENTACLE",
+      "icon": "minecraft:ink_sac",
       "value": 2850007
     },
     {
@@ -1149,6 +1252,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "SPIRIT_SWORD",
+      "icon": "minecraft:iron_sword",
       "value": 2646000
     },
     {
@@ -1160,6 +1264,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "FUMING_POTATO_BOOK",
+      "icon": "minecraft:book",
       "value": 1608129
     },
     {
@@ -1171,6 +1276,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "SCARF_STUDIES",
+      "icon": "minecraft:book",
       "value": 1197778
     },
     {
@@ -1179,9 +1285,10 @@
       "aliases": [
         "Kuudra Mandible"
       ],
-      "category": "DUNGEON",
+      "category": "KUUDRA",
       "scene": "CHEST",
       "priceKey": "KUUDRA_MANDIBLE",
+      "icon": "minecraft:bone",
       "value": 500006
     },
     {
@@ -1193,6 +1300,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "RED_SCARF",
+      "icon": "minecraft:red_wool",
       "value": 494608
     },
     {
@@ -1204,6 +1312,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "WHEEL_OF_FATE",
+      "icon": "minecraft:compass",
       "value": 196000
     },
     {
@@ -1215,6 +1324,7 @@
       "category": "DUNGEON",
       "scene": "CHEST",
       "priceKey": "NECROMANCER_BROOCH",
+      "icon": "minecraft:emerald",
       "value": 12594
     },
     {
@@ -1223,9 +1333,10 @@
       "aliases": [
         "Kuudra Teeth"
       ],
-      "category": "DUNGEON",
+      "category": "KUUDRA",
       "scene": "CHEST",
       "priceKey": "KUUDRA_TEETH",
+      "icon": "minecraft:bone",
       "value": 7176
     },
     {
@@ -1239,6 +1350,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_MOLTHORN",
+      "icon": "minecraft:amethyst_shard",
       "value": 9089801
     },
     {
@@ -1252,6 +1364,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_BITBUG",
+      "icon": "minecraft:amethyst_shard",
       "value": 4800000
     },
     {
@@ -1265,6 +1378,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_PACKMASTER",
+      "icon": "minecraft:amethyst_shard",
       "value": 3814697
     },
     {
@@ -1278,6 +1392,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_JORMUNG",
+      "icon": "minecraft:amethyst_shard",
       "value": 2039115
     },
     {
@@ -1291,6 +1406,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_ETHERDRAKE",
+      "icon": "minecraft:amethyst_shard",
       "value": 1589737
     },
     {
@@ -1304,6 +1420,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_STARBORN",
+      "icon": "minecraft:amethyst_shard",
       "value": 1582755
     },
     {
@@ -1317,6 +1434,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_PARAGON",
+      "icon": "minecraft:amethyst_shard",
       "value": 1001664
     },
     {
@@ -1330,6 +1448,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_QUEEN_SNAKE",
+      "icon": "minecraft:amethyst_shard",
       "value": 1000002
     },
     {
@@ -1343,6 +1462,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_COCOALEECH",
+      "icon": "minecraft:amethyst_shard",
       "value": 872768
     },
     {
@@ -1356,6 +1476,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_WOLVERINE",
+      "icon": "minecraft:amethyst_shard",
       "value": 843759
     },
     {
@@ -1369,6 +1490,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_MIMIC",
+      "icon": "minecraft:amethyst_shard",
       "value": 820131
     },
     {
@@ -1382,6 +1504,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_HIDEONBOX",
+      "icon": "minecraft:amethyst_shard",
       "value": 756545
     },
     {
@@ -1395,6 +1518,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_GECKO",
+      "icon": "minecraft:amethyst_shard",
       "value": 700000
     },
     {
@@ -1408,6 +1532,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_RABBIT_GODFATHER",
+      "icon": "minecraft:amethyst_shard",
       "value": 683218
     },
     {
@@ -1421,6 +1546,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_DAEMON",
+      "icon": "minecraft:amethyst_shard",
       "value": 674143
     },
     {
@@ -1434,6 +1560,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_POWER_DRAGON",
+      "icon": "minecraft:amethyst_shard",
       "value": 641756
     },
     {
@@ -1447,6 +1574,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_IGUANA",
+      "icon": "minecraft:amethyst_shard",
       "value": 618820
     },
     {
@@ -1460,6 +1588,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_CHAMELEON",
+      "icon": "minecraft:amethyst_shard",
       "value": 600001
     },
     {
@@ -1473,6 +1602,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_BONZO",
+      "icon": "minecraft:amethyst_shard",
       "value": 594002
     },
     {
@@ -1486,6 +1616,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_KOMODO_DRAGON",
+      "icon": "minecraft:amethyst_shard",
       "value": 576140
     },
     {
@@ -1499,6 +1630,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_RABBIT_NEIGHBOR",
+      "icon": "minecraft:amethyst_shard",
       "value": 547150
     },
     {
@@ -1512,6 +1644,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_QUEEN_BEE",
+      "icon": "minecraft:amethyst_shard",
       "value": 501802
     },
     {
@@ -1525,6 +1658,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_ANANKE",
+      "icon": "minecraft:amethyst_shard",
       "value": 500005
     },
     {
@@ -1538,6 +1672,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_BADGER",
+      "icon": "minecraft:amethyst_shard",
       "value": 495000
     },
     {
@@ -1551,6 +1686,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_BLACK_WIDOW",
+      "icon": "minecraft:amethyst_shard",
       "value": 493351
     },
     {
@@ -1564,6 +1700,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_VULTURE",
+      "icon": "minecraft:amethyst_shard",
       "value": 485112
     },
     {
@@ -1577,6 +1714,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_GALAXY_FISH",
+      "icon": "minecraft:amethyst_shard",
       "value": 475075
     },
     {
@@ -1590,6 +1728,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_SCARF",
+      "icon": "minecraft:amethyst_shard",
       "value": 471835
     },
     {
@@ -1603,6 +1742,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_WARTYBUG",
+      "icon": "minecraft:amethyst_shard",
       "value": 450001
     },
     {
@@ -1616,6 +1756,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_WILD_HOG",
+      "icon": "minecraft:amethyst_shard",
       "value": 430352
     },
     {
@@ -1629,6 +1770,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_APEX_DRAGON",
+      "icon": "minecraft:amethyst_shard",
       "value": 409918
     },
     {
@@ -1642,6 +1784,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_RABBIT_GODMOTHER",
+      "icon": "minecraft:amethyst_shard",
       "value": 400011
     },
     {
@@ -1655,6 +1798,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_WYVERN",
+      "icon": "minecraft:amethyst_shard",
       "value": 400000
     },
     {
@@ -1668,6 +1812,7 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_BAYOU_SLUDGE",
+      "icon": "minecraft:amethyst_shard",
       "value": 380618
     },
     {
@@ -1681,7 +1826,2225 @@
       "category": "FORAGING",
       "scene": "FORAGING",
       "priceKey": "SHARD_DODO",
+      "icon": "minecraft:amethyst_shard",
       "value": 361913
+    },
+    {
+      "id": "GLOSSY_GEMSTONE",
+      "name": "Glossy Gemstone",
+      "aliases": [
+        "Glossy Gemstone"
+      ],
+      "category": "EVENT",
+      "scene": "MINING",
+      "priceKey": "GLOSSY_GEMSTONE",
+      "icon": "minecraft:amethyst_shard",
+      "value": 1216870
+    },
+    {
+      "id": "DAEDALUS_STICK",
+      "name": "Daedalus Stick",
+      "aliases": [
+        "Daedalus Stick"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "DAEDALUS_STICK",
+      "icon": "minecraft:stick",
+      "value": 459997
+    },
+    {
+      "id": "HILT_OF_REVELATIONS",
+      "name": "Hilt of Revelations",
+      "aliases": [
+        "Hilt of Revelations"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "HILT_OF_REVELATIONS",
+      "icon": "minecraft:gold_ingot",
+      "value": 155820
+    },
+    {
+      "id": "BRAIN_FOOD",
+      "name": "Brain Food",
+      "aliases": [
+        "Brain Food"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "BRAIN_FOOD",
+      "icon": "minecraft:rotten_flesh",
+      "value": 1029127
+    },
+    {
+      "id": "MANTICORE_CLAW",
+      "name": "Manticore Claw",
+      "aliases": [
+        "Manticore Claw"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "MANTICORE_CLAW",
+      "icon": "minecraft:bone",
+      "value": 38219999
+    },
+    {
+      "id": "GREAT_WHITE_SHARK_TOOTH",
+      "name": "Great White Shark Tooth",
+      "aliases": [
+        "Great White Shark Tooth"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "GREAT_WHITE_SHARK_TOOTH",
+      "icon": "minecraft:prismarine_shard",
+      "value": 5400002
+    },
+    {
+      "id": "TIGER_SHARK_TOOTH",
+      "name": "Tiger Shark Tooth",
+      "aliases": [
+        "Tiger Shark Tooth"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "TIGER_SHARK_TOOTH",
+      "icon": "minecraft:prismarine_shard",
+      "value": 47482
+    },
+    {
+      "id": "BLUE_SHARK_TOOTH",
+      "name": "Blue Shark Tooth",
+      "aliases": [
+        "Blue Shark Tooth"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "BLUE_SHARK_TOOTH",
+      "icon": "minecraft:prismarine_shard",
+      "value": 5000
+    },
+    {
+      "id": "NURSE_SHARK_TOOTH",
+      "name": "Nurse Shark Tooth",
+      "aliases": [
+        "Nurse Shark Tooth"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "NURSE_SHARK_TOOTH",
+      "icon": "minecraft:prismarine_shard",
+      "value": 1661
+    },
+    {
+      "id": "SHARK_FIN",
+      "name": "Shark Fin",
+      "aliases": [
+        "Shark Fin"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "SHARK_FIN",
+      "icon": "minecraft:prismarine_shard",
+      "value": 177
+    },
+    {
+      "id": "ECTOPLASM",
+      "name": "Ectoplasm",
+      "aliases": [
+        "Ectoplasm"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "ECTOPLASM",
+      "icon": "minecraft:slime_ball",
+      "value": 231318
+    },
+    {
+      "id": "SOUL_FRAGMENT",
+      "name": "Soul Fragment",
+      "aliases": [
+        "Soul Fragment"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "SOUL_FRAGMENT",
+      "icon": "minecraft:ghast_tear",
+      "value": 674706
+    },
+    {
+      "id": "WEREWOLF_SKIN",
+      "name": "Werewolf Skin",
+      "aliases": [
+        "Werewolf Skin"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "WEREWOLF_SKIN",
+      "icon": "minecraft:leather",
+      "value": 3001
+    },
+    {
+      "id": "SPOOKY_SHARD",
+      "name": "Spooky Fragment",
+      "aliases": [
+        "Spooky Fragment",
+        "Spooky Shard"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "SPOOKY_SHARD",
+      "icon": "minecraft:paper",
+      "value": 7473
+    },
+    {
+      "id": "DARK_CANDY",
+      "name": "Dark Candy",
+      "aliases": [
+        "Dark Candy"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "DARK_CANDY",
+      "icon": "minecraft:black_dye",
+      "value": 16000
+    },
+    {
+      "id": "PURPLE_CANDY",
+      "name": "Purple Candy",
+      "aliases": [
+        "Purple Candy"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "PURPLE_CANDY",
+      "icon": "minecraft:purple_dye",
+      "value": 12268
+    },
+    {
+      "id": "GREEN_CANDY",
+      "name": "Green Candy",
+      "aliases": [
+        "Green Candy"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "GREEN_CANDY",
+      "icon": "minecraft:green_dye",
+      "value": 610
+    },
+    {
+      "id": "GOLD_CANDY",
+      "name": "Golden Treat",
+      "aliases": [
+        "Golden Treat",
+        "Gold Candy"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "GOLD_CANDY",
+      "icon": "minecraft:gold_nugget",
+      "value": 1960000
+    },
+    {
+      "id": "PUMPKIN_GUTS",
+      "name": "Pumpkin Guts",
+      "aliases": [
+        "Pumpkin Guts"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "PUMPKIN_GUTS",
+      "icon": "minecraft:pumpkin_seeds",
+      "value": 510020
+    },
+    {
+      "id": "WINTER_FRAGMENT",
+      "name": "Winter Fragment",
+      "aliases": [
+        "Winter Fragment"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "WINTER_FRAGMENT",
+      "icon": "minecraft:snowball",
+      "value": 112900
+    },
+    {
+      "id": "JERRY_TALISMAN_GREEN",
+      "name": "Green Jerry Talisman",
+      "aliases": [
+        "Green Jerry Talisman"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "JERRY_TALISMAN_GREEN",
+      "icon": "minecraft:emerald",
+      "value": 4802000
+    },
+    {
+      "id": "JERRY_TALISMAN_BLUE",
+      "name": "Blue Jerry Talisman",
+      "aliases": [
+        "Blue Jerry Talisman"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "JERRY_TALISMAN_BLUE",
+      "icon": "minecraft:lapis_lazuli",
+      "value": 23520000
+    },
+    {
+      "id": "JERRY_TALISMAN_PURPLE",
+      "name": "Purple Jerry Talisman",
+      "aliases": [
+        "Purple Jerry Talisman"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "JERRY_TALISMAN_PURPLE",
+      "icon": "minecraft:amethyst_shard",
+      "value": 97999999
+    },
+    {
+      "id": "AUTO_RECOMBOBULATOR",
+      "name": "Auto Recombobulator",
+      "aliases": [
+        "Auto Recombobulator"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "AUTO_RECOMBOBULATOR",
+      "icon": "minecraft:chest",
+      "value": 11632600
+    },
+    {
+      "id": "SILENT_DEATH",
+      "name": "Silent Death",
+      "aliases": [
+        "Silent Death"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SILENT_DEATH",
+      "icon": "minecraft:iron_sword",
+      "value": 54999899
+    },
+    {
+      "id": "SUMMONING_RING",
+      "name": "Summoning Ring",
+      "aliases": [
+        "Summoning Ring"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SUMMONING_RING",
+      "icon": "minecraft:gold_ring",
+      "value": 11500000
+    },
+    {
+      "id": "NECROMANCER_SWORD",
+      "name": "Necromancer Sword",
+      "aliases": [
+        "Necromancer Sword"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "NECROMANCER_SWORD",
+      "icon": "minecraft:iron_sword",
+      "value": 7952038
+    },
+    {
+      "id": "SPIRIT_BONE",
+      "name": "Spirit Bone",
+      "aliases": [
+        "Spirit Bone"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SPIRIT_BONE",
+      "icon": "minecraft:bone",
+      "value": 2618642
+    },
+    {
+      "id": "WITHER_BLOOD",
+      "name": "Wither Blood",
+      "aliases": [
+        "Wither Blood"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "WITHER_BLOOD",
+      "icon": "minecraft:red_dye",
+      "value": 1950263
+    },
+    {
+      "id": "GIANT_FRAGMENT_LASER",
+      "name": "L.A.S.R.'s Eye",
+      "aliases": [
+        "L.A.S.R.'s Eye",
+        "LASR Eye"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "GIANT_FRAGMENT_LASER",
+      "icon": "minecraft:ender_eye",
+      "value": 1732239
+    },
+    {
+      "id": "STONE_BLADE",
+      "name": "Adaptive Blade",
+      "aliases": [
+        "Adaptive Blade"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "STONE_BLADE",
+      "icon": "minecraft:iron_sword",
+      "value": 1499999
+    },
+    {
+      "id": "GIANT_FRAGMENT_DIAMOND",
+      "name": "Diamante's Handle",
+      "aliases": [
+        "Diamante's Handle"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "GIANT_FRAGMENT_DIAMOND",
+      "icon": "minecraft:gold_ingot",
+      "value": 909895
+    },
+    {
+      "id": "DIAMOND_ATOM",
+      "name": "Diamond Atom",
+      "aliases": [
+        "Diamond Atom"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "DIAMOND_ATOM",
+      "icon": "minecraft:diamond",
+      "value": 748997
+    },
+    {
+      "id": "MACHINE_GUN_BOW",
+      "name": "Machine Gun Shortbow",
+      "aliases": [
+        "Machine Gun Shortbow",
+        "Machine Gun Bow"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "MACHINE_GUN_BOW",
+      "icon": "minecraft:bow",
+      "value": 500000
+    },
+    {
+      "id": "SNIPER_BOW",
+      "name": "Sniper Bow",
+      "aliases": [
+        "Sniper Bow"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "SNIPER_BOW",
+      "icon": "minecraft:bow",
+      "value": 360000
+    },
+    {
+      "id": "OPTICAL_LENS",
+      "name": "Optical Lens",
+      "aliases": [
+        "Optical Lens"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "OPTICAL_LENS",
+      "icon": "minecraft:spyglass",
+      "value": 299999
+    },
+    {
+      "id": "GOLEM_POPPY",
+      "name": "Ancient Rose",
+      "aliases": [
+        "Ancient Rose"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "GOLEM_POPPY",
+      "icon": "minecraft:poppy",
+      "value": 272047
+    },
+    {
+      "id": "MIDAS_JEWEL",
+      "name": "Midas Jewel",
+      "aliases": [
+        "Midas Jewel"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "MIDAS_JEWEL",
+      "icon": "minecraft:gold_ingot",
+      "value": 261155
+    },
+    {
+      "id": "DARK_ORB",
+      "name": "Dark Orb",
+      "aliases": [
+        "Dark Orb"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "DARK_ORB",
+      "icon": "minecraft:ender_pearl",
+      "value": 229623
+    },
+    {
+      "id": "LIVID_FRAGMENT",
+      "name": "Livid Fragment",
+      "aliases": [
+        "Livid Fragment"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "LIVID_FRAGMENT",
+      "icon": "minecraft:gunpowder",
+      "value": 208531
+    },
+    {
+      "id": "ULTIMATE_LEGION;1",
+      "name": "Enchanted Book (Legion I)",
+      "aliases": [
+        "Enchanted Book (Legion I)",
+        "Legion I"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_ULTIMATE_LEGION_1",
+      "icon": "minecraft:enchanted_book",
+      "value": 2155477
+    },
+    {
+      "id": "ULTIMATE_SWARM;1",
+      "name": "Enchanted Book (Swarm I)",
+      "aliases": [
+        "Enchanted Book (Swarm I)",
+        "Swarm I"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_ULTIMATE_SWARM_1",
+      "icon": "minecraft:enchanted_book",
+      "value": 1115688
+    },
+    {
+      "id": "ULTIMATE_SOUL_EATER;1",
+      "name": "Enchanted Book (Soul Eater I)",
+      "aliases": [
+        "Enchanted Book (Soul Eater I)",
+        "Soul Eater I"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_ULTIMATE_SOUL_EATER_1",
+      "icon": "minecraft:enchanted_book",
+      "value": 975424
+    },
+    {
+      "id": "MANDRAA",
+      "name": "Mandraa",
+      "aliases": [
+        "Mandraa"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "MANDRAA",
+      "icon": "minecraft:prismarine_shard",
+      "value": 2180118
+    },
+    {
+      "id": "MOLTEN_BRACELET",
+      "name": "Molten Bracelet",
+      "aliases": [
+        "Molten Bracelet"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "MOLTEN_BRACELET",
+      "icon": "minecraft:blaze_powder",
+      "value": 1169143
+    },
+    {
+      "id": "MOLTEN_NECKLACE",
+      "name": "Molten Necklace",
+      "aliases": [
+        "Molten Necklace"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "MOLTEN_NECKLACE",
+      "icon": "minecraft:blaze_powder",
+      "value": 970200
+    },
+    {
+      "id": "MOLTEN_BELT",
+      "name": "Molten Belt",
+      "aliases": [
+        "Molten Belt"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "MOLTEN_BELT",
+      "icon": "minecraft:blaze_powder",
+      "value": 950600
+    },
+    {
+      "id": "RUNIC_STAFF",
+      "name": "Aurora Staff",
+      "aliases": [
+        "Aurora Staff"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "RUNIC_STAFF",
+      "icon": "minecraft:blaze_rod",
+      "value": 920000
+    },
+    {
+      "id": "HOLLOW_WAND",
+      "name": "Hollow Wand",
+      "aliases": [
+        "Hollow Wand"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "HOLLOW_WAND",
+      "icon": "minecraft:stick",
+      "value": 880000
+    },
+    {
+      "id": "MOLTEN_CLOAK",
+      "name": "Molten Cloak",
+      "aliases": [
+        "Molten Cloak"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "MOLTEN_CLOAK",
+      "icon": "minecraft:blaze_powder",
+      "value": 637000
+    },
+    {
+      "id": "CRIMSON_HELMET",
+      "name": "Crimson Helmet",
+      "aliases": [
+        "Crimson Helmet"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "CRIMSON_HELMET",
+      "icon": "minecraft:leather_helmet",
+      "value": 666400
+    },
+    {
+      "id": "CRIMSON_CHESTPLATE",
+      "name": "Crimson Chestplate",
+      "aliases": [
+        "Crimson Chestplate"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "CRIMSON_CHESTPLATE",
+      "icon": "minecraft:leather_chestplate",
+      "value": 391999
+    },
+    {
+      "id": "CRIMSON_LEGGINGS",
+      "name": "Crimson Leggings",
+      "aliases": [
+        "Crimson Leggings"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "CRIMSON_LEGGINGS",
+      "icon": "minecraft:leather_leggings",
+      "value": 879630
+    },
+    {
+      "id": "CRIMSON_BOOTS",
+      "name": "Crimson Boots",
+      "aliases": [
+        "Crimson Boots"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "CRIMSON_BOOTS",
+      "icon": "minecraft:leather_boots",
+      "value": 978040
+    },
+    {
+      "id": "AURORA_HELMET",
+      "name": "Aurora Helmet",
+      "aliases": [
+        "Aurora Helmet"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "AURORA_HELMET",
+      "icon": "minecraft:leather_helmet",
+      "value": 980000
+    },
+    {
+      "id": "AURORA_CHESTPLATE",
+      "name": "Aurora Chestplate",
+      "aliases": [
+        "Aurora Chestplate"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "AURORA_CHESTPLATE",
+      "icon": "minecraft:leather_chestplate",
+      "value": 343000
+    },
+    {
+      "id": "AURORA_LEGGINGS",
+      "name": "Aurora Leggings",
+      "aliases": [
+        "Aurora Leggings"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "AURORA_LEGGINGS",
+      "icon": "minecraft:leather_leggings",
+      "value": 538999
+    },
+    {
+      "id": "AURORA_BOOTS",
+      "name": "Aurora Boots",
+      "aliases": [
+        "Aurora Boots"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "AURORA_BOOTS",
+      "icon": "minecraft:leather_boots",
+      "value": 6860000
+    },
+    {
+      "id": "TERROR_HELMET",
+      "name": "Terror Helmet",
+      "aliases": [
+        "Terror Helmet"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "TERROR_HELMET",
+      "icon": "minecraft:leather_helmet",
+      "value": 392000
+    },
+    {
+      "id": "TERROR_CHESTPLATE",
+      "name": "Terror Chestplate",
+      "aliases": [
+        "Terror Chestplate"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "TERROR_CHESTPLATE",
+      "icon": "minecraft:leather_chestplate",
+      "value": 490000
+    },
+    {
+      "id": "TERROR_LEGGINGS",
+      "name": "Terror Leggings",
+      "aliases": [
+        "Terror Leggings"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "TERROR_LEGGINGS",
+      "icon": "minecraft:leather_leggings",
+      "value": 637000
+    },
+    {
+      "id": "TERROR_BOOTS",
+      "name": "Terror Boots",
+      "aliases": [
+        "Terror Boots"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "TERROR_BOOTS",
+      "icon": "minecraft:leather_boots",
+      "value": 975100
+    },
+    {
+      "id": "FERVOR_HELMET",
+      "name": "Fervor Helmet",
+      "aliases": [
+        "Fervor Helmet"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "FERVOR_HELMET",
+      "icon": "minecraft:leather_helmet",
+      "value": 468440
+    },
+    {
+      "id": "FERVOR_CHESTPLATE",
+      "name": "Fervor Chestplate",
+      "aliases": [
+        "Fervor Chestplate"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "FERVOR_CHESTPLATE",
+      "icon": "minecraft:leather_chestplate",
+      "value": 359332
+    },
+    {
+      "id": "FERVOR_LEGGINGS",
+      "name": "Fervor Leggings",
+      "aliases": [
+        "Fervor Leggings"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "FERVOR_LEGGINGS",
+      "icon": "minecraft:leather_leggings",
+      "value": 240100
+    },
+    {
+      "id": "FERVOR_BOOTS",
+      "name": "Fervor Boots",
+      "aliases": [
+        "Fervor Boots"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "FERVOR_BOOTS",
+      "icon": "minecraft:leather_boots",
+      "value": 196000
+    },
+    {
+      "id": "HOLLOW_HELMET",
+      "name": "Hollow Helmet",
+      "aliases": [
+        "Hollow Helmet"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "HOLLOW_HELMET",
+      "icon": "minecraft:leather_helmet",
+      "value": 518420
+    },
+    {
+      "id": "HOLLOW_CHESTPLATE",
+      "name": "Hollow Chestplate",
+      "aliases": [
+        "Hollow Chestplate"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "HOLLOW_CHESTPLATE",
+      "icon": "minecraft:leather_chestplate",
+      "value": 294000
+    },
+    {
+      "id": "HOLLOW_LEGGINGS",
+      "name": "Hollow Leggings",
+      "aliases": [
+        "Hollow Leggings"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "HOLLOW_LEGGINGS",
+      "icon": "minecraft:leather_leggings",
+      "value": 294000
+    },
+    {
+      "id": "HOLLOW_BOOTS",
+      "name": "Hollow Boots",
+      "aliases": [
+        "Hollow Boots"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "HOLLOW_BOOTS",
+      "icon": "minecraft:leather_boots",
+      "value": 290578
+    },
+    {
+      "id": "CORLEONITE",
+      "name": "Corleonite",
+      "aliases": [
+        "Corleonite"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "CORLEONITE",
+      "icon": "minecraft:prismarine_shard",
+      "value": 881000
+    },
+    {
+      "id": "GLACITE_AMALGAMATION",
+      "name": "Glacite Amalgamation",
+      "aliases": [
+        "Glacite Amalgamation"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "GLACITE_AMALGAMATION",
+      "icon": "minecraft:packed_ice",
+      "value": 1820943
+    },
+    {
+      "id": "JUNGLE_KEY",
+      "name": "Jungle Key",
+      "aliases": [
+        "Jungle Key"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "JUNGLE_KEY",
+      "icon": "minecraft:gold_nugget",
+      "value": 258709
+    },
+    {
+      "id": "GOBLIN_EGG_BLUE",
+      "name": "Blue Goblin Egg",
+      "aliases": [
+        "Blue Goblin Egg"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "GOBLIN_EGG_BLUE",
+      "icon": "minecraft:egg",
+      "value": 2100001
+    },
+    {
+      "id": "PET_ITEM_EXP_SHARE_DROP",
+      "name": "Exp Share Core",
+      "aliases": [
+        "Exp Share Core"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "PET_ITEM_EXP_SHARE_DROP",
+      "icon": "minecraft:experience_bottle",
+      "value": 18155827
+    },
+    {
+      "id": "DIVER_FRAGMENT",
+      "name": "Emperor's Skull",
+      "aliases": [
+        "Emperor's Skull",
+        "Diver Fragment"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "DIVER_FRAGMENT",
+      "icon": "minecraft:player_head",
+      "value": 2455760
+    },
+    {
+      "id": "WATER_HYDRA_HEAD",
+      "name": "Water Hydra Head",
+      "aliases": [
+        "Water Hydra Head"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "WATER_HYDRA_HEAD",
+      "icon": "minecraft:player_head",
+      "value": 900000
+    },
+    {
+      "id": "MAGMA_LORD_FRAGMENT",
+      "name": "Magma Lord Fragment",
+      "aliases": [
+        "Magma Lord Fragment"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "MAGMA_LORD_FRAGMENT",
+      "icon": "minecraft:magma_cream",
+      "value": 3971102
+    },
+    {
+      "id": "MAGMA_CORE",
+      "name": "Magma Core",
+      "aliases": [
+        "Magma Core"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "MAGMA_CORE",
+      "icon": "minecraft:magma_cream",
+      "value": 1557829
+    },
+    {
+      "id": "RABBIT_HAT",
+      "name": "Rabbit Hat",
+      "aliases": [
+        "Rabbit Hat"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "RABBIT_HAT",
+      "icon": "minecraft:leather_helmet",
+      "value": 400000
+    },
+    {
+      "id": "LAVA_SHELL",
+      "name": "Lava Shell",
+      "aliases": [
+        "Lava Shell"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "LAVA_SHELL",
+      "icon": "minecraft:nautilus_shell",
+      "value": 380981
+    },
+    {
+      "id": "BOBBIN_SCRIPTURES",
+      "name": "Bobbin' Scriptures",
+      "aliases": [
+        "Bobbin' Scriptures"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "BOBBIN_SCRIPTURES",
+      "icon": "minecraft:paper",
+      "value": 310563
+    },
+    {
+      "id": "TAURUS_HELMET",
+      "name": "Taurus Helmet",
+      "aliases": [
+        "Taurus Helmet"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "TAURUS_HELMET",
+      "icon": "minecraft:leather_helmet",
+      "value": 229000
+    },
+    {
+      "id": "PET_ITEM_TIER_BOOST_DROP",
+      "name": "Tier Boost Core",
+      "aliases": [
+        "Tier Boost Core"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "PET_ITEM_TIER_BOOST_DROP",
+      "icon": "minecraft:golden_apple",
+      "value": 136731061
+    },
+    {
+      "id": "FLAMING_FIST",
+      "name": "Flaming Fist",
+      "aliases": [
+        "Flaming Fist"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "FLAMING_FIST",
+      "icon": "minecraft:blaze_powder",
+      "value": 7000000
+    },
+    {
+      "id": "DRAGON_CLAW",
+      "name": "Dragon Claw",
+      "aliases": [
+        "Dragon Claw"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DRAGON_CLAW",
+      "icon": "minecraft:bone",
+      "value": 4505862
+    },
+    {
+      "id": "WOLF_TALISMAN",
+      "name": "Wolf Talisman",
+      "aliases": [
+        "Wolf Talisman"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "WOLF_TALISMAN",
+      "icon": "minecraft:bone",
+      "value": 2600000
+    },
+    {
+      "id": "ARCHFIEND_DICE",
+      "name": "Archfiend Dice",
+      "aliases": [
+        "Archfiend Dice"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "ARCHFIEND_DICE",
+      "icon": "minecraft:bone",
+      "value": 1800000
+    },
+    {
+      "id": "WILSON_ENGINEERING_PLANS",
+      "name": "Wilson's Engineering Plans",
+      "aliases": [
+        "Wilson's Engineering Plans"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "WILSON_ENGINEERING_PLANS",
+      "icon": "minecraft:paper",
+      "value": 1700000
+    },
+    {
+      "id": "SUBZERO_INVERTER",
+      "name": "Subzero Inverter",
+      "aliases": [
+        "Subzero Inverter"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SUBZERO_INVERTER",
+      "icon": "minecraft:redstone",
+      "value": 1619793
+    },
+    {
+      "id": "MAGMA_URCHIN",
+      "name": "Magma Urchin",
+      "aliases": [
+        "Magma Urchin"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "MAGMA_URCHIN",
+      "icon": "minecraft:magma_cream",
+      "value": 13600137
+    },
+    {
+      "id": "DRAGON_HORN",
+      "name": "Dragon Horn",
+      "aliases": [
+        "Dragon Horn"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DRAGON_HORN",
+      "icon": "minecraft:goat_horn",
+      "value": 1393753
+    },
+    {
+      "id": "SUMMONING_EYE",
+      "name": "Summoning Eye",
+      "aliases": [
+        "Summoning Eye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SUMMONING_EYE",
+      "icon": "minecraft:ender_eye",
+      "value": 1262071
+    },
+    {
+      "id": "WAND_OF_STRENGTH",
+      "name": "Wand of Strength",
+      "aliases": [
+        "Wand of Strength"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "WAND_OF_STRENGTH",
+      "icon": "minecraft:stick",
+      "value": 2000000
+    },
+    {
+      "id": "LUMINO_FIBER",
+      "name": "Lumino Fiber",
+      "aliases": [
+        "Lumino Fiber"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "LUMINO_FIBER",
+      "icon": "minecraft:string",
+      "value": 571618
+    },
+    {
+      "id": "ENDERMAN_CORTEX_REWRITER",
+      "name": "Enderman Cortex Rewriter",
+      "aliases": [
+        "Enderman Cortex Rewriter"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "ENDERMAN_CORTEX_REWRITER",
+      "icon": "minecraft:ender_pearl",
+      "value": 599996
+    },
+    {
+      "id": "FLY_SWATTER",
+      "name": "Fly Swatter",
+      "aliases": [
+        "Fly Swatter"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "FLY_SWATTER",
+      "icon": "minecraft:iron_shovel",
+      "value": 557585
+    },
+    {
+      "id": "TARANTULA_SILK",
+      "name": "Tarantula Silk",
+      "aliases": [
+        "Tarantula Silk"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "TARANTULA_SILK",
+      "icon": "minecraft:string",
+      "value": 205478
+    },
+    {
+      "id": "SCORCHED_POWER_CRYSTAL",
+      "name": "Scorched Power Crystal",
+      "aliases": [
+        "Scorched Power Crystal"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SCORCHED_POWER_CRYSTAL",
+      "icon": "minecraft:amethyst_shard",
+      "value": 490994
+    },
+    {
+      "id": "FLAMING_SWORD",
+      "name": "Flaming Sword",
+      "aliases": [
+        "Flaming Sword"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "FLAMING_SWORD",
+      "icon": "minecraft:golden_sword",
+      "value": 490000
+    },
+    {
+      "id": "GRIZZLY_BAIT",
+      "name": "Grizzly Salmon",
+      "aliases": [
+        "Grizzly Salmon"
+      ],
+      "category": "SLAYER",
+      "scene": "FISHING",
+      "priceKey": "GRIZZLY_BAIT",
+      "icon": "minecraft:salmon",
+      "value": 387999
+    },
+    {
+      "id": "HANDY_BLOOD_CHALICE",
+      "name": "Handy Blood Chalice",
+      "aliases": [
+        "Handy Blood Chalice"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "HANDY_BLOOD_CHALICE",
+      "icon": "minecraft:glass_bottle",
+      "value": 300000
+    },
+    {
+      "id": "BUBBA_BLISTER",
+      "name": "Bubba Blister",
+      "aliases": [
+        "Bubba Blister"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "BUBBA_BLISTER",
+      "icon": "minecraft:slime_ball",
+      "value": 261453
+    },
+    {
+      "id": "BAT_THE_FISH",
+      "name": "Bat the Fish",
+      "aliases": [
+        "Bat the Fish"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "BAT_THE_FISH",
+      "icon": "minecraft:cod",
+      "value": 14700000
+    },
+    {
+      "id": "DEEP_SEA_ORB",
+      "name": "Deep Sea Orb",
+      "aliases": [
+        "Deep Sea Orb"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "DEEP_SEA_ORB",
+      "icon": "minecraft:heart_of_the_sea",
+      "value": 12319860
+    },
+    {
+      "id": "DYE_MYTHOLOGICAL",
+      "name": "Mythological Dye",
+      "aliases": [
+        "Mythological Dye"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "DYE_MYTHOLOGICAL",
+      "icon": "minecraft:cyan_dye",
+      "value": 13611110
+    },
+    {
+      "id": "CROWN_OF_GREED",
+      "name": "Crown of Greed",
+      "aliases": [
+        "Crown of Greed"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "CROWN_OF_GREED",
+      "icon": "minecraft:golden_helmet",
+      "value": 1470000
+    },
+    {
+      "id": "LUCKY_HOOF",
+      "name": "Lucky Hoof",
+      "aliases": [
+        "Lucky Hoof"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "LUCKY_HOOF",
+      "icon": "minecraft:rabbit_foot",
+      "value": 421399
+    },
+    {
+      "id": "DYE_AQUAMARINE",
+      "name": "Aquamarine Dye",
+      "aliases": [
+        "Aquamarine Dye"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "DYE_AQUAMARINE",
+      "icon": "minecraft:dye",
+      "value": 126224000
+    },
+    {
+      "id": "DYE_ARCHFIEND",
+      "name": "Archfiend Dye",
+      "aliases": [
+        "Archfiend Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_ARCHFIEND",
+      "icon": "minecraft:dye",
+      "value": 48020000
+    },
+    {
+      "id": "DYE_AURORA",
+      "name": "Aurora Dye",
+      "aliases": [
+        "Aurora Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_AURORA",
+      "icon": "minecraft:dye",
+      "value": 30380000
+    },
+    {
+      "id": "DYE_BEACH",
+      "name": "Beach Dye",
+      "aliases": [
+        "Beach Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_BEACH",
+      "icon": "minecraft:dye",
+      "value": 24402000
+    },
+    {
+      "id": "DYE_BINGO_BLUE",
+      "name": "Bingo Blue Dye",
+      "aliases": [
+        "Bingo Blue Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_BINGO_BLUE",
+      "icon": "minecraft:dye",
+      "value": 237500000
+    },
+    {
+      "id": "DYE_BLACK_ICE",
+      "name": "Black Ice Dye",
+      "aliases": [
+        "Black Ice Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_BLACK_ICE",
+      "icon": "minecraft:dye",
+      "value": 34300000
+    },
+    {
+      "id": "DYE_BLACK_OPAL",
+      "name": "Black Opal Dye",
+      "aliases": [
+        "Black Opal Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_BLACK_OPAL",
+      "icon": "minecraft:dye",
+      "value": 26460000
+    },
+    {
+      "id": "DYE_BONE",
+      "name": "Bone Dye",
+      "aliases": [
+        "Bone Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_BONE",
+      "icon": "minecraft:dye",
+      "value": 39102000
+    },
+    {
+      "id": "DYE_BRICK_RED",
+      "name": "Brick Red Dye",
+      "aliases": [
+        "Brick Red Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_BRICK_RED",
+      "icon": "minecraft:dye",
+      "value": 127400000
+    },
+    {
+      "id": "DYE_BYZANTIUM",
+      "name": "Byzantium Dye",
+      "aliases": [
+        "Byzantium Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_BYZANTIUM",
+      "icon": "minecraft:dye",
+      "value": 322419999
+    },
+    {
+      "id": "DYE_CARMINE",
+      "name": "Carmine Dye",
+      "aliases": [
+        "Carmine Dye"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "DYE_CARMINE",
+      "icon": "minecraft:dye",
+      "value": 252840000
+    },
+    {
+      "id": "DYE_CELADON",
+      "name": "Celadon Dye",
+      "aliases": [
+        "Celadon Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_CELADON",
+      "icon": "minecraft:dye",
+      "value": 113680000
+    },
+    {
+      "id": "DYE_CELESTE",
+      "name": "Celeste Dye",
+      "aliases": [
+        "Celeste Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_CELESTE",
+      "icon": "minecraft:dye",
+      "value": 920220000
+    },
+    {
+      "id": "DYE_CHARCOAL",
+      "name": "Charcoal Dye",
+      "aliases": [
+        "Charcoal Dye"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DYE_CHARCOAL",
+      "icon": "minecraft:dye",
+      "value": 20482000
+    },
+    {
+      "id": "DYE_CHOCOLATE",
+      "name": "Chocolate Dye",
+      "aliases": [
+        "Chocolate Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_CHOCOLATE",
+      "icon": "minecraft:dye",
+      "value": 1960000
+    },
+    {
+      "id": "DYE_COPPER",
+      "name": "Copper Dye",
+      "aliases": [
+        "Copper Dye"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "DYE_COPPER",
+      "icon": "minecraft:dye",
+      "value": 15679999
+    },
+    {
+      "id": "DYE_CYCLAMEN",
+      "name": "Cyclamen Dye",
+      "aliases": [
+        "Cyclamen Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_CYCLAMEN",
+      "icon": "minecraft:dye",
+      "value": 74480000
+    },
+    {
+      "id": "DYE_DARK_PURPLE",
+      "name": "Dark Purple Dye",
+      "aliases": [
+        "Dark Purple Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_DARK_PURPLE",
+      "icon": "minecraft:dye",
+      "value": 752323232
+    },
+    {
+      "id": "DYE_DUNG",
+      "name": "Dung Dye",
+      "aliases": [
+        "Dung Dye"
+      ],
+      "category": "FARMING",
+      "scene": "FARMING",
+      "priceKey": "DYE_DUNG",
+      "icon": "minecraft:dye",
+      "value": 29400000
+    },
+    {
+      "id": "DYE_DUSK",
+      "name": "Dusk Dye",
+      "aliases": [
+        "Dusk Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_DUSK",
+      "icon": "minecraft:dye",
+      "value": 29400000
+    },
+    {
+      "id": "DYE_EMERALD",
+      "name": "Emerald Dye",
+      "aliases": [
+        "Emerald Dye"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DYE_EMERALD",
+      "icon": "minecraft:dye",
+      "value": 88200000
+    },
+    {
+      "id": "DYE_FLAME",
+      "name": "Flame Dye",
+      "aliases": [
+        "Flame Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_FLAME",
+      "icon": "minecraft:dye",
+      "value": 1114260000
+    },
+    {
+      "id": "DYE_FOREST",
+      "name": "Forest Dye",
+      "aliases": [
+        "Forest Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_FOREST",
+      "icon": "minecraft:dye",
+      "value": 22000000
+    },
+    {
+      "id": "DYE_FOSSIL",
+      "name": "Fossil Dye",
+      "aliases": [
+        "Fossil Dye"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DYE_FOSSIL",
+      "icon": "minecraft:dye",
+      "value": 16165100
+    },
+    {
+      "id": "DYE_FROG",
+      "name": "Frog Dye",
+      "aliases": [
+        "Frog Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_FROG",
+      "icon": "minecraft:dye",
+      "value": 34104000
+    },
+    {
+      "id": "DYE_FROSTBITTEN",
+      "name": "Frostbitten Dye",
+      "aliases": [
+        "Frostbitten Dye"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DYE_FROSTBITTEN",
+      "icon": "minecraft:dye",
+      "value": 244510000
+    },
+    {
+      "id": "DYE_HELLEBORE",
+      "name": "Hellebore Dye",
+      "aliases": [
+        "Hellebore Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_HELLEBORE",
+      "icon": "minecraft:dye",
+      "value": 48999020
+    },
+    {
+      "id": "DYE_HOLLY",
+      "name": "Holly Dye",
+      "aliases": [
+        "Holly Dye"
+      ],
+      "category": "EVENT",
+      "scene": "CHEST",
+      "priceKey": "DYE_HOLLY",
+      "icon": "minecraft:dye",
+      "value": 8525020
+    },
+    {
+      "id": "DYE_ICEBERG",
+      "name": "Iceberg Dye",
+      "aliases": [
+        "Iceberg Dye"
+      ],
+      "category": "EVENT",
+      "scene": "FISHING",
+      "priceKey": "DYE_ICEBERG",
+      "icon": "minecraft:dye",
+      "value": 441000000
+    },
+    {
+      "id": "DYE_JADE",
+      "name": "Jade Dye",
+      "aliases": [
+        "Jade Dye"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DYE_JADE",
+      "icon": "minecraft:dye",
+      "value": 251859999
+    },
+    {
+      "id": "DYE_JERRY",
+      "name": "Jerry Dye",
+      "aliases": [
+        "Jerry Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_JERRY",
+      "icon": "minecraft:dye",
+      "value": 18227999
+    },
+    {
+      "id": "DYE_KINGFISHER",
+      "name": "Kingfisher Dye",
+      "aliases": [
+        "Kingfisher Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_KINGFISHER",
+      "icon": "minecraft:dye",
+      "value": 27224399
+    },
+    {
+      "id": "DYE_LAVA",
+      "name": "Lava Dye",
+      "aliases": [
+        "Lava Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_LAVA",
+      "icon": "minecraft:dye",
+      "value": 29399997
+    },
+    {
+      "id": "DYE_LIVID",
+      "name": "Livid Dye",
+      "aliases": [
+        "Livid Dye"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "DYE_LIVID",
+      "icon": "minecraft:dye",
+      "value": 34897800
+    },
+    {
+      "id": "DYE_LUCKY",
+      "name": "Lucky Dye",
+      "aliases": [
+        "Lucky Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_LUCKY",
+      "icon": "minecraft:dye",
+      "value": 53890200
+    },
+    {
+      "id": "DYE_MANGO",
+      "name": "Mango Dye",
+      "aliases": [
+        "Mango Dye"
+      ],
+      "category": "FORAGING",
+      "scene": "FORAGING",
+      "priceKey": "DYE_MANGO",
+      "icon": "minecraft:dye",
+      "value": 36259999
+    },
+    {
+      "id": "DYE_MARINE",
+      "name": "Marine Dye",
+      "aliases": [
+        "Marine Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_MARINE",
+      "icon": "minecraft:dye",
+      "value": 19600000
+    },
+    {
+      "id": "DYE_MATCHA",
+      "name": "Matcha Dye",
+      "aliases": [
+        "Matcha Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_MATCHA",
+      "icon": "minecraft:dye",
+      "value": 122500000
+    },
+    {
+      "id": "DYE_MIDNIGHT",
+      "name": "Midnight Dye",
+      "aliases": [
+        "Midnight Dye"
+      ],
+      "category": "EVENT",
+      "scene": "COMBAT",
+      "priceKey": "DYE_MIDNIGHT",
+      "icon": "minecraft:dye",
+      "value": 299999999
+    },
+    {
+      "id": "DYE_MOCHA",
+      "name": "Mocha Dye",
+      "aliases": [
+        "Mocha Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_MOCHA",
+      "icon": "minecraft:dye",
+      "value": 78400000
+    },
+    {
+      "id": "DYE_NADESHIKO",
+      "name": "Nadeshiko Dye",
+      "aliases": [
+        "Nadeshiko Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_NADESHIKO",
+      "icon": "minecraft:dye",
+      "value": 155820000
+    },
+    {
+      "id": "DYE_NECRON",
+      "name": "Necron Dye",
+      "aliases": [
+        "Necron Dye"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "DYE_NECRON",
+      "icon": "minecraft:dye",
+      "value": 19502000
+    },
+    {
+      "id": "DYE_NYANZA",
+      "name": "Nyanza Dye",
+      "aliases": [
+        "Nyanza Dye"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DYE_NYANZA",
+      "icon": "minecraft:dye",
+      "value": 37240000
+    },
+    {
+      "id": "DYE_OASIS",
+      "name": "Oasis Dye",
+      "aliases": [
+        "Oasis Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_OASIS",
+      "icon": "minecraft:dye",
+      "value": 28420000
+    },
+    {
+      "id": "DYE_OCEAN",
+      "name": "Ocean Dye",
+      "aliases": [
+        "Ocean Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_OCEAN",
+      "icon": "minecraft:dye",
+      "value": 58799999
+    },
+    {
+      "id": "DYE_PASTEL_SKY",
+      "name": "Pastel Sky Dye",
+      "aliases": [
+        "Pastel Sky Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_PASTEL_SKY",
+      "icon": "minecraft:dye",
+      "value": 83790000
+    },
+    {
+      "id": "DYE_PEARLESCENT",
+      "name": "Pearlescent Dye",
+      "aliases": [
+        "Pearlescent Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_PEARLESCENT",
+      "icon": "minecraft:dye",
+      "value": 63699990
+    },
+    {
+      "id": "DYE_PELT",
+      "name": "Pelt Dye",
+      "aliases": [
+        "Pelt Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_PELT",
+      "icon": "minecraft:dye",
+      "value": 145040000
+    },
+    {
+      "id": "DYE_PERIWINKLE",
+      "name": "Periwinkle Dye",
+      "aliases": [
+        "Periwinkle Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_PERIWINKLE",
+      "icon": "minecraft:dye",
+      "value": 276360000
+    },
+    {
+      "id": "DYE_PORTAL",
+      "name": "Portal Dye",
+      "aliases": [
+        "Portal Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_PORTAL",
+      "icon": "minecraft:dye",
+      "value": 48020000
+    },
+    {
+      "id": "DYE_PURE_BLACK",
+      "name": "Pure Black Dye",
+      "aliases": [
+        "Pure Black Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_PURE_BLACK",
+      "icon": "minecraft:dye",
+      "value": 254800000
+    },
+    {
+      "id": "DYE_PURE_BLUE",
+      "name": "Pure Blue Dye",
+      "aliases": [
+        "Pure Blue Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_PURE_BLUE",
+      "icon": "minecraft:dye",
+      "value": 240100000
+    },
+    {
+      "id": "DYE_PURE_WHITE",
+      "name": "Pure White Dye",
+      "aliases": [
+        "Pure White Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_PURE_WHITE",
+      "icon": "minecraft:dye",
+      "value": 248811110
+    },
+    {
+      "id": "DYE_PURE_YELLOW",
+      "name": "Pure Yellow Dye",
+      "aliases": [
+        "Pure Yellow Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_PURE_YELLOW",
+      "icon": "minecraft:dye",
+      "value": 51940000
+    },
+    {
+      "id": "DYE_RED_TULIP",
+      "name": "Red Tulip Dye",
+      "aliases": [
+        "Red Tulip Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_RED_TULIP",
+      "icon": "minecraft:dye",
+      "value": 35182000
+    },
+    {
+      "id": "DYE_ROSE",
+      "name": "Rose Dye",
+      "aliases": [
+        "Rose Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_ROSE",
+      "icon": "minecraft:dye",
+      "value": 39151000
+    },
+    {
+      "id": "DYE_SANGRIA",
+      "name": "Sangria Dye",
+      "aliases": [
+        "Sangria Dye"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "DYE_SANGRIA",
+      "icon": "minecraft:dye",
+      "value": 2253020000
+    },
+    {
+      "id": "DYE_SECRET",
+      "name": "Secret Dye",
+      "aliases": [
+        "Secret Dye"
+      ],
+      "category": "DUNGEON",
+      "scene": "CHEST",
+      "priceKey": "DYE_SECRET",
+      "icon": "minecraft:dye",
+      "value": 166599999
+    },
+    {
+      "id": "DYE_SLUDGE",
+      "name": "Sludge Dye",
+      "aliases": [
+        "Sludge Dye"
+      ],
+      "category": "MINING",
+      "scene": "MINING",
+      "priceKey": "DYE_SLUDGE",
+      "icon": "minecraft:dye",
+      "value": 20580000
+    },
+    {
+      "id": "DYE_SNOWFLAKE",
+      "name": "Snowflake Dye",
+      "aliases": [
+        "Snowflake Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_SNOWFLAKE",
+      "icon": "minecraft:dye",
+      "value": 48999020
+    },
+    {
+      "id": "DYE_SPIRIT",
+      "name": "Spirit Dye",
+      "aliases": [
+        "Spirit Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_SPIRIT",
+      "icon": "minecraft:dye",
+      "value": 23520000
+    },
+    {
+      "id": "DYE_SPOOKY",
+      "name": "Spooky Dye",
+      "aliases": [
+        "Spooky Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_SPOOKY",
+      "icon": "minecraft:dye",
+      "value": 20580000
+    },
+    {
+      "id": "DYE_SUNFLOWER",
+      "name": "Sunflower Dye",
+      "aliases": [
+        "Sunflower Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_SUNFLOWER",
+      "icon": "minecraft:dye",
+      "value": 26950000
+    },
+    {
+      "id": "DYE_SUNSET",
+      "name": "Sunset Dye",
+      "aliases": [
+        "Sunset Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_SUNSET",
+      "icon": "minecraft:dye",
+      "value": 40180000
+    },
+    {
+      "id": "DYE_TREASURE",
+      "name": "Treasure Dye",
+      "aliases": [
+        "Treasure Dye"
+      ],
+      "category": "FISHING",
+      "scene": "FISHING",
+      "priceKey": "DYE_TREASURE",
+      "icon": "minecraft:dye",
+      "value": 78400000
+    },
+    {
+      "id": "DYE_WARDEN",
+      "name": "Warden Dye",
+      "aliases": [
+        "Warden Dye"
+      ],
+      "category": "OTHER",
+      "scene": "CHEST",
+      "priceKey": "DYE_WARDEN",
+      "icon": "minecraft:dye",
+      "value": 96040000
+    },
+    {
+      "id": "TENTACLE_DYE",
+      "name": "Tentacle Dye",
+      "aliases": [
+        "Tentacle Dye"
+      ],
+      "category": "KUUDRA",
+      "scene": "CHEST",
+      "priceKey": "TENTACLE_DYE",
+      "icon": "minecraft:dye",
+      "value": 783999999
+    },
+    {
+      "id": "BEHEADED_HORROR",
+      "name": "Beheaded Horror",
+      "aliases": [
+        "Beheaded Horror"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "BEHEADED_HORROR",
+      "icon": "minecraft:wither_skeleton_skull",
+      "value": 96910
+    },
+    {
+      "id": "TARANTULA_CATALYST",
+      "name": "Tarantula Catalyst",
+      "aliases": [
+        "Tarantula Catalyst"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "TARANTULA_CATALYST",
+      "icon": "minecraft:spider_eye",
+      "value": 72301
+    },
+    {
+      "id": "SPIDER_CATALYST",
+      "name": "Spider Catalyst",
+      "aliases": [
+        "Spider Catalyst"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "SPIDER_CATALYST",
+      "icon": "minecraft:spider_eye",
+      "value": 3924
+    },
+    {
+      "id": "TARANTULA_TALISMAN",
+      "name": "Tarantula Talisman",
+      "aliases": [
+        "Tarantula Talisman"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "TARANTULA_TALISMAN",
+      "icon": "minecraft:spider_eye",
+      "value": 97999
+    },
+    {
+      "id": "VIAL_OF_VENOM",
+      "name": "Vial of Venom",
+      "aliases": [
+        "Vial of Venom"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "VIAL_OF_VENOM",
+      "icon": "minecraft:glass_bottle",
+      "value": 402673
+    },
+    {
+      "id": "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER",
+      "name": "Exceedingly Rare Ender Artifact Upgrader",
+      "aliases": [
+        "Exceedingly Rare Ender Artifact Upgrader",
+        "Exceedingly Rare Ender Artifact Upgrade"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER",
+      "icon": "minecraft:ender_eye",
+      "value": 1371999
+    },
+    {
+      "id": "FOUL_FLESH",
+      "name": "Foul Flesh",
+      "aliases": [
+        "Foul Flesh"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "FOUL_FLESH",
+      "icon": "minecraft:rotten_flesh",
+      "value": 9952
+    },
+    {
+      "id": "ETHERWARP_MERGER",
+      "name": "Etherwarp Merger",
+      "aliases": [
+        "Etherwarp Merger"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "ETHERWARP_MERGER",
+      "icon": "minecraft:ender_pearl",
+      "value": 156800
+    },
+    {
+      "id": "CHOCOLATE_CHIP",
+      "name": "Fang-tastic Chocolate Chip",
+      "aliases": [
+        "Fang-tastic Chocolate Chip"
+      ],
+      "category": "SLAYER",
+      "scene": "COMBAT",
+      "priceKey": "CHOCOLATE_CHIP",
+      "icon": "minecraft:cookie",
+      "value": 436675
     }
   ]
 }

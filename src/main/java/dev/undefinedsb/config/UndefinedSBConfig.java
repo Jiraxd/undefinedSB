@@ -1,48 +1,36 @@
 package dev.undefinedsb.config;
 
 public final class UndefinedSBConfig {
-	public static final String CATEGORY_HUD = "HUD";
+	public static final String CATEGORY_INTERFACE = "Interface";
 	public static final String CATEGORY_RARE_DROP_ANIMATIONS = "Rare Drop Animations";
 	public static final String CATEGORY_CHAT = "Chat";
 	public static final String CATEGORY_NOTES = "Notes";
 	public static final String CATEGORY_VIEWMODEL = "Viewmodel";
 
-	public static final BooleanOption HUD_ENABLED = new BooleanOption(
-			"hud.enabled",
-			"Enable HUD",
-			"Show the undefinedSB HUD while in Hypixel SkyBlock.",
-			CATEGORY_HUD,
-			true
+	public static final ColorOption UI_ACCENT_COLOR = new ColorOption(
+			"ui.accentColor",
+			"Accent Color",
+			"Accent color used across the mod UI (blue by default). Click the swatch to open the custom color picker, or edit the hex value in config/undefinedsb.json.",
+			CATEGORY_INTERFACE,
+			0xFF38BDF8
 	);
 
-	public static final IntOption HUD_X = new IntOption(
-			"hud.x",
-			"HUD X Offset",
-			"Distance from the left edge of the screen.",
-			CATEGORY_HUD,
-			6,
-			0,
-			3840,
-			1,
-			"px"
-	);
-
-	public static final IntOption HUD_Y = new IntOption(
-			"hud.y",
-			"HUD Y Offset",
-			"Distance from the top edge of the screen.",
-			CATEGORY_HUD,
-			6,
-			0,
-			3840,
-			1,
-			"px"
+	public static final IntOption UI_GLOBAL_SCALE = new IntOption(
+			"ui.globalScale",
+			"Global UI Scale",
+			"Global scale applied to all mod UI items (100% = default). Per-item scales multiply with this in the UI editor.",
+			CATEGORY_INTERFACE,
+			100,
+			25,
+			200,
+			5,
+			"%"
 	);
 
 	public static final BooleanOption RARE_DROPS_ENABLED = new BooleanOption(
 			"rareDrops.enabled",
 			"Enable Rare Drop Animations",
-			"Show pixel-art animations when valuable SkyBlock drops are detected.",
+			"Show animations when valuable SkyBlock drops are detected.",
 			CATEGORY_RARE_DROP_ANIMATIONS,
 			true
 	);
@@ -99,6 +87,78 @@ public final class UndefinedSBConfig {
 			true
 	);
 
+	public static final IntOption RARE_DROP_CORNER_X = new IntOption(
+			"rareDrops.cornerX",
+			"Corner Animation X Offset",
+			"Distance from the right edge of the screen for corner and large animations.",
+			CATEGORY_RARE_DROP_ANIMATIONS,
+			8,
+			0,
+			3840,
+			1,
+			"px"
+	);
+
+	public static final IntOption RARE_DROP_CORNER_Y = new IntOption(
+			"rareDrops.cornerY",
+			"Corner Animation Y Offset",
+			"Distance from the top edge of the screen for corner and large animations.",
+			CATEGORY_RARE_DROP_ANIMATIONS,
+			8,
+			0,
+			3840,
+			1,
+			"px"
+	);
+
+	public static final IntOption RARE_DROP_CENTER_X = new IntOption(
+			"rareDrops.centerX",
+			"Center Animation X Offset",
+			"Horizontal offset from the center of the screen for center animations.",
+			CATEGORY_RARE_DROP_ANIMATIONS,
+			0,
+			-2000,
+			2000,
+			1,
+			"px"
+	);
+
+	public static final IntOption RARE_DROP_CENTER_Y = new IntOption(
+			"rareDrops.centerY",
+			"Center Animation Y Offset",
+			"Vertical offset from the center of the screen for center animations.",
+			CATEGORY_RARE_DROP_ANIMATIONS,
+			0,
+			-2000,
+			2000,
+			1,
+			"px"
+	);
+
+	public static final IntOption RARE_DROP_CORNER_SCALE = new IntOption(
+			"rareDrops.cornerScale",
+			"Corner/Large Animation Scale",
+			"Per-item scale for corner and large rare-drop animations (multiplies with the global UI scale).",
+			CATEGORY_RARE_DROP_ANIMATIONS,
+			100,
+			25,
+			200,
+			5,
+			"%"
+	);
+
+	public static final IntOption RARE_DROP_CENTER_SCALE = new IntOption(
+			"rareDrops.centerScale",
+			"Center Animation Scale",
+			"Per-item scale for center-screen rare-drop animations (multiplies with the global UI scale).",
+			CATEGORY_RARE_DROP_ANIMATIONS,
+			100,
+			25,
+			200,
+			5,
+			"%"
+	);
+
 	public static final BooleanOption CHAT_AUTO_PING_REPLY = new BooleanOption(
 			"chat.autoPingReply",
 			"Auto-Reply To !ping In Party Chat",
@@ -110,9 +170,45 @@ public final class UndefinedSBConfig {
 	public static final BooleanOption NOTES_ENABLED = new BooleanOption(
 			"notes.enabled",
 			"Show Inventory Notes",
-			"Show the notes panel in the top-left corner of your inventory.",
+			"Show the notes panel in the inventory screen.",
 			CATEGORY_NOTES,
 			true
+	);
+
+	public static final IntOption NOTES_X = new IntOption(
+			"notes.x",
+			"Notes X Position",
+			"Horizontal position of the notes panel in the inventory screen.",
+			CATEGORY_NOTES,
+			8,
+			0,
+			3840,
+			1,
+			"px"
+	);
+
+	public static final IntOption NOTES_Y = new IntOption(
+			"notes.y",
+			"Notes Y Position",
+			"Vertical position of the notes panel in the inventory screen.",
+			CATEGORY_NOTES,
+			8,
+			0,
+			3840,
+			1,
+			"px"
+	);
+
+	public static final IntOption NOTES_SCALE = new IntOption(
+			"notes.scale",
+			"Notes Panel Scale",
+			"Per-item scale for the notes panel (multiplies with the global UI scale).",
+			CATEGORY_NOTES,
+			100,
+			25,
+			200,
+			5,
+			"%"
 	);
 
 	public static final IntOption VISUAL_HAND_SCALE = new IntOption(
@@ -135,6 +231,30 @@ public final class UndefinedSBConfig {
 			100,
 			25,
 			150,
+			5,
+			"%"
+	);
+
+	public static final IntOption VISUAL_ITEM_X = new IntOption(
+			"visuals.itemX",
+			"Held Item X Offset",
+			"Move the held item left or right (0% = vanilla).",
+			CATEGORY_VIEWMODEL,
+			0,
+			-100,
+			100,
+			5,
+			"%"
+	);
+
+	public static final IntOption VISUAL_ITEM_Y = new IntOption(
+			"visuals.itemY",
+			"Held Item Y Offset",
+			"Move the held item up or down (0% = vanilla).",
+			CATEGORY_VIEWMODEL,
+			0,
+			-100,
+			100,
 			5,
 			"%"
 	);
@@ -163,19 +283,29 @@ public final class UndefinedSBConfig {
 
 		registered = true;
 		UndefinedConfig config = UndefinedConfig.INSTANCE;
-		config.register(HUD_ENABLED);
-		config.register(HUD_X);
-		config.register(HUD_Y);
+		config.register(UI_ACCENT_COLOR);
+		config.register(UI_GLOBAL_SCALE);
 		config.register(RARE_DROPS_ENABLED);
 		config.register(RARE_DROP_SOUND);
 		config.register(RARE_DROP_TIER_CORNER);
 		config.register(RARE_DROP_TIER_LARGE);
 		config.register(RARE_DROP_TIER_CENTER);
 		config.register(RARE_DROP_REFRESH_ON_STARTUP);
+		config.register(RARE_DROP_CORNER_X);
+		config.register(RARE_DROP_CORNER_Y);
+		config.register(RARE_DROP_CENTER_X);
+		config.register(RARE_DROP_CENTER_Y);
+		config.register(RARE_DROP_CORNER_SCALE);
+		config.register(RARE_DROP_CENTER_SCALE);
 		config.register(CHAT_AUTO_PING_REPLY);
 		config.register(NOTES_ENABLED);
+		config.register(NOTES_X);
+		config.register(NOTES_Y);
+		config.register(NOTES_SCALE);
 		config.register(VISUAL_HAND_SCALE);
 		config.register(VISUAL_ITEM_SCALE);
+		config.register(VISUAL_ITEM_X);
+		config.register(VISUAL_ITEM_Y);
 		config.register(VISUAL_SWING_SPEED);
 	}
 }

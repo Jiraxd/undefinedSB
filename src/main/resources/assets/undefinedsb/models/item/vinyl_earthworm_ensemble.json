@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "undefinedsb:item/vinyl_earthworm_ensemble"
+  }
+}

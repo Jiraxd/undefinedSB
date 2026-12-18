@@ -5,7 +5,6 @@ import dev.undefinedsb.client.command.UndefinedSBCommand;
 import dev.undefinedsb.client.compat.OneConfigCompat;
 import dev.undefinedsb.client.drops.DropDetector;
 import dev.undefinedsb.client.drops.DropValueManager;
-import dev.undefinedsb.client.hud.HudRenderer;
 import dev.undefinedsb.client.notes.NotesOverlay;
 import dev.undefinedsb.client.ping.PingService;
 import dev.undefinedsb.config.UndefinedConfig;
@@ -36,7 +35,6 @@ public final class UndefinedSBClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> SkyBlockTracker.INSTANCE.update(client));
 
-		HudRenderer.register();
 		UndefinedSBCommand.register();
 	}
 }
