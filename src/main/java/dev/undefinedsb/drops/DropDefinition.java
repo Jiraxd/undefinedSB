@@ -140,6 +140,8 @@ public final class DropDefinition {
 			case SLAYER -> "minecraft:netherite_sword";
 			case DUNGEON -> "minecraft:chest";
 			case KUUDRA -> "minecraft:prismarine_shard";
+			case RIFT -> "minecraft:ender_pearl";
+			case EXPERIMENT -> "minecraft:enchanted_book";
 			case FORAGING -> "minecraft:oak_log";
 			case EVENT -> "minecraft:nether_star";
 			case OTHER -> "minecraft:chest";

@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -13,7 +14,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import dev.undefinedsb.client.animation.DropAnimationManager;
+import dev.undefinedsb.config.UndefinedSBConfig;
 import dev.undefinedsb.drops.DropDefinition;
+import dev.undefinedsb.drops.DropFormat;
 import dev.undefinedsb.drops.DropRegistry;
 import dev.undefinedsb.skyblock.SkyBlockTracker;
 
@@ -23,11 +26,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.contents.PlainTextContents;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemLore;
 
 public final class DropDetector {
 	public static final DropDetector INSTANCE = new DropDetector();
@@ -44,15 +49,22 @@ public final class DropDetector {
 	private static final Pattern SACK_COMPACT_PATTERN = Pattern.compile("([+-])([\\d,]+)\\s+(.+?)\\s+\\((.+?)\\)");
 	private static final Pattern SACK_LINE_COUNT_PATTERN = Pattern.compile("^[+-][\\d,]+$");
 	private static final Pattern SACK_LINE_COMBINED_PATTERN = Pattern.compile("^([+-])\\s*([\\d,]+)x?\\s+(.+)$");
+	private static final Pattern SACK_LINE_PATTERN = Pattern.compile("^([+-])([\\d,]+)\\s+(.+)\\s+\\(([^()]+)\\)$");
+	private static final Pattern SACK_MOVED_PATTERN = Pattern.compile("^Moved\\s+([\\d,]+)\\s+(.+?)\\s+from your Sacks to your inventory\\.?$", Pattern.CASE_INSENSITIVE);
+	private static final Pattern SACK_STORED_PATTERN = Pattern.compile("(?i)Stored:\\s*([\\d,.]+[kKmMbB]?)");
+	private static final Pattern SACK_SCREEN_TITLE = Pattern.compile("(?i)^(?!(?:sacks|sack of sacks)$)(?:.*\\s)?sacks?$");
+	private static final Pattern EXPERIMENT_SCREEN_TITLE = Pattern.compile("(?i)(?:superpairs|chronomatron|ultrasequencer|experiment(?:ation table| over)?|superpairs rewards)");
 	private static final Pattern LOOT_SCREEN_TITLE = Pattern.compile(
 			"(?i)(?:\\b(?:wood|gold|diamond|emerald|obsidian|bedrock|free|paid)\\s+chest(?:\\s+chest)?\\b"
-					+ "|\\brewards?\\b|\\bloot\\b|\\bcroesus\\b|\\bvesuvius\\b|catacombs\\s*-\\s*floor|kuudra\\s*-"
+					+ "|\\brewards?\\b|\\bloot\\b|\\bcroesus\\b|\\bvesuvius\\b|catacombs\\s*-\\s*floor|kuudra\\s*-|\\bkuudra\\b"
 					+ "|\\bcrystal\\s+nucleus\\b|\\bcrystal\\s+loot\\b|\\btreasure\\s+stash\\b|\\btreasure\\s+chest\\b)"
 	);
 
 	private final Map<Integer, SeenStack> seenSlots = new HashMap<>();
 	private final Set<String> triggeredInScreen = new HashSet<>();
 	private Screen lastScreen;
+	private long lastExperimentScreenNanos;
+	private long lastSackScanNanos;
 
 	private DropDetector() {
 	}
@@ -80,8 +92,22 @@ public final class DropDetector {
 			return;
 		}
 
+		Matcher moved = SACK_MOVED_PATTERN.matcher(clean);
+
+		if (moved.matches()) {
+			this.handleGfsMoved(moved.group(2).trim(), parseAmount(moved.group(1)));
+			return;
+		}
+
 		if (clean.toUpperCase(Locale.ROOT).contains("CRYSTAL NUCLEUS LOOT BUNDLE")) {
 			this.handleCrystalNucleusSummary(clean);
+		}
+
+		ParsedDrop experimentDrop = parseExperimentChatDrop(clean);
+
+		if (experimentDrop != null) {
+			this.trigger(experimentDrop.name(), experimentDrop.amount());
+			return;
 		}
 
 		ParsedDrop parsed = parseChatDrop(clean);
@@ -89,6 +115,36 @@ public final class DropDetector {
 		if (parsed != null) {
 			this.trigger(parsed.name(), parsed.amount());
 		}
+	}
+
+	private void handleGfsMoved(String item, int amount) {
+		Integer remaining = SackTracker.INSTANCE.remove(item, amount);
+		SackTracker.INSTANCE.save();
+		String displayName = SackTracker.INSTANCE.displayName(item);
+
+		if (remaining != null) {
+			sendClientMessage(displayName + " left in Sacks: " + String.format(Locale.US, "%,d", remaining));
+		} else {
+			sendClientMessage(displayName + " left in Sacks: unknown (open a Sack once to sync)");
+		}
+	}
+
+	private static ParsedDrop parseExperimentChatDrop(String clean) {
+		String trimmed = clean.trim();
+
+		if (!trimmed.startsWith("+")) {
+			return null;
+		}
+
+		String reward = trimmed.substring(1).trim();
+		reward = reward.replaceFirst("^\\[Lvl\\s+\\d+]\\s*", "");
+		reward = reward.replaceFirst("\\s*\\((?:Stakes|Pairs)\\)\\s*$", "");
+
+		if (reward.isEmpty() || reward.endsWith("Enchanting Exp") || reward.endsWith("Superpairs clicks")) {
+			return null;
+		}
+
+		return DropRegistry.INSTANCE.find(reward) != null ? new ParsedDrop(reward, 1) : null;
 	}
 
 	private void trigger(String itemName, int amount) {
@@ -319,56 +375,140 @@ public final class DropDetector {
 	}
 
 	private void handleSackMessage(Component message, String clean) {
-		Map<String, Integer> additions = new LinkedHashMap<>();
+		Set<SackChange> changes = new LinkedHashSet<>();
 		List<Component> hoverComponents = new ArrayList<>();
 		collectHoverComponents(message, hoverComponents);
 
 		for (Component hover : hoverComponents) {
-			String hoverText = cleanText(hover.getString());
+			collectSackChangesFromHover(hover, changes);
+		}
 
-			if (hoverText.startsWith("Added items:")) {
-				parseStructuredHover(hover, additions);
+		if (changes.isEmpty()) {
+			Map<String, Integer> additions = new LinkedHashMap<>();
+
+			for (Component hover : hoverComponents) {
+				if (cleanText(hover.getString()).startsWith("Added items:")) {
+					parseStructuredHover(hover, additions);
+				}
 			}
 
-			Matcher matcher = SACK_COMPACT_PATTERN.matcher(hoverText);
-
-			while (matcher.find()) {
-				if ("+".equals(matcher.group(1))) {
-					addSackEntry(additions, matcher.group(3), matcher.group(2));
-				}
+			for (Map.Entry<String, Integer> entry : additions.entrySet()) {
+				addSackChange(changes, "+", Integer.toString(entry.getValue()), entry.getKey(), "");
 			}
 		}
 
-		if (additions.isEmpty()) {
+		if (changes.isEmpty()) {
 			String visible = clean.substring("[Sacks]".length()).trim();
-			Matcher matcher = SACK_COMPACT_PATTERN.matcher(visible);
+			Matcher matcher = SACK_LINE_PATTERN.matcher(visible);
 
-			while (matcher.find()) {
-				if ("+".equals(matcher.group(1))) {
-					addSackEntry(additions, matcher.group(3), matcher.group(2));
+			if (matcher.matches()) {
+				addSackChange(changes, matcher.group(1), matcher.group(2), matcher.group(3), matcher.group(4));
+			} else {
+				Matcher compact = SACK_COMPACT_PATTERN.matcher(visible);
+
+				while (compact.find()) {
+					addSackChange(changes, compact.group(1), compact.group(2), compact.group(3), compact.group(4));
 				}
 			}
 
-			if (additions.isEmpty()) {
+			if (changes.isEmpty()) {
 				for (String part : visible.split("\\s*[,;]\\s*")) {
 					Matcher combined = SACK_LINE_COMBINED_PATTERN.matcher(part.trim());
 
-					if (combined.matches() && "+".equals(combined.group(1))) {
-						addSackEntry(additions, combined.group(3), combined.group(2));
+					if (combined.matches()) {
+						addSackChange(changes, combined.group(1), combined.group(2), combined.group(3), "");
 					}
 				}
 			}
 		}
 
-		for (Map.Entry<String, Integer> entry : additions.entrySet()) {
-			this.trigger(entry.getKey(), entry.getValue());
+		if (changes.isEmpty()) {
+			return;
 		}
+
+		long addedValue = 0L;
+
+		for (SackChange change : changes) {
+			SackTracker.INSTANCE.applyChange(change.item(), change.delta());
+
+			if (change.delta() > 0) {
+				this.trigger(change.item(), change.delta());
+				long unitPrice = DropValueManager.INSTANCE.priceForItemName(change.item());
+				addedValue += unitPrice * change.delta();
+			}
+		}
+
+		SackTracker.INSTANCE.save();
+
+		if (addedValue > 0 && UndefinedSBConfig.CHAT_SACK_VALUE.get()) {
+			sendClientMessage("Added to Sacks: +" + DropFormat.compactCoins(addedValue) + " coins (" + DropValueManager.INSTANCE.priceSourceLabel() + ")");
+		}
+	}
+
+	private static void collectSackChangesFromHover(Component hover, Set<SackChange> changes) {
+		String raw = hover.getString();
+
+		if (raw == null) {
+			return;
+		}
+
+		int before = changes.size();
+
+		for (String line : raw.split("\\R")) {
+			String text = cleanText(line);
+
+			if (text.isEmpty()) {
+				continue;
+			}
+
+			Matcher lineMatcher = SACK_LINE_PATTERN.matcher(text);
+
+			if (lineMatcher.matches()) {
+				addSackChange(changes, lineMatcher.group(1), lineMatcher.group(2), lineMatcher.group(3), lineMatcher.group(4));
+				continue;
+			}
+
+			Matcher compact = SACK_COMPACT_PATTERN.matcher(text);
+
+			while (compact.find()) {
+				addSackChange(changes, compact.group(1), compact.group(2), compact.group(3), compact.group(4));
+			}
+		}
+
+		if (changes.size() == before) {
+			Matcher compact = SACK_COMPACT_PATTERN.matcher(cleanText(raw));
+
+			while (compact.find()) {
+				addSackChange(changes, compact.group(1), compact.group(2), compact.group(3), compact.group(4));
+			}
+		}
+	}
+
+	private static void addSackChange(Set<SackChange> changes, String sign, String countText, String name, String sacks) {
+		String itemName = name.trim();
+		int amount = parseAmount(countText);
+
+		if (itemName.isEmpty() || amount <= 0) {
+			return;
+		}
+
+		int delta = "-".equals(sign) ? -amount : amount;
+		changes.add(new SackChange(delta, itemName, sacks == null ? "" : sacks.trim()));
 	}
 
 	private static void addSackEntry(Map<String, Integer> additions, String name, String countText) {
 		String itemName = name.trim();
 		int amount = parseAmount(countText);
 		additions.merge(itemName, amount, Math::max);
+	}
+
+	private static void sendClientMessage(String text) {
+		Minecraft client = Minecraft.getInstance();
+
+		if (client.player != null) {
+			client.player.sendSystemMessage(Component.literal("[undefinedSB] ").withStyle(ChatFormatting.DARK_AQUA)
+					.append(Component.literal(text).withStyle(ChatFormatting.GRAY)));
+		}
 	}
 
 	private static void collectHoverComponents(Component component, List<Component> output) {
@@ -478,6 +618,17 @@ public final class DropDetector {
 
 		String title = cleanText(containerScreen.getTitle().getString());
 
+		if (SACK_SCREEN_TITLE.matcher(title).matches()) {
+			this.scanSackScreen(containerScreen, client);
+			return;
+		}
+
+		if (EXPERIMENT_SCREEN_TITLE.matcher(title).find()) {
+			this.lastExperimentScreenNanos = System.nanoTime();
+			this.scanExperimentScreen(containerScreen, client);
+			return;
+		}
+
 		if (!LOOT_SCREEN_TITLE.matcher(title).find()) {
 			return;
 		}
@@ -515,10 +666,127 @@ public final class DropDetector {
 		}
 	}
 
+	private void scanSackScreen(AbstractContainerScreen<?> screen, Minecraft client) {
+		long now = System.nanoTime();
+
+		if (now - this.lastSackScanNanos < 500_000_000L) {
+			return;
+		}
+
+		this.lastSackScanNanos = now;
+		boolean changed = false;
+
+		for (Slot slot : screen.getMenu().slots) {
+			if (slot.container == client.player.getInventory()) {
+				continue;
+			}
+
+			ItemStack stack = slot.getItem();
+
+			if (stack.isEmpty()) {
+				continue;
+			}
+
+			ItemLore lore = stack.get(DataComponents.LORE);
+
+			if (lore == null) {
+				continue;
+			}
+
+			for (Component line : lore.lines()) {
+				String text = cleanText(line.getString());
+				Matcher matcher = SACK_STORED_PATTERN.matcher(text);
+
+				if (matcher.find()) {
+					int amount = (int) Math.min(Integer.MAX_VALUE, parseCompactAmount(matcher.group(1)));
+					String name = cleanText(stack.getHoverName().getString());
+					SackTracker.INSTANCE.setAmount(name, amount);
+					changed = true;
+					break;
+				}
+			}
+		}
+
+		if (changed) {
+			SackTracker.INSTANCE.save();
+		}
+	}
+
+	private void scanExperimentScreen(AbstractContainerScreen<?> screen, Minecraft client) {
+		for (Slot slot : screen.getMenu().slots) {
+			if (slot.container == client.player.getInventory()) {
+				continue;
+			}
+
+			ItemStack stack = slot.getItem();
+
+			if (stack.isEmpty()) {
+				continue;
+			}
+
+			ItemLore lore = stack.get(DataComponents.LORE);
+
+			if (lore == null) {
+				continue;
+			}
+
+			List<Component> lines = lore.lines();
+			boolean ultraRare = !lines.isEmpty() && cleanText(lines.get(0).getString()).toUpperCase(Locale.ROOT).contains("ULTRA-RARE");
+
+			for (int i = 0; i < lines.size(); i++) {
+				String text = cleanText(lines.get(i).getString());
+				String reward = null;
+
+				if (text.startsWith("+")) {
+					reward = text.substring(1).trim();
+					reward = reward.replaceFirst("^\\[Lvl\\s+\\d+]\\s*", "");
+					reward = reward.replaceFirst("\\s*\\((?:Stakes|Pairs)\\)\\s*$", "");
+				} else if (ultraRare && i > 0) {
+					reward = text;
+				}
+
+				if (reward == null || reward.isEmpty() || reward.endsWith("Enchanting Exp") || reward.endsWith("Superpairs clicks")) {
+					continue;
+				}
+
+				DropDefinition drop = DropRegistry.INSTANCE.find(reward);
+
+				if (drop != null && this.triggeredInScreen.add("exp:" + drop.id())) {
+					DropAnimationManager.INSTANCE.trigger(drop, 1);
+				}
+			}
+		}
+	}
+
+	private static double parseCompactAmount(String raw) {
+		String text = raw.replace(",", "").trim().toLowerCase(Locale.ROOT);
+
+		if (text.isEmpty()) {
+			return 0.0;
+		}
+
+		double multiplier = 1.0;
+		char suffix = text.charAt(text.length() - 1);
+
+		if (suffix == 'k' || suffix == 'm' || suffix == 'b') {
+			multiplier = suffix == 'k' ? 1_000.0 : (suffix == 'm' ? 1_000_000.0 : 1_000_000_000.0);
+			text = text.substring(0, text.length() - 1);
+		}
+
+		try {
+			return Double.parseDouble(text) * multiplier;
+		} catch (NumberFormatException e) {
+			return 0.0;
+		}
+	}
+
 	record ParsedDrop(String name, int amount) {
 	}
 
 	private record AliasMatch(String alias, DropDefinition drop) {
+	}
+
+	private record SackChange(int delta, String item, String sacks) {
 	}
 
 	private record SeenStack(String name, int count) {

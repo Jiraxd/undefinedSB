@@ -167,6 +167,22 @@ public final class UndefinedSBConfig {
 			true
 	);
 
+	public static final BooleanOption CHAT_SACK_VALUE = new BooleanOption(
+			"chat.sackValue",
+			"Sack Value Chat Summary",
+			"Show the estimated total value in chat when items are added to your sacks.",
+			CATEGORY_CHAT,
+			true
+	);
+
+	public static final BooleanOption PRICE_USE_NPC = new BooleanOption(
+			"prices.useNpc",
+			"Use NPC Sell Prices",
+			"When ON, all displayed item prices use Hypixel NPC sell prices (falling back to market value if not sellable). When OFF, Bazaar/auction market prices are used.",
+			CATEGORY_INTERFACE,
+			false
+	);
+
 	public static final BooleanOption NOTES_ENABLED = new BooleanOption(
 			"notes.enabled",
 			"Show Inventory Notes",
@@ -298,6 +314,8 @@ public final class UndefinedSBConfig {
 		config.register(RARE_DROP_CORNER_SCALE);
 		config.register(RARE_DROP_CENTER_SCALE);
 		config.register(CHAT_AUTO_PING_REPLY);
+		config.register(CHAT_SACK_VALUE);
+		config.register(PRICE_USE_NPC);
 		config.register(NOTES_ENABLED);
 		config.register(NOTES_X);
 		config.register(NOTES_Y);

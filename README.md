@@ -12,6 +12,8 @@ A client-side Hypixel SkyBlock Fabric mod for **Minecraft 26.2** and **Minecraft
   - Drop values are bundled in `assets/undefinedsb/drops.json` and refreshed on every startup from Hypixel Bazaar and Coflnet, with an offline cache.
 - **Drop detection** — Hypixel rare-drop chat messages (`RARE DROP!`, `CRAZY RARE DROP!`, `PET DROP!`, `GOOD/GREAT CATCH!`, `RARE CROP!`, etc.), loot chest screens (dungeon/Kuudra/Croesus rewards), and `[Sacks]` notifications.
 - **Unified config menu** — `/undefinedsb` opens the in-game settings menu with a global search across settings and rare drops, status-free footer, customizable blue accent color with a custom color picker, and a searchable, category-filterable drop toggle list with actual SkyBlock item icons. Drops worth showing are enabled by default; left-click a drop row to toggle it, right-click to preview its animation.
+- **Sack tools** — tracks sack contents from opened sack screens and `[Sacks]` messages, shows how many of an item remain in your sacks after `/gfs`, and posts a chat value summary when items are added to sacks. Includes a global **Use NPC Sell Prices** option to switch all displayed prices between Bazaar/market and NPC sell values.
+- **More drop sources** — detects Experiment Table rewards (including rare VII books and experience bottles), Rift Bloodfiend drops, and Kuudra chest/open-reward items in addition to chat, sack and loot-screen drops.
 - **Event drops** — event-exclusive drops (Mining Fiesta, Harvest Feast, Mythological Ritual, Fishing Festival, Spooky Festival and Jerry's Workshop) are grouped under the **Event** category and detected from sack messages too.
 - **UI position editor** — `/undefinedsb gui` or the **Edit UI** button in the config menu lets you drag and scroll-scale the notes panel and rare-drop animation positions, with global and per-item scale controls.
 - **Optional OneConfig integration** — if OneConfig is installed, all options and every drop toggle are also available in OneConfig and stay in sync with the built-in config. The mod works without OneConfig.
@@ -82,10 +84,10 @@ settings.gradle                    version subprojects
 
 Inside the menu:
 
-- **Interface** — customize the mod UI accent color with the custom color picker (blue by default) and global UI scale.
+- **Interface** — customize the mod UI accent color with the custom color picker (blue by default), global UI scale, and whether all prices use NPC sell or Bazaar/market values.
 - **Rare Drop Animations** — animation master switch, sound, tier thresholds, prices refresh and corner/center animation offsets.
 - **Rare Drops** — search/filter drops with item icons, left-click to toggle, right-click to preview, plus **Refresh** and **Defaults** actions.
-- **Chat** - toggle automatic party-chat replies to another player's `!ping` message with your current ping (3-second reply cooldown; own messages are ignored).
+- **Chat** - toggle automatic party-chat replies to another player's `!ping` message with your current ping (3-second reply cooldown; own messages are ignored), and toggle sack value summary messages.
 - **Notes** - toggle the inventory notes panel and set its position.
 - **Viewmodel** - first-person hand size, held item size, held item X/Y offset, and swing animation speed. Lowering swing speed stretches the swing animation; a new swing restarts it, and holding attack keeps the slowed animation cycling.
 - **Edit UI** — opens the draggable UI position editor.

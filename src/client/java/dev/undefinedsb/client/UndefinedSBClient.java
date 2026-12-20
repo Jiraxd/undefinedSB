@@ -5,6 +5,7 @@ import dev.undefinedsb.client.command.UndefinedSBCommand;
 import dev.undefinedsb.client.compat.OneConfigCompat;
 import dev.undefinedsb.client.drops.DropDetector;
 import dev.undefinedsb.client.drops.DropValueManager;
+import dev.undefinedsb.client.drops.SackTracker;
 import dev.undefinedsb.client.notes.NotesOverlay;
 import dev.undefinedsb.client.ping.PingService;
 import dev.undefinedsb.config.UndefinedConfig;
@@ -23,9 +24,15 @@ public final class UndefinedSBClient implements ClientModInitializer {
 		UndefinedConfig.INSTANCE.load();
 		NotesManager.INSTANCE.load();
 		DropRegistry.INSTANCE.loadBundled();
+		SackTracker.INSTANCE.load();
 		DropValueManager.INSTANCE.loadCache();
 		OneConfigCompat.init();
 		DropRegistry.INSTANCE.addChangeListener(OneConfigCompat::syncDrops);
+		UndefinedConfig.INSTANCE.addExternalListener(id -> {
+			if ("prices.useNpc".equals(id)) {
+				DropValueManager.INSTANCE.applyPriceSource();
+			}
+		});
 
 		DropDetector.INSTANCE.register();
 		DropAnimationManager.INSTANCE.register();

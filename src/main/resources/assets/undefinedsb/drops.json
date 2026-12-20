@@ -3067,7 +3067,7 @@
       "aliases": [
         "Bubba Blister"
       ],
-      "category": "SLAYER",
+      "category": "RIFT",
       "scene": "COMBAT",
       "priceKey": "BUBBA_BLISTER",
       "icon": "minecraft:slime_ball",
@@ -3811,7 +3811,7 @@
       "aliases": [
         "Sangria Dye"
       ],
-      "category": "SLAYER",
+      "category": "RIFT",
       "scene": "COMBAT",
       "priceKey": "DYE_SANGRIA",
       "icon": "minecraft:dye",
@@ -4040,11 +4040,490 @@
       "aliases": [
         "Fang-tastic Chocolate Chip"
       ],
-      "category": "SLAYER",
+      "category": "RIFT",
       "scene": "COMBAT",
       "priceKey": "CHOCOLATE_CHIP",
       "icon": "minecraft:cookie",
       "value": 436675
+    },
+    {
+      "id": "GUARDIAN_LUCKY_BLOCK",
+      "name": "Guardian Lucky Block",
+      "aliases": [
+        "Guardian Lucky Block"
+      ],
+      "category": "RIFT",
+      "scene": "COMBAT",
+      "priceKey": "GUARDIAN_LUCKY_BLOCK",
+      "icon": "minecraft:gold_block",
+      "value": 2155247
+    },
+    {
+      "id": "TITANIC_EXP_BOTTLE",
+      "name": "Titanic Experience Bottle",
+      "aliases": [
+        "Titanic Experience Bottle"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "TITANIC_EXP_BOTTLE",
+      "icon": "minecraft:experience_bottle",
+      "value": 563819
+    },
+    {
+      "id": "COLOSSAL_EXP_BOTTLE",
+      "name": "Colossal Experience Bottle",
+      "aliases": [
+        "Colossal Experience Bottle"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "COLOSSAL_EXP_BOTTLE",
+      "icon": "minecraft:experience_bottle",
+      "value": 1920001
+    },
+    {
+      "id": "GRAND_EXP_BOTTLE",
+      "name": "Grand Experience Bottle",
+      "aliases": [
+        "Grand Experience Bottle"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "GRAND_EXP_BOTTLE",
+      "icon": "minecraft:experience_bottle",
+      "value": 4390
+    },
+    {
+      "id": "METAPHYSICAL_SERUM",
+      "name": "Metaphysical Serum",
+      "aliases": [
+        "Metaphysical Serum"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "METAPHYSICAL_SERUM",
+      "icon": "minecraft:potion",
+      "value": 60000
+    },
+    {
+      "id": "ENCHANTMENT_PROTECTION_7",
+      "name": "Enchanted Book (Protection VII)",
+      "aliases": [
+        "Enchanted Book (Protection VII)",
+        "Protection VII",
+        "protection 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_PROTECTION_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 64000001
+    },
+    {
+      "id": "ENCHANTMENT_ENDER_SLAYER_7",
+      "name": "Enchanted Book (Ender Slayer VII)",
+      "aliases": [
+        "Enchanted Book (Ender Slayer VII)",
+        "Ender Slayer VII",
+        "ender slayer 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_ENDER_SLAYER_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_THUNDERLORD_7",
+      "name": "Enchanted Book (Thunderlord VII)",
+      "aliases": [
+        "Enchanted Book (Thunderlord VII)",
+        "Thunderlord VII",
+        "thunderlord 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_THUNDERLORD_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 3081812
+    },
+    {
+      "id": "ENCHANTMENT_SHARPNESS_7",
+      "name": "Enchanted Book (Sharpness VII)",
+      "aliases": [
+        "Enchanted Book (Sharpness VII)",
+        "Sharpness VII",
+        "sharpness 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_SHARPNESS_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 56358089
+    },
+    {
+      "id": "ENCHANTMENT_STRONG_MANA_7",
+      "name": "Enchanted Book (Strong Vitality VII)",
+      "aliases": [
+        "Enchanted Book (Strong Vitality VII)",
+        "Strong Vitality VII",
+        "strong vitality 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_STRONG_MANA_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 4698707
+    },
+    {
+      "id": "ENCHANTMENT_HARDENED_MANA_7",
+      "name": "Enchanted Book (Hardened Vitality VII)",
+      "aliases": [
+        "Enchanted Book (Hardened Vitality VII)",
+        "Hardened Vitality VII",
+        "hardened vitality 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_HARDENED_MANA_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 111838
+    },
+    {
+      "id": "ENCHANTMENT_FIRE_PROTECTION_7",
+      "name": "Enchanted Book (Fire Protection VII)",
+      "aliases": [
+        "Enchanted Book (Fire Protection VII)",
+        "Fire Protection VII",
+        "fire protection 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_FIRE_PROTECTION_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 2700002
+    },
+    {
+      "id": "ENCHANTMENT_FEROCIOUS_MANA_7",
+      "name": "Enchanted Book (Vivacious Vitality VII)",
+      "aliases": [
+        "Enchanted Book (Vivacious Vitality VII)",
+        "Vivacious Vitality VII",
+        "vivacious vitality 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_FEROCIOUS_MANA_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_PROJECTILE_PROTECTION_7",
+      "name": "Enchanted Book (Projectile Protection VII)",
+      "aliases": [
+        "Enchanted Book (Projectile Protection VII)",
+        "Projectile Protection VII",
+        "projectile protection 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_PROJECTILE_PROTECTION_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 2600004
+    },
+    {
+      "id": "ENCHANTMENT_GROWTH_7",
+      "name": "Enchanted Book (Growth VII)",
+      "aliases": [
+        "Enchanted Book (Growth VII)",
+        "Growth VII",
+        "growth 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_GROWTH_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 32134487
+    },
+    {
+      "id": "ENCHANTMENT_CRITICAL_7",
+      "name": "Enchanted Book (Critical VII)",
+      "aliases": [
+        "Enchanted Book (Critical VII)",
+        "Critical VII",
+        "critical 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_CRITICAL_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_BLAST_PROTECTION_7",
+      "name": "Enchanted Book (Blast Protection VII)",
+      "aliases": [
+        "Enchanted Book (Blast Protection VII)",
+        "Blast Protection VII",
+        "blast protection 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_BLAST_PROTECTION_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 3000003
+    },
+    {
+      "id": "ENCHANTMENT_FEATHER_FALLING_7",
+      "name": "Enchanted Book (Feather Falling VII)",
+      "aliases": [
+        "Enchanted Book (Feather Falling VII)",
+        "Feather Falling VII",
+        "feather falling 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_FEATHER_FALLING_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 50
+    },
+    {
+      "id": "ENCHANTMENT_MANA_VAMPIRE_7",
+      "name": "Enchanted Book (Vampiric Vitality VII)",
+      "aliases": [
+        "Enchanted Book (Vampiric Vitality VII)",
+        "Vampiric Vitality VII",
+        "vampiric vitality 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_MANA_VAMPIRE_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 500011
+    },
+    {
+      "id": "ENCHANTMENT_TITAN_KILLER_7",
+      "name": "Enchanted Book (Titan Killer VII)",
+      "aliases": [
+        "Enchanted Book (Titan Killer VII)",
+        "Titan Killer VII",
+        "titan killer 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_TITAN_KILLER_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 9500002
+    },
+    {
+      "id": "ENCHANTMENT_POWER_7",
+      "name": "Enchanted Book (Power VII)",
+      "aliases": [
+        "Enchanted Book (Power VII)",
+        "Power VII",
+        "power 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_POWER_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 90000004
+    },
+    {
+      "id": "ENCHANTMENT_CHAMPION_7",
+      "name": "Enchanted Book (Champion VII)",
+      "aliases": [
+        "Enchanted Book (Champion VII)",
+        "Champion VII",
+        "champion 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_CHAMPION_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_GIANT_KILLER_7",
+      "name": "Enchanted Book (Giant Killer VII)",
+      "aliases": [
+        "Enchanted Book (Giant Killer VII)",
+        "Giant Killer VII",
+        "giant killer 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_GIANT_KILLER_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 45000001
+    },
+    {
+      "id": "ENCHANTMENT_SMITE_7",
+      "name": "Enchanted Book (Smite VII)",
+      "aliases": [
+        "Enchanted Book (Smite VII)",
+        "Smite VII",
+        "smite 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_SMITE_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_HECATOMB_7",
+      "name": "Enchanted Book (Hecatomb VII)",
+      "aliases": [
+        "Enchanted Book (Hecatomb VII)",
+        "Hecatomb VII",
+        "hecatomb 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_HECATOMB_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_LUCK_7",
+      "name": "Enchanted Book (Luck VII)",
+      "aliases": [
+        "Enchanted Book (Luck VII)",
+        "Luck VII",
+        "luck 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_LUCK_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_INFINITE_QUIVER_7",
+      "name": "Enchanted Book (Infinite Quiver VII)",
+      "aliases": [
+        "Enchanted Book (Infinite Quiver VII)",
+        "Infinite Quiver VII",
+        "infinite quiver 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_INFINITE_QUIVER_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 100
+    },
+    {
+      "id": "ENCHANTMENT_BANE_OF_ARTHROPODS_7",
+      "name": "Enchanted Book (Bane Of Arthropods VII)",
+      "aliases": [
+        "Enchanted Book (Bane Of Arthropods VII)",
+        "Bane Of Arthropods VII",
+        "bane of arthropods 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_BANE_OF_ARTHROPODS_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_EFFICIENCY_7",
+      "name": "Enchanted Book (Efficiency VII)",
+      "aliases": [
+        "Enchanted Book (Efficiency VII)",
+        "Efficiency VII",
+        "efficiency 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_EFFICIENCY_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_COMPACT_7",
+      "name": "Enchanted Book (Compact VII)",
+      "aliases": [
+        "Enchanted Book (Compact VII)",
+        "Compact VII",
+        "compact 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_COMPACT_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_EXPERTISE_7",
+      "name": "Enchanted Book (Expertise VII)",
+      "aliases": [
+        "Enchanted Book (Expertise VII)",
+        "Expertise VII",
+        "expertise 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_EXPERTISE_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_CULTIVATING_7",
+      "name": "Enchanted Book (Cultivating VII)",
+      "aliases": [
+        "Enchanted Book (Cultivating VII)",
+        "Cultivating VII",
+        "cultivating 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_CULTIVATING_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1
+    },
+    {
+      "id": "ENCHANTMENT_THUNDERBOLT_7",
+      "name": "Enchanted Book (Thunderbolt VII)",
+      "aliases": [
+        "Enchanted Book (Thunderbolt VII)",
+        "Thunderbolt VII",
+        "thunderbolt 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_THUNDERBOLT_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 1552160
+    },
+    {
+      "id": "ENCHANTMENT_LOOTING_NEW_7",
+      "name": "Enchanted Book (Looting VII)",
+      "aliases": [
+        "Enchanted Book (Looting VII)",
+        "Looting VII",
+        "looting 7 enchant"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "ENCHANTMENT_LOOTING_NEW_7",
+      "icon": "minecraft:enchanted_book",
+      "value": 24442977
+    },
+    {
+      "id": "PET_GUARDIAN",
+      "name": "Guardian Pet",
+      "aliases": [
+        "Guardian Pet",
+        "Guardian"
+      ],
+      "category": "EXPERIMENT",
+      "scene": "CHEST",
+      "priceKey": "PET_GUARDIAN",
+      "icon": "minecraft:prismarine_crystals",
+      "value": 1000
     }
   ]
 }

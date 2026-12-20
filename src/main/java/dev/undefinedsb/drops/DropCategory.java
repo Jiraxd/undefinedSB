@@ -9,6 +9,8 @@ public enum DropCategory {
 	SLAYER("Slayer"),
 	DUNGEON("Dungeon"),
 	KUUDRA("Kuudra"),
+	RIFT("Rift"),
+	EXPERIMENT("Experiment Table"),
 	FORAGING("Foraging"),
 	EVENT("Event"),
 	OTHER("Other");
