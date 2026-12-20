@@ -1,10 +1,12 @@
 package dev.undefinedsb.client.drops;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -44,7 +46,8 @@ public final class DropDetector {
 	private static final Pattern SACK_LINE_COMBINED_PATTERN = Pattern.compile("^([+-])\\s*([\\d,]+)x?\\s+(.+)$");
 	private static final Pattern LOOT_SCREEN_TITLE = Pattern.compile(
 			"(?i)(?:\\b(?:wood|gold|diamond|emerald|obsidian|bedrock|free|paid)\\s+chest(?:\\s+chest)?\\b"
-					+ "|\\brewards?\\b|\\bloot\\b|\\bcroesus\\b|\\bvesuvius\\b|catacombs\\s*-\\s*floor|kuudra\\s*-)"
+					+ "|\\brewards?\\b|\\bloot\\b|\\bcroesus\\b|\\bvesuvius\\b|catacombs\\s*-\\s*floor|kuudra\\s*-"
+					+ "|\\bcrystal\\s+nucleus\\b|\\bcrystal\\s+loot\\b|\\btreasure\\s+stash\\b|\\btreasure\\s+chest\\b)"
 	);
 
 	private final Map<Integer, SeenStack> seenSlots = new HashMap<>();
@@ -75,6 +78,10 @@ public final class DropDetector {
 		if (clean.startsWith("[Sacks]")) {
 			this.handleSackMessage(message, clean);
 			return;
+		}
+
+		if (clean.toUpperCase(Locale.ROOT).contains("CRYSTAL NUCLEUS LOOT BUNDLE")) {
+			this.handleCrystalNucleusSummary(clean);
 		}
 
 		ParsedDrop parsed = parseChatDrop(clean);
@@ -259,6 +266,56 @@ public final class DropDetector {
 
 		String stripped = ChatFormatting.stripFormatting(text);
 		return (stripped == null ? "" : stripped).replaceAll("\\s+", " ").trim();
+	}
+
+	private void handleCrystalNucleusSummary(String clean) {
+		String upper = clean.toUpperCase(Locale.ROOT);
+		int rewardsIndex = upper.indexOf("REWARDS");
+
+		if (rewardsIndex < 0) {
+			return;
+		}
+
+		String tail = clean.substring(rewardsIndex + "REWARDS".length());
+		String normalized = DropRegistry.normalize(tail);
+
+		if (normalized.isEmpty()) {
+			return;
+		}
+
+		List<AliasMatch> aliases = new ArrayList<>();
+
+		for (DropDefinition drop : DropRegistry.INSTANCE.drops()) {
+			addAlias(aliases, drop, drop.id());
+			addAlias(aliases, drop, drop.name());
+
+			for (String alias : drop.aliases()) {
+				addAlias(aliases, drop, alias);
+			}
+		}
+
+		aliases.sort(Comparator.comparingInt((AliasMatch match) -> match.alias().length()).reversed());
+		Set<String> matched = new HashSet<>();
+
+		for (AliasMatch match : aliases) {
+			if (match.alias().length() < 4 || matched.contains(match.drop().id())) {
+				continue;
+			}
+
+			if (normalized.contains(match.alias())) {
+				matched.add(match.drop().id());
+				DropAnimationManager.INSTANCE.trigger(match.drop(), 1);
+				normalized = normalized.replace(match.alias(), " ".repeat(match.alias().length()));
+			}
+		}
+	}
+
+	private static void addAlias(List<AliasMatch> aliases, DropDefinition drop, String rawAlias) {
+		String alias = DropRegistry.normalize(rawAlias);
+
+		if (!alias.isEmpty()) {
+			aliases.add(new AliasMatch(alias, drop));
+		}
 	}
 
 	private void handleSackMessage(Component message, String clean) {
@@ -459,6 +516,9 @@ public final class DropDetector {
 	}
 
 	record ParsedDrop(String name, int amount) {
+	}
+
+	private record AliasMatch(String alias, DropDefinition drop) {
 	}
 
 	private record SeenStack(String name, int count) {
