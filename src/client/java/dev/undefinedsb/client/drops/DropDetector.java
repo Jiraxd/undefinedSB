@@ -1,7 +1,6 @@
 package dev.undefinedsb.client.drops;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -57,14 +56,18 @@ public final class DropDetector {
 	private static final Pattern LOOT_SCREEN_TITLE = Pattern.compile(
 			"(?i)(?:\\b(?:wood|gold|diamond|emerald|obsidian|bedrock|free|paid)\\s+chest(?:\\s+chest)?\\b"
 					+ "|\\brewards?\\b|\\bloot\\b|\\bcroesus\\b|\\bvesuvius\\b|catacombs\\s*-\\s*floor|kuudra\\s*-|\\bkuudra\\b"
-					+ "|\\bcrystal\\s+nucleus\\b|\\bcrystal\\s+loot\\b|\\btreasure\\s+stash\\b|\\btreasure\\s+chest\\b)"
+					+ "|\\btreasure\\s+stash\\b|\\btreasure\\s+chest\\b)"
 	);
+	private static final Pattern CRYSTAL_NUCLEUS_SCREEN_TITLE = Pattern.compile("(?i)\\bcrystal\\s+(?:nucleus|loot)\\b");
 
 	private final Map<Integer, SeenStack> seenSlots = new HashMap<>();
 	private final Set<String> triggeredInScreen = new HashSet<>();
 	private Screen lastScreen;
 	private long lastExperimentScreenNanos;
 	private long lastSackScanNanos;
+	private boolean crystalNucleusLootActive;
+	private boolean crystalNucleusLootRewards;
+	private long lastCrystalNucleusLootNanos;
 
 	private DropDetector() {
 	}
@@ -100,7 +103,15 @@ public final class DropDetector {
 		}
 
 		if (clean.toUpperCase(Locale.ROOT).contains("CRYSTAL NUCLEUS LOOT BUNDLE")) {
-			this.handleCrystalNucleusSummary(clean);
+			this.crystalNucleusLootActive = true;
+			this.crystalNucleusLootRewards = false;
+			this.lastCrystalNucleusLootNanos = System.nanoTime();
+			return;
+		}
+
+		if (this.crystalNucleusLootActive) {
+			this.handleCrystalNucleusLootLine(rawChatText(message), clean);
+			return;
 		}
 
 		ParsedDrop experimentDrop = parseExperimentChatDrop(clean);
@@ -324,54 +335,72 @@ public final class DropDetector {
 		return (stripped == null ? "" : stripped).replaceAll("\\s+", " ").trim();
 	}
 
-	private void handleCrystalNucleusSummary(String clean) {
-		String upper = clean.toUpperCase(Locale.ROOT);
-		int rewardsIndex = upper.indexOf("REWARDS");
+	private static String rawChatText(Component text) {
+		if (text == null) {
+			return "";
+		}
 
-		if (rewardsIndex < 0) {
+		String stripped = ChatFormatting.stripFormatting(text.getString());
+		return stripped == null ? "" : stripped;
+	}
+
+	private void handleCrystalNucleusLootLine(String raw, String clean) {
+		this.lastCrystalNucleusLootNanos = System.nanoTime();
+
+		if (isSeparatorLine(clean)) {
+			this.crystalNucleusLootActive = false;
+			this.crystalNucleusLootRewards = false;
 			return;
 		}
 
-		String tail = clean.substring(rewardsIndex + "REWARDS".length());
-		String normalized = DropRegistry.normalize(tail);
-
-		if (normalized.isEmpty()) {
+		if (clean.equalsIgnoreCase("REWARDS")) {
+			this.crystalNucleusLootRewards = true;
 			return;
 		}
 
-		List<AliasMatch> aliases = new ArrayList<>();
-
-		for (DropDefinition drop : DropRegistry.INSTANCE.drops()) {
-			addAlias(aliases, drop, drop.id());
-			addAlias(aliases, drop, drop.name());
-
-			for (String alias : drop.aliases()) {
-				addAlias(aliases, drop, alias);
-			}
+		if (!this.crystalNucleusLootRewards || leadingSpaces(raw) < 4) {
+			return;
 		}
 
-		aliases.sort(Comparator.comparingInt((AliasMatch match) -> match.alias().length()).reversed());
-		Set<String> matched = new HashSet<>();
+		String line = clean;
 
-		for (AliasMatch match : aliases) {
-			if (match.alias().length() < 4 || matched.contains(match.drop().id())) {
-				continue;
-			}
+		while (line.startsWith("+")) {
+			line = line.substring(1).trim();
+		}
 
-			if (normalized.contains(match.alias())) {
-				matched.add(match.drop().id());
-				DropAnimationManager.INSTANCE.trigger(match.drop(), 1);
-				normalized = normalized.replace(match.alias(), " ".repeat(match.alias().length()));
-			}
+		if (line.isEmpty()) {
+			return;
+		}
+
+		ParsedDrop parsed = parseCountedName(line);
+
+		if (parsed != null) {
+			this.trigger(parsed.name(), parsed.amount());
 		}
 	}
 
-	private static void addAlias(List<AliasMatch> aliases, DropDefinition drop, String rawAlias) {
-		String alias = DropRegistry.normalize(rawAlias);
+	private static int leadingSpaces(String text) {
+		int count = 0;
 
-		if (!alias.isEmpty()) {
-			aliases.add(new AliasMatch(alias, drop));
+		while (count < text.length() && text.charAt(count) == ' ') {
+			count++;
 		}
+
+		return count;
+	}
+
+	private static boolean isSeparatorLine(String clean) {
+		if (clean.length() < 8) {
+			return false;
+		}
+
+		for (int i = 0; i < clean.length(); i++) {
+			if (clean.charAt(i) != '\u25AC') {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	private void handleSackMessage(Component message, String clean) {
@@ -600,6 +629,11 @@ public final class DropDetector {
 	}
 
 	private void onTick(Minecraft client) {
+		if (this.crystalNucleusLootActive && System.nanoTime() - this.lastCrystalNucleusLootNanos > 5_000_000_000L) {
+			this.crystalNucleusLootActive = false;
+			this.crystalNucleusLootRewards = false;
+		}
+
 		Screen screen = client.gui.screen();
 
 		if (screen != this.lastScreen) {
@@ -629,7 +663,7 @@ public final class DropDetector {
 			return;
 		}
 
-		if (!LOOT_SCREEN_TITLE.matcher(title).find()) {
+		if (CRYSTAL_NUCLEUS_SCREEN_TITLE.matcher(title).find() || !LOOT_SCREEN_TITLE.matcher(title).find()) {
 			return;
 		}
 
@@ -781,9 +815,6 @@ public final class DropDetector {
 	}
 
 	record ParsedDrop(String name, int amount) {
-	}
-
-	private record AliasMatch(String alias, DropDefinition drop) {
 	}
 
 	private record SackChange(int delta, String item, String sacks) {
