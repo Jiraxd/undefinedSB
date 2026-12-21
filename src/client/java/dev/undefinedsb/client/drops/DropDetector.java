@@ -58,7 +58,6 @@ public final class DropDetector {
 					+ "|\\brewards?\\b|\\bloot\\b|\\bcroesus\\b|\\bvesuvius\\b|catacombs\\s*-\\s*floor|kuudra\\s*-|\\bkuudra\\b"
 					+ "|\\btreasure\\s+stash\\b|\\btreasure\\s+chest\\b)"
 	);
-	private static final Pattern CRYSTAL_NUCLEUS_SCREEN_TITLE = Pattern.compile("(?i)\\bcrystal\\s+(?:nucleus|loot)\\b");
 
 	private final Map<Integer, SeenStack> seenSlots = new HashMap<>();
 	private final Set<String> triggeredInScreen = new HashSet<>();
@@ -663,7 +662,7 @@ public final class DropDetector {
 			return;
 		}
 
-		if (CRYSTAL_NUCLEUS_SCREEN_TITLE.matcher(title).find() || !LOOT_SCREEN_TITLE.matcher(title).find()) {
+		if (isIgnoredScreenTitle(title) || !LOOT_SCREEN_TITLE.matcher(title).find()) {
 			return;
 		}
 
@@ -698,6 +697,13 @@ public final class DropDetector {
 				DropAnimationManager.INSTANCE.trigger(drop, count);
 			}
 		}
+	}
+
+	private static boolean isIgnoredScreenTitle(String title) {
+		String normalized = DropRegistry.normalize(title);
+		return normalized.contains("rngmeter")
+				|| normalized.contains("crystalnucleus")
+				|| normalized.contains("crystalloot");
 	}
 
 	private void scanSackScreen(AbstractContainerScreen<?> screen, Minecraft client) {
