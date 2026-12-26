@@ -6,6 +6,7 @@ public final class UndefinedSBConfig {
 	public static final String CATEGORY_CHAT = "Chat";
 	public static final String CATEGORY_NOTES = "Notes";
 	public static final String CATEGORY_VIEWMODEL = "Viewmodel";
+	public static final String CATEGORY_DUNGEONS = "Dungeons";
 
 	public static final ColorOption UI_ACCENT_COLOR = new ColorOption(
 			"ui.accentColor",
@@ -287,6 +288,14 @@ public final class UndefinedSBConfig {
 			"%"
 	);
 
+	public static final BooleanOption DUNGEONS_TERMINAL_TRACKER = new BooleanOption(
+			"dungeons.terminalTracker",
+			"F7/M7 Terminal Tracker",
+			"Track levers, terminals and devices completed by each player in F7/M7 and print a client-side summary in chat when the Core entrance opens.",
+			CATEGORY_DUNGEONS,
+			true
+	);
+
 	private static boolean registered;
 
 	private UndefinedSBConfig() {
@@ -325,5 +334,6 @@ public final class UndefinedSBConfig {
 		config.register(VISUAL_ITEM_X);
 		config.register(VISUAL_ITEM_Y);
 		config.register(VISUAL_SWING_SPEED);
+		config.register(DUNGEONS_TERMINAL_TRACKER);
 	}
 }

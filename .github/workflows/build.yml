@@ -1,6 +1,12 @@
 name: build
 
-on: [pull_request, push]
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -31,3 +37,19 @@ jobs:
           path: |
             versions/*/build/libs/undefinedsb-*.jar
             !versions/*/build/libs/*-sources.jar
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=()
+          for jar in versions/*/build/libs/undefinedsb-*.jar; do
+            case "$jar" in
+              *-sources.jar) continue ;;
+            esac
+            files+=("$jar")
+          done
+          gh release create "${GITHUB_REF_NAME}" "${files[@]}" \
+            --title "undefinedSB ${GITHUB_REF_NAME}" \
+            --generate-notes

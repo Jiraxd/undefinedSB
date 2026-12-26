@@ -6,6 +6,7 @@ import dev.undefinedsb.client.compat.OneConfigCompat;
 import dev.undefinedsb.client.drops.DropDetector;
 import dev.undefinedsb.client.drops.DropValueManager;
 import dev.undefinedsb.client.drops.SackTracker;
+import dev.undefinedsb.client.dungeon.TerminalTracker;
 import dev.undefinedsb.client.notes.NotesOverlay;
 import dev.undefinedsb.client.ping.PingService;
 import dev.undefinedsb.config.UndefinedConfig;
@@ -35,6 +36,7 @@ public final class UndefinedSBClient implements ClientModInitializer {
 		});
 
 		DropDetector.INSTANCE.register();
+		TerminalTracker.INSTANCE.register();
 		DropAnimationManager.INSTANCE.register();
 		DropValueManager.INSTANCE.refreshIfEnabled();
 		PingService.INSTANCE.register();

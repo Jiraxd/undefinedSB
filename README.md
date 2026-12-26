@@ -11,6 +11,12 @@ Requirements and building instructions are [below](#requirements). This reposito
 <details open>
 <summary>Features</summary>
 
+### Dungeon Features:
+- **F7/M7 Terminal Tracker**
+    - Tracks levers, terminals and devices completed by each player during the F7/M7 terminal phase
+    - Prints a client-side summary in chat when the Core entrance opens: `Name | xx levers | xx terminals | xx devices`
+    - Only visible to you; nothing is sent to the server
+
 ### Rare Drop Features:
 - **Rare Drop Animations**
     - Pixel-art, no-background scenes using your Minecraft skin
@@ -157,8 +163,8 @@ ___
 
 This builds both versions:
 
-- `versions/26.2/build/libs/undefinedsb-1.0.0+26.2.jar`
-- `versions/26.3/build/libs/undefinedsb-1.0.0+26.3.jar`
+- `versions/26.2/build/libs/undefinedsb-0.1.0+26.2.jar`
+- `versions/26.3/build/libs/undefinedsb-0.1.0+26.3.jar`
 
 Build a single version with `./gradlew :mc26_2:build` or `./gradlew :mc26_3:build`.
 
