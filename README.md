@@ -31,19 +31,25 @@ Requirements and building instructions are [below](#requirements). This reposito
     - Uses the official Hypixel API; set your API key in **Party Checker** config settings or directly from the overlay's **API Key** button
     - Skin/UUID lookup still works without an API key, and the overlay shows a prompt to add one
 
-### Ironman Museum Features:
+### Ironman Helper Features:
 - **Ironman Museum Helper**
-    - Ranks accessories by approximate time to obtain on Ironman instead of coin/NPC value
-    - Lists everything you can craft or buy right now first (`Ready now`), using your inventory, accessory bag, ender chest and sack contents
-    - Owned accessories are shown at the end in grey; owned bases count as supplied ingredients in upgrade recipes while the remaining upgrade time is still calculated
-    - Filters: **Easiest**, **Craftable**, **Upgradable** (accessories that upgrade another accessory), **Owned**, **All**
-    - Recursively resolves self-gathered crafting/forge paths and direct coin-only NPC shop recipes — never Auction House or Bazaar purchases, and Rusty's re-obtain shop is not treated as first-time acquisition
-    - Reports missing ingredients, collection tiers, slayer levels, HotM requirements and event/limited accessories (sorted before owned)
-    - Estimates hours for missing materials, requirements, forge times and coin deficits; slayer drops are counted as covered while leveling the required slayer so they are not double-counted
-    - **Click any accessory** (or the **Open /recipe** button) to close the overlay and run `/recipe <item name>`
-    - Scrollable full-screen overlay with recipe grid, owned/needed status and an expandable time breakdown
+    - Ranks **museum donation items only** (weapons, armor, tools, etc.) by approximate time to obtain on Ironman; accessories are handled by the separate Accessory Helper
     - Opens as a movable window to the left of the Museum window when you open your Museum (toggle in **Ironman Museum** config); drag its header to reposition it
     - `/undefinedsb imuseum` opens the fullscreen overlay version
+- **Accessory Helper** (separate feature)
+    - Ranks accessories by approximate time to obtain on Ironman
+    - Opens as a movable window to the left of the Accessory Bag window when you open it (toggle in **Accessory Helper** config); drag its header to reposition it
+    - `/undefinedsb iaccessories` opens the fullscreen overlay version
+
+Both helpers share the same UI and estimator behavior:
+    - Lists everything you can craft or buy right now first (`Ready now`), using your inventory, accessory bag, ender chest and sack contents
+    - Owned items are shown at the end in grey; owned bases count as supplied ingredients in upgrade recipes while the remaining upgrade time is still calculated
+    - Filters: **Easiest**, **Craftable**, **Upgradable**, **Owned**, **All**
+    - Recursively resolves self-gathered crafting/forge paths and direct coin-only NPC shop recipes — never Auction House or Bazaar purchases, and Rusty's re-obtain shop is not treated as first-time acquisition
+    - Reports missing ingredients, collection tiers, slayer levels, HotM requirements and event/limited items (sorted before owned)
+    - Estimates hours for missing materials, requirements, forge times and coin deficits; slayer drops are counted as covered while leveling the required slayer so they are not double-counted
+    - **Click any item** (or the **Open /recipe** button) to close the overlay and run `/recipe <item name>`
+    - Scrollable fullscreen grid/list overlay with recipe grid, owned/needed status and an expandable time breakdown
     - Uses the shared Hypixel API key from **Party Checker** settings, and both overlays have their own **API Key** button; local inventory + cached sacks work without a key
 
 ### Rare Drop Features:
@@ -175,7 +181,8 @@ ___
 |    /undefinedsb    |        | open config menu                                              |
 |  /undefinedsb gui  |        | open the UI position editor                                   |
 | /undefinedsb party |       | open the interactive Party Checker overlay                    |
-| /undefinedsb imuseum |     | open the Ironman Museum Helper overlay                        |
+| /undefinedsb imuseum |     | open the fullscreen Ironman Museum Helper (museum items)      |
+| /undefinedsb iaccessories | | open the fullscreen Accessory Helper (accessories)         |
 | /undefinedsb ping  |        | print `Current ping: xxxms` in your local chat                |
 
 ---

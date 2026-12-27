@@ -4,22 +4,27 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import dev.undefinedsb.client.imuseum.IronmanMuseumCatalog.ItemDef;
 import dev.undefinedsb.client.imuseum.IronmanMuseumEstimator.Estimate;
 import dev.undefinedsb.client.imuseum.IronmanMuseumEstimator.EstimateStatus;
 
-public final class IronmanMuseumService {
-	public static final IronmanMuseumService INSTANCE = new IronmanMuseumService();
-
+public final class IronmanEstimateService {
 	private static final Comparator<Estimate> ORDER = Comparator
-			.comparingInt(IronmanMuseumService::rank)
+			.comparingInt(IronmanEstimateService::rank)
 			.thenComparingDouble(estimate -> estimate.status == EstimateStatus.LIMITED ? 0.0D : estimate.hours)
 			.thenComparing(estimate -> estimate.item.name, String.CASE_INSENSITIVE_ORDER);
 
+	private final IronmanMuseumCatalog catalog;
 	private final List<Estimate> estimates = new ArrayList<>();
 	private int version;
 	private boolean initialized;
 
-	private IronmanMuseumService() {
+	public IronmanEstimateService(IronmanMuseumCatalog catalog) {
+		this.catalog = catalog;
+	}
+
+	public IronmanMuseumCatalog catalog() {
+		return this.catalog;
 	}
 
 	public void init() {
@@ -28,7 +33,7 @@ public final class IronmanMuseumService {
 		}
 
 		this.initialized = true;
-		IronmanMuseumCatalog.INSTANCE.loadBundled();
+		this.catalog.loadBundled();
 		IronmanProfileService.INSTANCE.addListener(this::recompute);
 	}
 
@@ -55,12 +60,16 @@ public final class IronmanMuseumService {
 		}
 	}
 
+	public void notifyProfileChanged() {
+		this.recompute();
+	}
+
 	private void recompute() {
 		MuseumSnapshot snapshot = IronmanProfileService.INSTANCE.snapshot();
 		List<Estimate> computed = new ArrayList<>();
 
-		for (IronmanMuseumCatalog.ItemDef accessory : IronmanMuseumCatalog.INSTANCE.accessories()) {
-			Estimate estimate = IronmanMuseumEstimator.INSTANCE.estimate(accessory, snapshot);
+		for (ItemDef item : this.catalog.entries()) {
+			Estimate estimate = IronmanMuseumEstimator.INSTANCE.estimate(item, snapshot);
 
 			if (estimate != null) {
 				computed.add(estimate);

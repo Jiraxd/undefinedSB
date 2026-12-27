@@ -35,6 +35,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public final class IronmanMuseumOverlay {
+	private final IronmanFeature feature;
 	private static final int MARGIN = 8;
 	private static final int HEADER_H = 22;
 	private static final int FOOTER_H = 12;
@@ -89,8 +90,12 @@ public final class IronmanMuseumOverlay {
 	private int detailInnerX;
 	private int detailInnerW;
 
+	public IronmanMuseumOverlay(IronmanFeature feature) {
+		this.feature = feature;
+	}
+
 	public void register(Screen screen) {
-		IronmanMuseumService.INSTANCE.refresh(false);
+		this.feature.service.refresh(false);
 		ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, tickDelta) -> this.render(s, graphics, mouseX, mouseY));
 		ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> this.mouseClicked(s, event));
 		ScreenMouseEvents.allowMouseRelease(screen).register((s, event) -> this.mouseReleased(s, event));
@@ -128,8 +133,8 @@ public final class IronmanMuseumOverlay {
 		int w = Math.max(140, Math.min(300, availableLeft));
 		int defaultX = bounds.left() - w - 8;
 		int defaultY = bounds.top();
-		int storedX = UndefinedSBConfig.IMUSEUM_WINDOW_X.get();
-		int storedY = UndefinedSBConfig.IMUSEUM_WINDOW_Y.get();
+		int storedX = this.feature.windowX.get();
+		int storedY = this.feature.windowY.get();
 		int x = storedX >= 0 ? storedX : defaultX;
 		int y = storedY >= 0 ? storedY : defaultY;
 
@@ -176,7 +181,7 @@ public final class IronmanMuseumOverlay {
 	}
 
 	private void render(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		if (this.hidden || !UndefinedSBConfig.IMUSEUM_ENABLED.get()) {
+		if (this.hidden || !this.feature.enabled.get()) {
 			return;
 		}
 
@@ -197,8 +202,8 @@ public final class IronmanMuseumOverlay {
 		graphics.fill(this.px + 4, this.listTop - 3, this.px + this.pw - 4, this.detailBottom + 2, SLOT_BG);
 		graphics.fill(this.px + 4, this.detailTop - 2, this.px + this.pw - 4, this.detailTop - 1, withAlpha(accent, 0x44));
 
-		MuseumSnapshot snapshot = IronmanMuseumService.INSTANCE.snapshot();
-		List<Estimate> all = IronmanMuseumService.INSTANCE.estimates();
+		MuseumSnapshot snapshot = this.feature.service.snapshot();
+		List<Estimate> all = this.feature.service.estimates();
 		List<Estimate> visible = this.filtered(all);
 		this.ensureSelection(visible);
 		this.renderList(graphics, font, mouseX, mouseY, visible, accent);
@@ -241,7 +246,7 @@ public final class IronmanMuseumOverlay {
 		int titleX = this.px + 14;
 		int titleMax = leftMost - titleX - 4;
 		if (titleMax > 20) {
-			graphics.text(font, Component.literal(this.fit(font, "Ironman Museum", titleMax)).withStyle(ChatFormatting.BOLD), titleX, this.py + 7, accent, true);
+			graphics.text(font, Component.literal(this.fit(font, this.feature.shortTitle, titleMax)).withStyle(ChatFormatting.BOLD), titleX, this.py + 7, accent, true);
 		}
 	}
 
@@ -321,7 +326,7 @@ public final class IronmanMuseumOverlay {
 		graphics.enableScissor(this.px + 4, viewTop, this.px + this.pw - 4, viewBottom);
 
 		if (visible.isEmpty()) {
-			graphics.centeredText(font, "No accessories match this filter", this.px + this.pw / 2, viewTop + 12, MUTED);
+			graphics.centeredText(font, this.fit(font, "No " + this.feature.itemPlural + " match this filter", this.pw - 12), this.px + this.pw / 2, viewTop + 12, MUTED);
 		}
 
 		String hoveredId = null;
@@ -479,7 +484,7 @@ public final class IronmanMuseumOverlay {
 					Ingredient slot = i < recipe.slots().size() ? recipe.slots().get(i) : null;
 
 					if (slot != null) {
-						ItemDef ingredient = IronmanMuseumCatalog.INSTANCE.item(slot.id());
+						ItemDef ingredient = this.feature.catalog.item(slot.id());
 						int owned = snapshot.owned(slot.id());
 						boolean enough = owned >= slot.count();
 						graphics.fakeItem(ingredient == null ? new ItemStack(Items.PAPER) : ingredient.iconStack(), cx + 3, cy + 3);
@@ -500,7 +505,7 @@ public final class IronmanMuseumOverlay {
 				}
 
 				if (infoY + 10 >= scrollTop && infoY <= scrollBottom) {
-					ItemDef ingredientDef = IronmanMuseumCatalog.INSTANCE.item(ingredient.id());
+					ItemDef ingredientDef = this.feature.catalog.item(ingredient.id());
 					int owned = snapshot.owned(ingredient.id());
 					boolean enough = owned >= ingredient.count();
 					String ingredientName = ingredientDef == null ? ingredient.id() : ingredientDef.name;
@@ -527,7 +532,7 @@ public final class IronmanMuseumOverlay {
 
 			for (Ingredient ingredient : recipe.ingredients()) {
 				if (cursorY + 10 >= scrollTop && cursorY <= scrollBottom) {
-					ItemDef ingredientDef = IronmanMuseumCatalog.INSTANCE.item(ingredient.id());
+					ItemDef ingredientDef = this.feature.catalog.item(ingredient.id());
 					int owned = snapshot.owned(ingredient.id());
 					boolean enough = owned >= ingredient.count();
 					String ingredientName = ingredientDef == null ? ingredient.id() : ingredientDef.name;
@@ -621,7 +626,7 @@ public final class IronmanMuseumOverlay {
 	private void renderFooter(GuiGraphicsExtractor graphics, Font font, MuseumSnapshot snapshot, int accent) {
 		int y = this.py + this.ph - FOOTER_H;
 		graphics.fill(this.px + 4, y, this.px + this.pw - 4, y + 1, withAlpha(accent, 0x33));
-		boolean loading = IronmanMuseumService.INSTANCE.isLoading();
+		boolean loading = this.feature.service.isLoading();
 		String status = loading ? "Refreshing profile..." : snapshot.status();
 		if (status == null || status.isBlank()) {
 			status = "Ready";
@@ -687,7 +692,7 @@ public final class IronmanMuseumOverlay {
 	}
 
 	private boolean mouseClicked(Screen screen, MouseButtonEvent event) {
-		if (this.hidden || !UndefinedSBConfig.IMUSEUM_ENABLED.get()) {
+		if (this.hidden || !this.feature.enabled.get()) {
 			return true;
 		}
 
@@ -783,8 +788,8 @@ public final class IronmanMuseumOverlay {
 				this.hidden = true;
 				this.captured = false;
 			}
-			case "refresh" -> IronmanMuseumService.INSTANCE.refresh(true);
-			case "config" -> Minecraft.getInstance().setScreenAndShow(new UndefinedConfigScreen(UndefinedSBConfig.CATEGORY_IMUSEUM));
+			case "refresh" -> this.feature.service.refresh(true);
+			case "config" -> Minecraft.getInstance().setScreenAndShow(new UndefinedConfigScreen(this.feature.configCategory));
 			case "key" -> {
 				this.apiKeyEditorOpen = true;
 				this.captured = false;
@@ -796,7 +801,7 @@ public final class IronmanMuseumOverlay {
 	}
 
 	private boolean mouseReleased(Screen screen, MouseButtonEvent event) {
-		if (this.hidden || !UndefinedSBConfig.IMUSEUM_ENABLED.get()) {
+		if (this.hidden || !this.feature.enabled.get()) {
 			return true;
 		}
 
@@ -811,8 +816,8 @@ public final class IronmanMuseumOverlay {
 			this.moveMoved = false;
 
 			if (moved) {
-				UndefinedSBConfig.IMUSEUM_WINDOW_X.set(this.dragPanelX);
-				UndefinedSBConfig.IMUSEUM_WINDOW_Y.set(this.dragPanelY);
+				this.feature.windowX.set(this.dragPanelX);
+				this.feature.windowY.set(this.dragPanelY);
 			}
 
 			return false;
@@ -827,7 +832,7 @@ public final class IronmanMuseumOverlay {
 	}
 
 	private boolean mouseDragged(Screen screen, MouseButtonEvent event) {
-		if (this.hidden || !UndefinedSBConfig.IMUSEUM_ENABLED.get()) {
+		if (this.hidden || !this.feature.enabled.get()) {
 			return true;
 		}
 
@@ -859,7 +864,7 @@ public final class IronmanMuseumOverlay {
 	}
 
 	private boolean mouseScrolled(Screen screen, double mouseX, double mouseY, double scrollY) {
-		if (this.hidden || !UndefinedSBConfig.IMUSEUM_ENABLED.get()) {
+		if (this.hidden || !this.feature.enabled.get()) {
 			return true;
 		}
 
@@ -889,7 +894,7 @@ public final class IronmanMuseumOverlay {
 	}
 
 	private boolean keyPressed(Screen screen, KeyEvent event) {
-		if (this.hidden || !UndefinedSBConfig.IMUSEUM_ENABLED.get()) {
+		if (this.hidden || !this.feature.enabled.get()) {
 			return true;
 		}
 
@@ -927,7 +932,7 @@ public final class IronmanMuseumOverlay {
 	}
 
 	private boolean charTyped(Screen screen, CharacterEvent event) {
-		if (this.hidden || !UndefinedSBConfig.IMUSEUM_ENABLED.get()) {
+		if (this.hidden || !this.feature.enabled.get()) {
 			return true;
 		}
 
@@ -982,7 +987,7 @@ public final class IronmanMuseumOverlay {
 		this.apiKeyEditorOpen = false;
 
 		if (!UndefinedSBConfig.PARTY_API_KEY.set(value)) {
-			IronmanMuseumService.INSTANCE.refresh(true);
+			this.feature.service.refresh(true);
 		}
 	}
 
@@ -1004,7 +1009,7 @@ public final class IronmanMuseumOverlay {
 			return null;
 		}
 
-		for (Estimate estimate : IronmanMuseumService.INSTANCE.estimates()) {
+		for (Estimate estimate : this.feature.service.estimates()) {
 			if (estimate.id().equals(id)) {
 				return estimate;
 			}

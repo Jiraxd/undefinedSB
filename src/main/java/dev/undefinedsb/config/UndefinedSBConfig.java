@@ -9,6 +9,7 @@ public final class UndefinedSBConfig {
 	public static final String CATEGORY_DUNGEONS = "Dungeons";
 	public static final String CATEGORY_PARTY = "Party Checker";
 	public static final String CATEGORY_IMUSEUM = "Ironman Museum";
+	public static final String CATEGORY_IACCESSORY = "Accessory Helper";
 
 	public static final ColorOption UI_ACCENT_COLOR = new ColorOption(
 			"ui.accentColor",
@@ -387,7 +388,7 @@ public final class UndefinedSBConfig {
 	public static final BooleanOption IMUSEUM_ENABLED = new BooleanOption(
 			"imuseum.enabled",
 			"Enable Ironman Museum Helper",
-			"Rank accessories by approximate Ironman obtain time using your inventory/sacks, recipes, collection tiers and slayer levels. Uses the Hypixel API Key from Party Checker settings for sack, collection, slayer and inventory data.",
+			"Rank museum donation items by approximate Ironman obtain time using your inventory/sacks, recipes, collection tiers and slayer levels. Uses the Hypixel API Key from Party Checker settings for sack, collection, slayer and inventory data.",
 			CATEGORY_IMUSEUM,
 			true
 	);
@@ -417,6 +418,46 @@ public final class UndefinedSBConfig {
 			"Window Y Position",
 			"Vertical position of the movable Ironman Museum Helper window. -1 places it automatically aligned with the Museum window.",
 			CATEGORY_IMUSEUM,
+			-1,
+			-1,
+			3840,
+			1,
+			"px"
+	);
+
+	public static final BooleanOption IACCESSORY_ENABLED = new BooleanOption(
+			"iaccessory.enabled",
+			"Enable Accessory Helper",
+			"Rank accessories by approximate Ironman obtain time using your inventory/sacks, recipes, collection tiers and slayer levels. Separate from the Museum helper.",
+			CATEGORY_IACCESSORY,
+			true
+	);
+
+	public static final BooleanOption IACCESSORY_OPEN_ON_BAG = new BooleanOption(
+			"iaccessory.openOnAccessoryBag",
+			"Open When Accessory Bag Opens",
+			"Automatically show the movable Accessory Helper window to the left of the Accessory Bag window when you open it. Use /undefinedsb iaccessories for the fullscreen overlay.",
+			CATEGORY_IACCESSORY,
+			true
+	);
+
+	public static final IntOption IACCESSORY_WINDOW_X = new IntOption(
+			"iaccessory.windowX",
+			"Window X Position",
+			"Horizontal position of the movable Accessory Helper window. -1 places it automatically to the left of the Accessory Bag window.",
+			CATEGORY_IACCESSORY,
+			-1,
+			-1,
+			3840,
+			1,
+			"px"
+	);
+
+	public static final IntOption IACCESSORY_WINDOW_Y = new IntOption(
+			"iaccessory.windowY",
+			"Window Y Position",
+			"Vertical position of the movable Accessory Helper window. -1 places it automatically aligned with the Accessory Bag window.",
+			CATEGORY_IACCESSORY,
 			-1,
 			-1,
 			3840,
@@ -477,5 +518,9 @@ public final class UndefinedSBConfig {
 		config.register(IMUSEUM_OPEN_ON_MUSEUM);
 		config.register(IMUSEUM_WINDOW_X);
 		config.register(IMUSEUM_WINDOW_Y);
+		config.register(IACCESSORY_ENABLED);
+		config.register(IACCESSORY_OPEN_ON_BAG);
+		config.register(IACCESSORY_WINDOW_X);
+		config.register(IACCESSORY_WINDOW_Y);
 	}
 }

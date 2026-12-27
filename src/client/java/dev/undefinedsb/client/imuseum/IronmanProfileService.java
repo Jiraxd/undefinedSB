@@ -214,7 +214,7 @@ public final class IronmanProfileService {
 		}
 
 		for (Map.Entry<String, Integer> entry : SackTracker.INSTANCE.amountsByName().entrySet()) {
-			String id = IronmanMuseumCatalog.INSTANCE.findIdByName(entry.getKey());
+			String id = IronmanMuseumCatalog.findIdByNameAcross(entry.getKey());
 
 			if (id != null && entry.getValue() > 0) {
 				owned.merge(id, entry.getValue(), Integer::sum);
@@ -245,7 +245,7 @@ public final class IronmanProfileService {
 		String id = skyblockIdOf(stack);
 
 		if (id.isEmpty()) {
-			id = IronmanMuseumCatalog.INSTANCE.findIdByName(stack.getHoverName().getString());
+			id = IronmanMuseumCatalog.findIdByNameAcross(stack.getHoverName().getString());
 		}
 
 		if (id != null && !id.isEmpty()) {
@@ -505,10 +505,26 @@ public final class IronmanProfileService {
 		}
 
 		for (Map.Entry<String, Integer> entry : sackCounts.entrySet()) {
-			String id = IronmanMuseumCatalog.INSTANCE.item(entry.getKey()) != null ? entry.getKey() : IronmanMuseumCatalog.INSTANCE.findIdByName(entry.getKey());
+			String id = IronmanMuseumCatalog.resolveId(entry.getKey());
 
 			if (id != null && entry.getValue() > 0) {
 				owned.merge(id, entry.getValue(), Integer::sum);
+			}
+		}
+
+		JsonObject museum = member.getAsJsonObject("museum");
+
+		if (museum != null) {
+			JsonObject donatedItems = museum.getAsJsonObject("items");
+
+			if (donatedItems != null) {
+				for (Map.Entry<String, JsonElement> entry : donatedItems.entrySet()) {
+					String id = IronmanMuseumCatalog.resolveId(entry.getKey());
+
+					if (id != null) {
+						owned.putIfAbsent(id, 1);
+					}
+				}
 			}
 		}
 
@@ -619,7 +635,7 @@ public final class IronmanProfileService {
 				String id = item.skyblockId();
 
 				if (id.isEmpty()) {
-					id = IronmanMuseumCatalog.INSTANCE.findIdByName(item.plainName());
+					id = IronmanMuseumCatalog.findIdByNameAcross(item.plainName());
 				}
 
 				if (id != null && !id.isEmpty()) {

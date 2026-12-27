@@ -4,7 +4,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-import dev.undefinedsb.config.UndefinedSBConfig;
 import dev.undefinedsb.skyblock.SkyBlockTracker;
 
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -12,12 +11,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 
-public final class IronmanMuseumManager {
-	public static final IronmanMuseumManager INSTANCE = new IronmanMuseumManager();
+public final class IronmanOverlayManager {
+	public static final IronmanOverlayManager INSTANCE = new IronmanOverlayManager();
 
 	private final Map<Screen, IronmanMuseumOverlay> overlays = new WeakHashMap<>();
 
-	private IronmanMuseumManager() {
+	private IronmanOverlayManager() {
 	}
 
 	public void register() {
@@ -34,17 +33,28 @@ public final class IronmanMuseumManager {
 				return;
 			}
 
-			if (!UndefinedSBConfig.IMUSEUM_ENABLED.get() || !UndefinedSBConfig.IMUSEUM_OPEN_ON_MUSEUM.get()) {
-				return;
-			}
-
 			String title = ChatFormatting.stripFormatting(container.getTitle().getString());
 
-			if (title == null || !title.toLowerCase(Locale.ROOT).contains("museum")) {
+			if (title == null) {
 				return;
 			}
 
-			IronmanMuseumOverlay overlay = new IronmanMuseumOverlay();
+			String lower = title.toLowerCase(Locale.ROOT);
+			IronmanFeature feature;
+
+			if (lower.contains("museum")) {
+				feature = IronmanFeatures.MUSEUM;
+			} else if (lower.contains("accessory bag") || lower.contains("accessories")) {
+				feature = IronmanFeatures.ACCESSORIES;
+			} else {
+				return;
+			}
+
+			if (!feature.enabled.get() || !feature.openOnScreen.get()) {
+				return;
+			}
+
+			IronmanMuseumOverlay overlay = new IronmanMuseumOverlay(feature);
 			this.overlays.put(screen, overlay);
 			overlay.register(screen);
 			ScreenEvents.remove(screen).register(s -> this.overlays.remove(s));

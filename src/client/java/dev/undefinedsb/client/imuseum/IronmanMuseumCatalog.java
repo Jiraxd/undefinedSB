@@ -30,16 +30,19 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 public final class IronmanMuseumCatalog {
-	public static final IronmanMuseumCatalog INSTANCE = new IronmanMuseumCatalog();
+	public static final IronmanMuseumCatalog MUSEUM = new IronmanMuseumCatalog("/assets/" + UndefinedSB.MOD_ID + "/imuseum.json", "Museum");
+	public static final IronmanMuseumCatalog ACCESSORIES = new IronmanMuseumCatalog("/assets/" + UndefinedSB.MOD_ID + "/iaccessories.json", "Accessories");
 
-	private static final String RESOURCE = "/assets/" + UndefinedSB.MOD_ID + "/imuseum.json";
-
+	private final String resource;
+	private final String label;
 	private final Map<String, ItemDef> items = new HashMap<>();
 	private final Map<String, String> idByName = new HashMap<>();
-	private final List<ItemDef> accessories = new ArrayList<>();
+	private final List<ItemDef> entries = new ArrayList<>();
 	private volatile boolean loaded;
 
-	private IronmanMuseumCatalog() {
+	private IronmanMuseumCatalog(String resource, String label) {
+		this.resource = resource;
+		this.label = label;
 	}
 
 	public void loadBundled() {
@@ -52,9 +55,9 @@ public final class IronmanMuseumCatalog {
 				return;
 			}
 
-			try (InputStream stream = IronmanMuseumCatalog.class.getResourceAsStream(RESOURCE)) {
+			try (InputStream stream = IronmanMuseumCatalog.class.getResourceAsStream(this.resource)) {
 				if (stream == null) {
-					UndefinedSB.LOGGER.error("Missing bundled Ironman museum catalog {}", RESOURCE);
+					UndefinedSB.LOGGER.error("Missing bundled Ironman {} catalog {}", this.label, this.resource);
 					return;
 				}
 
@@ -62,7 +65,7 @@ public final class IronmanMuseumCatalog {
 				JsonElement rootElement = JsonParser.parseString(json);
 
 				if (!rootElement.isJsonObject()) {
-					UndefinedSB.LOGGER.error("Invalid Ironman museum catalog");
+					UndefinedSB.LOGGER.error("Invalid Ironman {} catalog", this.label);
 					return;
 				}
 
@@ -70,7 +73,7 @@ public final class IronmanMuseumCatalog {
 				JsonObject itemsObject = root.getAsJsonObject("items");
 
 				if (itemsObject == null) {
-					UndefinedSB.LOGGER.error("Ironman museum catalog has no items object");
+					UndefinedSB.LOGGER.error("Ironman {} catalog has no items object", this.label);
 					return;
 				}
 
@@ -86,25 +89,29 @@ public final class IronmanMuseumCatalog {
 					}
 				}
 
-				JsonArray accessoryArray = root.getAsJsonArray("accessories");
+				JsonArray entryArray = root.getAsJsonArray("entries");
 
-				if (accessoryArray != null) {
-					for (JsonElement element : accessoryArray) {
+				if (entryArray == null) {
+					entryArray = root.getAsJsonArray("accessories");
+				}
+
+				if (entryArray != null) {
+					for (JsonElement element : entryArray) {
 						if (element != null && element.isJsonPrimitive()) {
 							ItemDef def = this.items.get(element.getAsString());
 
 							if (def != null) {
-								def.accessory = true;
-								this.accessories.add(def);
+								def.tracked = true;
+								this.entries.add(def);
 							}
 						}
 					}
 				}
 
 				this.loaded = true;
-				UndefinedSB.LOGGER.info("Loaded {} accessories and {} recipe items for Ironman museum helper", this.accessories.size(), this.items.size());
+				UndefinedSB.LOGGER.info("Loaded {} Ironman {} entries and {} recipe items", this.entries.size(), this.label.toLowerCase(Locale.ROOT), this.items.size());
 			} catch (Exception e) {
-				UndefinedSB.LOGGER.error("Failed to load bundled Ironman museum catalog", e);
+				UndefinedSB.LOGGER.error("Failed to load bundled Ironman {} catalog", this.label, e);
 			}
 		}
 	}
@@ -113,8 +120,12 @@ public final class IronmanMuseumCatalog {
 		return id == null ? null : this.items.get(id);
 	}
 
+	public List<ItemDef> entries() {
+		return List.copyOf(this.entries);
+	}
+
 	public List<ItemDef> accessories() {
-		return List.copyOf(this.accessories);
+		return List.copyOf(this.entries);
 	}
 
 	public String findIdByName(String rawName) {
@@ -123,6 +134,36 @@ public final class IronmanMuseumCatalog {
 		}
 
 		return this.idByName.get(normalizeName(rawName));
+	}
+
+	public static ItemDef findItem(String id) {
+		if (id == null) {
+			return null;
+		}
+
+		ItemDef def = MUSEUM.item(id);
+		return def != null ? def : ACCESSORIES.item(id);
+	}
+
+	public static String findIdByNameAcross(String rawName) {
+		if (rawName == null) {
+			return null;
+		}
+
+		String id = MUSEUM.findIdByName(rawName);
+		return id != null ? id : ACCESSORIES.findIdByName(rawName);
+	}
+
+	public static String resolveId(String rawIdOrName) {
+		if (rawIdOrName == null || rawIdOrName.isEmpty()) {
+			return null;
+		}
+
+		if (findItem(rawIdOrName) != null) {
+			return rawIdOrName;
+		}
+
+		return findIdByNameAcross(rawIdOrName);
 	}
 
 	public static String normalizeName(String raw) {
@@ -174,7 +215,7 @@ public final class IronmanMuseumCatalog {
 		return 0xFF000000 | (r << 16) | (g << 8) | b;
 	}
 
-	private static ItemDef parseItem(String id, JsonObject object) {
+	private ItemDef parseItem(String id, JsonObject object) {
 		String name = string(object, "name", prettify(id));
 		String icon = string(object, "icon", "minecraft:paper");
 		String texture = string(object, "tex", "");
@@ -184,6 +225,7 @@ public final class IronmanMuseumCatalog {
 		double baseHours = number(object, "baseHours", 0.0D);
 		double otherHours = number(object, "otherHours", 0.0D);
 		boolean limited = bool(object, "limited", false);
+		boolean upgrade = bool(object, "upgrade", false);
 		List<Requirement> requirements = new ArrayList<>();
 		JsonArray reqArray = object.getAsJsonArray("requirements");
 
@@ -269,7 +311,7 @@ public final class IronmanMuseumCatalog {
 			}
 		}
 
-		return new ItemDef(id, name, icon, texture, signature, tier, obtainment, baseHours, otherHours, limited, requirements, recipe);
+		return new ItemDef(this, id, name, icon, texture, signature, tier, obtainment, baseHours, otherHours, limited, upgrade, requirements, recipe);
 	}
 
 	private static String prettify(String id) {
@@ -416,6 +458,7 @@ public final class IronmanMuseumCatalog {
 	}
 
 	public static final class ItemDef {
+		private final IronmanMuseumCatalog catalog;
 		public final String id;
 		public final String name;
 		public final String icon;
@@ -426,12 +469,14 @@ public final class IronmanMuseumCatalog {
 		public final double baseHours;
 		public final double otherHours;
 		public final boolean limited;
+		public final boolean upgrade;
 		public final List<Requirement> requirements;
 		public final RecipeDef recipe;
-		public boolean accessory;
+		public boolean tracked;
 		private ItemStack cachedIcon;
 
-		private ItemDef(String id, String name, String icon, String texture, String signature, String tier, String obtainment, double baseHours, double otherHours, boolean limited, List<Requirement> requirements, RecipeDef recipe) {
+		private ItemDef(IronmanMuseumCatalog catalog, String id, String name, String icon, String texture, String signature, String tier, String obtainment, double baseHours, double otherHours, boolean limited, boolean upgrade, List<Requirement> requirements, RecipeDef recipe) {
+			this.catalog = catalog;
 			this.id = id;
 			this.name = name;
 			this.icon = icon;
@@ -442,8 +487,13 @@ public final class IronmanMuseumCatalog {
 			this.baseHours = baseHours;
 			this.otherHours = otherHours;
 			this.limited = limited;
+			this.upgrade = upgrade;
 			this.requirements = List.copyOf(requirements);
 			this.recipe = recipe;
+		}
+
+		public IronmanMuseumCatalog catalog() {
+			return this.catalog;
 		}
 
 		public boolean hasRecipe() {
@@ -451,22 +501,7 @@ public final class IronmanMuseumCatalog {
 		}
 
 		public boolean isUpgrade() {
-			if (this.recipe != null) {
-				for (Ingredient ingredient : this.recipe.ingredients()) {
-					ItemDef def = IronmanMuseumCatalog.INSTANCE.item(ingredient.id());
-
-					if (def != null && def.accessory) {
-						return true;
-					}
-				}
-			}
-
-			String text = this.obtainment == null ? "" : this.obtainment.trim().toLowerCase(Locale.ROOT);
-			return text.startsWith("upgrade ") || text.startsWith("upgraded ");
-		}
-
-		public boolean isAccessory() {
-			return this.accessory;
+			return this.upgrade;
 		}
 
 		public ItemStack iconStack() {

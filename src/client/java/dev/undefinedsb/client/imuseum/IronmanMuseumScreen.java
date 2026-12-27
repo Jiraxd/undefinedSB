@@ -31,6 +31,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
 public final class IronmanMuseumScreen extends Screen {
+	private final IronmanFeature feature;
 	private static final int TEXT = 0xFFE5E7EB;
 	private static final int MUTED = 0xFF94A3B8;
 	private static final int DIM = 0xFF64748B;
@@ -82,8 +83,9 @@ public final class IronmanMuseumScreen extends Screen {
 	private int apiKeyCancelW;
 	private int apiKeyCancelH;
 
-	public IronmanMuseumScreen() {
-		super(Component.literal("Ironman Museum Helper"));
+	public IronmanMuseumScreen(IronmanFeature feature) {
+		super(Component.literal(feature.title));
+		this.feature = feature;
 	}
 
 	@Override
@@ -109,7 +111,7 @@ public final class IronmanMuseumScreen extends Screen {
 		}
 
 		this.apiKeyInput.setVisible(this.apiKeyEditorOpen);
-		IronmanMuseumService.INSTANCE.refresh(false);
+		this.feature.service.refresh(false);
 	}
 
 	private static int accent() {
@@ -162,8 +164,8 @@ public final class IronmanMuseumScreen extends Screen {
 		this.listBottom = this.leftY + this.leftH - 5;
 		this.rowHeight = this.height < 330 ? 26 : 30;
 
-		MuseumSnapshot snapshot = IronmanMuseumService.INSTANCE.snapshot();
-		List<Estimate> all = IronmanMuseumService.INSTANCE.estimates();
+		MuseumSnapshot snapshot = this.feature.service.snapshot();
+		List<Estimate> all = this.feature.service.estimates();
 		List<Estimate> visible = this.filtered(all);
 
 		this.renderHeader(graphics, mouseX, mouseY, all, snapshot, accent);
@@ -184,7 +186,7 @@ public final class IronmanMuseumScreen extends Screen {
 		graphics.fill(0, y, this.width, y + h, PANEL_BG);
 		graphics.outline(0, y, this.width, h, withAlpha(accent, 0x66));
 		graphics.fill(0, y, this.width, y + 2, accent);
-		boolean loading = IronmanMuseumService.INSTANCE.isLoading();
+		boolean loading = this.feature.service.isLoading();
 		boolean keyConfigured = !UndefinedSBConfig.PARTY_API_KEY.get().trim().isEmpty();
 		int btnY = y + 9;
 		int btnH = 18;
@@ -202,13 +204,13 @@ public final class IronmanMuseumScreen extends Screen {
 		cursor = this.drawHeaderButton(graphics, mouseX, mouseY, keyLabel, cursor - keyW, btnY, keyW, btnH, ZoneType.API_KEY, accent, !keyConfigured) - btnGap;
 		int titleX = 12;
 		int available = Math.max(20, cursor - titleX - 8);
-		String title = this.width < 600 ? "Ironman Museum" : "Ironman Museum Helper";
+		String title = this.width < 600 ? this.feature.shortTitle : this.feature.title;
 		graphics.text(this.font, Component.literal(this.fit(title, available)).withStyle(ChatFormatting.BOLD), titleX, y + 7, accent, true);
 
 		long ready = all.stream().filter(estimate -> estimate.status == EstimateStatus.READY).count();
 		long owned = all.stream().filter(estimate -> estimate.status == EstimateStatus.OWNED).count();
 		String status = snapshot.status();
-		String subtitle = all.size() + " accessories · " + ready + " ready · " + owned + " owned · " + status;
+		String subtitle = all.size() + " " + this.feature.itemPlural + " · " + ready + " ready · " + owned + " owned · " + status;
 		graphics.text(this.font, this.fit(subtitle, available), titleX, y + 20, loading ? BLUE : MUTED, false);
 	}
 
@@ -285,7 +287,7 @@ public final class IronmanMuseumScreen extends Screen {
 		graphics.enableScissor(x + 4, this.listTop, x + w - 4, this.listBottom);
 
 		if (visible.isEmpty()) {
-			graphics.centeredText(this.font, "No accessories match this filter", x + w / 2, this.listTop + 18, MUTED);
+			graphics.centeredText(this.font, this.fit("No " + this.feature.itemPlural + " match this filter", w - 12), x + w / 2, this.listTop + 18, MUTED);
 		}
 
 		String hoveredId = null;
@@ -451,7 +453,7 @@ public final class IronmanMuseumScreen extends Screen {
 				Ingredient slot = i < recipe.slots().size() ? recipe.slots().get(i) : null;
 
 				if (slot != null) {
-					ItemDef ingredient = IronmanMuseumCatalog.INSTANCE.item(slot.id());
+					ItemDef ingredient = this.feature.catalog.item(slot.id());
 					int owned = snapshot.owned(slot.id());
 					boolean enough = owned >= slot.count();
 					graphics.fakeItem(ingredient == null ? new ItemStack(net.minecraft.world.item.Items.PAPER) : ingredient.iconStack(), cx + 4, cy + 4);
@@ -484,7 +486,7 @@ public final class IronmanMuseumScreen extends Screen {
 					break;
 				}
 
-				ItemDef ingredientDef = IronmanMuseumCatalog.INSTANCE.item(ingredient.id());
+				ItemDef ingredientDef = this.feature.catalog.item(ingredient.id());
 				int owned = snapshot.owned(ingredient.id());
 				boolean enough = owned >= ingredient.count();
 				String ingredientName = ingredientDef == null ? ingredient.id() : ingredientDef.name;
@@ -506,7 +508,7 @@ public final class IronmanMuseumScreen extends Screen {
 			}
 
 			for (Ingredient ingredient : recipe.ingredients()) {
-				ItemDef ingredientDef = IronmanMuseumCatalog.INSTANCE.item(ingredient.id());
+				ItemDef ingredientDef = this.feature.catalog.item(ingredient.id());
 				int owned = snapshot.owned(ingredient.id());
 				boolean enough = owned >= ingredient.count();
 				String ingredientName = ingredientDef == null ? ingredient.id() : ingredientDef.name;
@@ -731,7 +733,7 @@ public final class IronmanMuseumScreen extends Screen {
 		this.closeApiKeyEditor();
 
 		if (!UndefinedSBConfig.PARTY_API_KEY.set(value)) {
-			IronmanMuseumService.INSTANCE.refresh(true);
+			this.feature.service.refresh(true);
 		}
 	}
 
@@ -825,10 +827,10 @@ public final class IronmanMuseumScreen extends Screen {
 					this.onClose();
 					return true;
 				}
-				case REFRESH -> IronmanMuseumService.INSTANCE.refresh(true);
+				case REFRESH -> this.feature.service.refresh(true);
 				case API_KEY -> this.openApiKeyEditor();
 				case CONFIG -> {
-					Minecraft.getInstance().setScreenAndShow(new UndefinedConfigScreen(UndefinedSBConfig.CATEGORY_IMUSEUM));
+					Minecraft.getInstance().setScreenAndShow(new UndefinedConfigScreen(this.feature.configCategory));
 					return true;
 				}
 				case FILTER -> {
@@ -870,7 +872,7 @@ public final class IronmanMuseumScreen extends Screen {
 			return null;
 		}
 
-		for (Estimate estimate : IronmanMuseumService.INSTANCE.estimates()) {
+		for (Estimate estimate : this.feature.service.estimates()) {
 			if (estimate.id().equals(id)) {
 				return estimate;
 			}

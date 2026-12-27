@@ -58,7 +58,8 @@ public final class IronmanMuseumEstimator {
 			return this.limitedEstimate(item);
 		}
 
-		EvalContext ctx = new EvalContext(snapshot);
+		IronmanMuseumCatalog catalog = item.catalog();
+		EvalContext ctx = new EvalContext(snapshot, catalog);
 		Map<String, Requirement> requirements = new LinkedHashMap<>();
 		collectRequirements(item, requirements, new HashSet<>(), snapshot);
 		Set<String> freeSlayers = new HashSet<>();
@@ -81,20 +82,20 @@ public final class IronmanMuseumEstimator {
 			ctx.breakdown.add(new BreakdownLine("Obtain " + item.name + " (" + (item.obtainment.isBlank() ? "world drop / activity" : item.obtainment) + ")", base, 0, "base"));
 		}
 
-		List<RequirementCheck> requirementChecks = evaluateRequirements(requirements, ctx, snapshot);
+		List<RequirementCheck> requirementChecks = evaluateRequirements(requirements, ctx, snapshot, catalog);
 		double total = ctx.ingredientHours + ctx.requirementHours;
 		List<IngredientCheck> ingredientChecks = buildIngredientChecks(item, snapshot);
 		EstimateStatus status = item.recipe != null ? (total <= 0.001D ? EstimateStatus.READY : EstimateStatus.CRAFTABLE) : EstimateStatus.OTHER;
 		double displayHours = status == EstimateStatus.READY ? 0.0D : total;
 		String method = methodLabel(item);
-		String reason = buildReason(item, status, total, requirementChecks, ingredientChecks, ctx);
+		String reason = buildReason(catalog, item, status, total, requirementChecks, ingredientChecks, ctx);
 		boolean approximate = !snapshot.apiLoaded() || item.recipe == null || "OTHER".equals(recipeKindLabel(item));
 
 		return new Estimate(item, displayHours, status, method, reason, List.copyOf(requirementChecks), List.copyOf(ingredientChecks), List.copyOf(ctx.breakdown), approximate);
 	}
 
 	private Estimate ownedEstimate(ItemDef item) {
-		List<BreakdownLine> lines = List.of(new BreakdownLine("Already owned in your inventory, accessory bag or sacks", 0.0D, 0, "owned"));
+		List<BreakdownLine> lines = List.of(new BreakdownLine("Already owned in your inventory, storage or sacks", 0.0D, 0, "owned"));
 		return new Estimate(item, 0.0D, EstimateStatus.OWNED, "Owned", "Already owned", List.of(), List.of(), lines, false);
 	}
 
@@ -119,7 +120,7 @@ public final class IronmanMuseumEstimator {
 					continue;
 				}
 
-				ItemDef child = IronmanMuseumCatalog.INSTANCE.item(ingredient.id());
+				ItemDef child = item.catalog().item(ingredient.id());
 
 				if (child != null) {
 					collectRequirements(child, out, visited, snapshot);
@@ -146,7 +147,7 @@ public final class IronmanMuseumEstimator {
 		}
 	}
 
-	private static List<RequirementCheck> evaluateRequirements(Map<String, Requirement> requirements, EvalContext ctx, MuseumSnapshot snapshot) {
+	private static List<RequirementCheck> evaluateRequirements(Map<String, Requirement> requirements, EvalContext ctx, MuseumSnapshot snapshot, IronmanMuseumCatalog catalog) {
 		List<RequirementCheck> checks = new ArrayList<>();
 
 		for (Requirement requirement : requirements.values()) {
@@ -190,7 +191,7 @@ public final class IronmanMuseumEstimator {
 				int gathered = ctx.gatheredForCollection(requirement.key());
 				int covered = Math.min(missing, gathered);
 				int extra = Math.max(0, missing - covered);
-				double rate = collectionRate(requirement.key());
+				double rate = collectionRate(catalog, requirement.key());
 				double hours = extra * rate;
 
 				if (hours > 0.0D) {
@@ -251,7 +252,7 @@ public final class IronmanMuseumEstimator {
 		return checks;
 	}
 
-	private static String buildReason(ItemDef item, EstimateStatus status, double total, List<RequirementCheck> requirementChecks, List<IngredientCheck> ingredientChecks, EvalContext ctx) {
+	private static String buildReason(IronmanMuseumCatalog catalog, ItemDef item, EstimateStatus status, double total, List<RequirementCheck> requirementChecks, List<IngredientCheck> ingredientChecks, EvalContext ctx) {
 		if (status == EstimateStatus.READY) {
 			return item.recipe != null && item.recipe.kind() == RecipeKind.TRADE ? "Buy now" : "Craft now";
 		}
@@ -268,7 +269,7 @@ public final class IronmanMuseumEstimator {
 
 		for (IngredientCheck check : ingredientChecks) {
 			if (!check.enough()) {
-				ItemDef ingredient = IronmanMuseumCatalog.INSTANCE.item(check.id());
+				ItemDef ingredient = catalog.item(check.id());
 				String name = ingredient == null ? check.id() : ingredient.name;
 				return "Need " + formatXp(check.needed() - check.owned()) + "x " + name;
 			}
@@ -336,15 +337,15 @@ public final class IronmanMuseumEstimator {
 		return base;
 	}
 
-	private static double collectionRate(String key) {
-		ItemDef def = IronmanMuseumCatalog.INSTANCE.item(key);
+	private static double collectionRate(IronmanMuseumCatalog catalog, String key) {
+		ItemDef def = catalog.item(key);
 
 		if (def != null && def.baseHours > 0.0D) {
 			return def.baseHours;
 		}
 
 		if (def != null && def.recipe != null) {
-			return Math.max(0.00001D, unitHours(key, new HashSet<>()));
+			return Math.max(0.00001D, unitHours(catalog, key, new HashSet<>()));
 		}
 
 		if (key != null && key.toUpperCase(Locale.ROOT).contains("GEMSTONE")) {
@@ -358,8 +359,8 @@ public final class IronmanMuseumEstimator {
 		return 0.001D;
 	}
 
-	private static double unitHours(String id, Set<String> active) {
-		ItemDef def = IronmanMuseumCatalog.INSTANCE.item(id);
+	private static double unitHours(IronmanMuseumCatalog catalog, String id, Set<String> active) {
+		ItemDef def = catalog.item(id);
 
 		if (def == null) {
 			return 0.02D;
@@ -381,7 +382,7 @@ public final class IronmanMuseumEstimator {
 		double total = 0.0D;
 
 		for (Ingredient ingredient : recipe.ingredients()) {
-			total += ingredient.count() * unitHours(ingredient.id(), active);
+			total += ingredient.count() * unitHours(catalog, ingredient.id(), active);
 		}
 
 		int outputCount = Math.max(1, recipe.outputCount());
@@ -502,6 +503,7 @@ public final class IronmanMuseumEstimator {
 
 	private static final class EvalContext {
 		private final MuseumSnapshot snapshot;
+		private final IronmanMuseumCatalog catalog;
 		private final Map<String, Integer> ownedLeft;
 		private final Map<String, Integer> gatheredRaw = new HashMap<>();
 		private final List<BreakdownLine> breakdown = new ArrayList<>();
@@ -511,8 +513,9 @@ public final class IronmanMuseumEstimator {
 		private final boolean coinsKnown;
 		private double coinsLeft;
 
-		private EvalContext(MuseumSnapshot snapshot) {
+		private EvalContext(MuseumSnapshot snapshot, IronmanMuseumCatalog catalog) {
 			this.snapshot = snapshot;
+			this.catalog = catalog;
 			this.ownedLeft = new HashMap<>(snapshot.ownedCounts());
 			this.coinsKnown = snapshot.coinsKnown();
 			this.coinsLeft = snapshot.coins();
@@ -525,7 +528,7 @@ public final class IronmanMuseumEstimator {
 			if (used > 0) {
 				this.ownedLeft.put(id, available - used);
 				qty -= used;
-				ItemDef usedDef = IronmanMuseumCatalog.INSTANCE.item(id);
+				ItemDef usedDef = this.catalog.item(id);
 				String usedName = usedDef == null ? prettify(id) : usedDef.name;
 				this.breakdown.add(new BreakdownLine("Use owned " + formatXp(used) + "x " + usedName, 0.0D, depth, "owned"));
 			}
@@ -534,7 +537,7 @@ public final class IronmanMuseumEstimator {
 				return;
 			}
 
-			ItemDef def = IronmanMuseumCatalog.INSTANCE.item(id);
+			ItemDef def = this.catalog.item(id);
 
 			if (def != null && def.recipe == null) {
 				String coveredBy = coveredSlayer(id, freeSlayers);
