@@ -117,6 +117,18 @@ public final class SackTracker {
 		return entry != null && entry.name != null && !entry.name.isBlank() ? entry.name : name;
 	}
 
+	public Map<String, Integer> amountsByName() {
+		Map<String, Integer> result = new LinkedHashMap<>();
+
+		for (SackEntry entry : this.entries.values()) {
+			if (entry.name != null && !entry.name.isBlank() && entry.amount > 0) {
+				result.merge(entry.name, entry.amount, Integer::sum);
+			}
+		}
+
+		return result;
+	}
+
 	public void save() {
 		if (!this.loaded || !this.dirty) {
 			return;

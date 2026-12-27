@@ -1,0 +1,500 @@
+package dev.undefinedsb.client.imuseum;
+
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.properties.Property;
+
+import dev.undefinedsb.UndefinedSB;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ResolvableProfile;
+
+public final class IronmanMuseumCatalog {
+	public static final IronmanMuseumCatalog INSTANCE = new IronmanMuseumCatalog();
+
+	private static final String RESOURCE = "/assets/" + UndefinedSB.MOD_ID + "/imuseum.json";
+
+	private final Map<String, ItemDef> items = new HashMap<>();
+	private final Map<String, String> idByName = new HashMap<>();
+	private final List<ItemDef> accessories = new ArrayList<>();
+	private volatile boolean loaded;
+
+	private IronmanMuseumCatalog() {
+	}
+
+	public void loadBundled() {
+		if (this.loaded) {
+			return;
+		}
+
+		synchronized (this) {
+			if (this.loaded) {
+				return;
+			}
+
+			try (InputStream stream = IronmanMuseumCatalog.class.getResourceAsStream(RESOURCE)) {
+				if (stream == null) {
+					UndefinedSB.LOGGER.error("Missing bundled Ironman museum catalog {}", RESOURCE);
+					return;
+				}
+
+				String json = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+				JsonElement rootElement = JsonParser.parseString(json);
+
+				if (!rootElement.isJsonObject()) {
+					UndefinedSB.LOGGER.error("Invalid Ironman museum catalog");
+					return;
+				}
+
+				JsonObject root = rootElement.getAsJsonObject();
+				JsonObject itemsObject = root.getAsJsonObject("items");
+
+				if (itemsObject == null) {
+					UndefinedSB.LOGGER.error("Ironman museum catalog has no items object");
+					return;
+				}
+
+				for (Map.Entry<String, JsonElement> entry : itemsObject.entrySet()) {
+					if (entry.getValue() != null && entry.getValue().isJsonObject()) {
+						ItemDef def = parseItem(entry.getKey(), entry.getValue().getAsJsonObject());
+						this.items.put(entry.getKey(), def);
+						String normalizedName = normalizeName(def.name);
+
+						if (!normalizedName.isEmpty()) {
+							this.idByName.putIfAbsent(normalizedName, def.id);
+						}
+					}
+				}
+
+				JsonArray accessoryArray = root.getAsJsonArray("accessories");
+
+				if (accessoryArray != null) {
+					for (JsonElement element : accessoryArray) {
+						if (element != null && element.isJsonPrimitive()) {
+							ItemDef def = this.items.get(element.getAsString());
+
+							if (def != null) {
+								def.accessory = true;
+								this.accessories.add(def);
+							}
+						}
+					}
+				}
+
+				this.loaded = true;
+				UndefinedSB.LOGGER.info("Loaded {} accessories and {} recipe items for Ironman museum helper", this.accessories.size(), this.items.size());
+			} catch (Exception e) {
+				UndefinedSB.LOGGER.error("Failed to load bundled Ironman museum catalog", e);
+			}
+		}
+	}
+
+	public ItemDef item(String id) {
+		return id == null ? null : this.items.get(id);
+	}
+
+	public List<ItemDef> accessories() {
+		return List.copyOf(this.accessories);
+	}
+
+	public String findIdByName(String rawName) {
+		if (rawName == null) {
+			return null;
+		}
+
+		return this.idByName.get(normalizeName(rawName));
+	}
+
+	public static String normalizeName(String raw) {
+		if (raw == null) {
+			return "";
+		}
+
+		String stripped = ChatFormatting.stripFormatting(raw);
+		StringBuilder builder = new StringBuilder();
+
+		for (int i = 0; i < stripped.length(); i++) {
+			char c = stripped.charAt(i);
+
+			if (Character.isLetterOrDigit(c)) {
+				builder.append(Character.toLowerCase(c));
+			}
+		}
+
+		return builder.toString();
+	}
+
+	public static int rarityColor(String tier) {
+		if (tier == null) {
+			return 0xFFCBD5E1;
+		}
+
+		return switch (tier.toUpperCase(Locale.ROOT)) {
+			case "COMMON" -> 0xFFFFFFFF;
+			case "UNCOMMON" -> 0xFF55FF55;
+			case "RARE" -> 0xFF5555FF;
+			case "EPIC" -> 0xFFAA00AA;
+			case "LEGENDARY" -> 0xFFFFAA00;
+			case "MYTHIC" -> 0xFFFF55FF;
+			case "DIVINE" -> 0xFF55FFFF;
+			case "SPECIAL", "VERY_SPECIAL" -> 0xFFFF5555;
+			default -> 0xFFCBD5E1;
+		};
+	}
+
+	public static int rarityLabelColor(String tier) {
+		int color = rarityColor(tier);
+		// Brighten very dark rarity colors for readable labels on the dark overlay.
+		int r = (color >> 16) & 0xFF;
+		int g = (color >> 8) & 0xFF;
+		int b = color & 0xFF;
+		r = Math.min(255, Math.round(r * 1.25F + 35.0F));
+		g = Math.min(255, Math.round(g * 1.25F + 35.0F));
+		b = Math.min(255, Math.round(b * 1.25F + 35.0F));
+		return 0xFF000000 | (r << 16) | (g << 8) | b;
+	}
+
+	private static ItemDef parseItem(String id, JsonObject object) {
+		String name = string(object, "name", prettify(id));
+		String icon = string(object, "icon", "minecraft:paper");
+		String texture = string(object, "tex", "");
+		String signature = string(object, "sig", "");
+		String tier = string(object, "tier", "");
+		String obtainment = string(object, "obtainment", "");
+		double baseHours = number(object, "baseHours", 0.0D);
+		double otherHours = number(object, "otherHours", 0.0D);
+		boolean limited = bool(object, "limited", false);
+		List<Requirement> requirements = new ArrayList<>();
+		JsonArray reqArray = object.getAsJsonArray("requirements");
+
+		if (reqArray != null) {
+			for (JsonElement element : reqArray) {
+				if (element == null || !element.isJsonObject()) {
+					continue;
+				}
+
+				JsonObject req = element.getAsJsonObject();
+				RequirementType type = RequirementType.parse(string(req, "type", ""));
+
+				if (type == null) {
+					continue;
+				}
+
+				requirements.add(new Requirement(
+						type,
+						string(req, "key", ""),
+						string(req, "name", ""),
+						string(req, "display", string(req, "key", "")),
+						integer(req, "level", 0),
+						integer(req, "amount", 0),
+						bool(req, "event", false)
+				));
+			}
+		}
+
+		RecipeDef recipe = null;
+		JsonObject recipeObject = object.getAsJsonObject("recipe");
+
+		if (recipeObject != null) {
+			RecipeKind kind = RecipeKind.parse(string(recipeObject, "kind", ""));
+			List<Ingredient> ingredients = new ArrayList<>();
+			JsonArray ingredientArray = recipeObject.getAsJsonArray("ingredients");
+
+			if (ingredientArray != null) {
+				for (JsonElement element : ingredientArray) {
+					if (element != null && element.isJsonObject()) {
+						JsonObject ing = element.getAsJsonObject();
+						String ingId = string(ing, "id", "");
+						int count = Math.max(1, integer(ing, "count", 1));
+
+						if (!ingId.isEmpty()) {
+							ingredients.add(new Ingredient(ingId, count));
+						}
+					}
+				}
+			}
+
+			List<Ingredient> slots = new ArrayList<>();
+
+			for (int i = 0; i < 9; i++) {
+				slots.add(null);
+			}
+
+			JsonArray slotArray = recipeObject.getAsJsonArray("slots");
+
+			if (slotArray != null) {
+				for (int i = 0; i < Math.min(9, slotArray.size()); i++) {
+					JsonElement element = slotArray.get(i);
+
+					if (element != null && element.isJsonObject()) {
+						JsonObject slot = element.getAsJsonObject();
+						String slotId = string(slot, "id", "");
+
+						if (!slotId.isEmpty()) {
+							slots.set(i, new Ingredient(slotId, Math.max(1, integer(slot, "count", 1))));
+						}
+					}
+				}
+			}
+
+			if (kind != null) {
+				recipe = new RecipeDef(
+						kind,
+						List.copyOf(ingredients),
+						java.util.Collections.unmodifiableList(slots),
+						Math.max(1, integer(recipeObject, "outputCount", 1)),
+						Math.max(0, integer(recipeObject, "forgeSeconds", 0)),
+						Math.max(0L, longNumber(recipeObject, "coinCost", 0L))
+				);
+			}
+		}
+
+		return new ItemDef(id, name, icon, texture, signature, tier, obtainment, baseHours, otherHours, limited, requirements, recipe);
+	}
+
+	private static String prettify(String id) {
+		String[] parts = id.toLowerCase(Locale.ROOT).replace('-', '_').split("_");
+		StringBuilder builder = new StringBuilder();
+
+		for (String part : parts) {
+			if (part.isEmpty()) {
+				continue;
+			}
+
+			if (!builder.isEmpty()) {
+				builder.append(' ');
+			}
+
+			builder.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+		}
+
+		return builder.isEmpty() ? id : builder.toString();
+	}
+
+	private static String string(JsonObject object, String key, String fallback) {
+		JsonElement element = object == null ? null : object.get(key);
+
+		if (element == null || !element.isJsonPrimitive()) {
+			return fallback;
+		}
+
+		try {
+			return element.getAsString();
+		} catch (RuntimeException e) {
+			return fallback;
+		}
+	}
+
+	private static int integer(JsonObject object, String key, int fallback) {
+		JsonElement element = object == null ? null : object.get(key);
+
+		if (element == null || !element.isJsonPrimitive()) {
+			return fallback;
+		}
+
+		try {
+			return element.getAsInt();
+		} catch (RuntimeException e) {
+			return fallback;
+		}
+	}
+
+	private static long longNumber(JsonObject object, String key, long fallback) {
+		JsonElement element = object == null ? null : object.get(key);
+
+		if (element == null || !element.isJsonPrimitive()) {
+			return fallback;
+		}
+
+		try {
+			return element.getAsLong();
+		} catch (RuntimeException e) {
+			return fallback;
+		}
+	}
+
+	private static double number(JsonObject object, String key, double fallback) {
+		JsonElement element = object == null ? null : object.get(key);
+
+		if (element == null || !element.isJsonPrimitive()) {
+			return fallback;
+		}
+
+		try {
+			return element.getAsDouble();
+		} catch (RuntimeException e) {
+			return fallback;
+		}
+	}
+
+	private static boolean bool(JsonObject object, String key, boolean fallback) {
+		JsonElement element = object == null ? null : object.get(key);
+
+		if (element == null || !element.isJsonPrimitive()) {
+			return fallback;
+		}
+
+		try {
+			return element.getAsBoolean();
+		} catch (RuntimeException e) {
+			return fallback;
+		}
+	}
+
+	public enum RequirementType {
+		SLAYER,
+		COLLECTION,
+		HOTM,
+		OTHER;
+
+		public static RequirementType parse(String raw) {
+			if (raw == null) {
+				return null;
+			}
+
+			try {
+				return valueOf(raw.toUpperCase(Locale.ROOT));
+			} catch (IllegalArgumentException e) {
+				return null;
+			}
+		}
+	}
+
+	public enum RecipeKind {
+		CRAFT,
+		FORGE,
+		TRADE;
+
+		public static RecipeKind parse(String raw) {
+			if (raw == null) {
+				return null;
+			}
+
+			try {
+				return valueOf(raw.toUpperCase(Locale.ROOT));
+			} catch (IllegalArgumentException e) {
+				return null;
+			}
+		}
+	}
+
+	public record Ingredient(String id, int count) {
+	}
+
+	public record Requirement(RequirementType type, String key, String name, String display, int level, int amount, boolean event) {
+		public String dedupeKey() {
+			return switch (this.type) {
+				case SLAYER -> "slayer:" + this.key;
+				case COLLECTION -> "collection:" + this.key;
+				case HOTM -> "hotm";
+				case OTHER -> "other:" + this.display.toLowerCase(Locale.ROOT);
+			};
+		}
+	}
+
+	public record RecipeDef(RecipeKind kind, List<Ingredient> ingredients, List<Ingredient> slots, int outputCount, int forgeSeconds, long coinCost) {
+	}
+
+	public static final class ItemDef {
+		public final String id;
+		public final String name;
+		public final String icon;
+		public final String texture;
+		public final String signature;
+		public final String tier;
+		public final String obtainment;
+		public final double baseHours;
+		public final double otherHours;
+		public final boolean limited;
+		public final List<Requirement> requirements;
+		public final RecipeDef recipe;
+		public boolean accessory;
+		private ItemStack cachedIcon;
+
+		private ItemDef(String id, String name, String icon, String texture, String signature, String tier, String obtainment, double baseHours, double otherHours, boolean limited, List<Requirement> requirements, RecipeDef recipe) {
+			this.id = id;
+			this.name = name;
+			this.icon = icon;
+			this.texture = texture == null ? "" : texture;
+			this.signature = signature == null ? "" : signature;
+			this.tier = tier == null ? "" : tier;
+			this.obtainment = obtainment == null ? "" : obtainment;
+			this.baseHours = baseHours;
+			this.otherHours = otherHours;
+			this.limited = limited;
+			this.requirements = List.copyOf(requirements);
+			this.recipe = recipe;
+		}
+
+		public boolean hasRecipe() {
+			return this.recipe != null;
+		}
+
+		public boolean isUpgrade() {
+			if (this.recipe != null) {
+				for (Ingredient ingredient : this.recipe.ingredients()) {
+					ItemDef def = IronmanMuseumCatalog.INSTANCE.item(ingredient.id());
+
+					if (def != null && def.accessory) {
+						return true;
+					}
+				}
+			}
+
+			String text = this.obtainment == null ? "" : this.obtainment.trim().toLowerCase(Locale.ROOT);
+			return text.startsWith("upgrade ") || text.startsWith("upgraded ");
+		}
+
+		public boolean isAccessory() {
+			return this.accessory;
+		}
+
+		public ItemStack iconStack() {
+			if (this.cachedIcon != null) {
+				return this.cachedIcon;
+			}
+
+			Identifier location = Identifier.tryParse(this.icon);
+			Item item = location == null ? null : BuiltInRegistries.ITEM.getOptional(location).orElse(null);
+
+			if (item == null) {
+				item = Items.PAPER;
+			}
+
+			ItemStack stack = new ItemStack(item);
+			stack.set(DataComponents.CUSTOM_NAME, Component.literal(this.name).withStyle(style -> style.withColor(rarityLabelColor(this.tier))));
+
+			if (item == Items.PLAYER_HEAD && !this.texture.isEmpty()) {
+				GameProfile profile = new GameProfile(UUID.nameUUIDFromBytes(this.id.getBytes(StandardCharsets.UTF_8)), "MuseumItem");
+				Property property = this.signature.isEmpty()
+						? new Property("textures", this.texture)
+						: new Property("textures", this.texture, this.signature);
+				profile.properties().put("textures", property);
+				stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(profile));
+			}
+
+			this.cachedIcon = stack;
+			return stack;
+		}
+	}
+}

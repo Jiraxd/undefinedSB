@@ -8,6 +8,7 @@ public final class UndefinedSBConfig {
 	public static final String CATEGORY_VIEWMODEL = "Viewmodel";
 	public static final String CATEGORY_DUNGEONS = "Dungeons";
 	public static final String CATEGORY_PARTY = "Party Checker";
+	public static final String CATEGORY_IMUSEUM = "Ironman Museum";
 
 	public static final ColorOption UI_ACCENT_COLOR = new ColorOption(
 			"ui.accentColor",
@@ -383,6 +384,46 @@ public final class UndefinedSBConfig {
 			java.util.List.of()
 	);
 
+	public static final BooleanOption IMUSEUM_ENABLED = new BooleanOption(
+			"imuseum.enabled",
+			"Enable Ironman Museum Helper",
+			"Rank accessories by approximate Ironman obtain time using your inventory/sacks, recipes, collection tiers and slayer levels. Uses the Hypixel API Key from Party Checker settings for sack, collection, slayer and inventory data.",
+			CATEGORY_IMUSEUM,
+			true
+	);
+
+	public static final BooleanOption IMUSEUM_OPEN_ON_MUSEUM = new BooleanOption(
+			"imuseum.openOnMuseum",
+			"Open When Museum Opens",
+			"Automatically show the movable Ironman Museum Helper window to the left of the Museum window when you open your Museum. Use /undefinedsb imuseum for the fullscreen overlay.",
+			CATEGORY_IMUSEUM,
+			true
+	);
+
+	public static final IntOption IMUSEUM_WINDOW_X = new IntOption(
+			"imuseum.windowX",
+			"Window X Position",
+			"Horizontal position of the movable Ironman Museum Helper window. -1 places it automatically to the left of the Museum window.",
+			CATEGORY_IMUSEUM,
+			-1,
+			-1,
+			3840,
+			1,
+			"px"
+	);
+
+	public static final IntOption IMUSEUM_WINDOW_Y = new IntOption(
+			"imuseum.windowY",
+			"Window Y Position",
+			"Vertical position of the movable Ironman Museum Helper window. -1 places it automatically aligned with the Museum window.",
+			CATEGORY_IMUSEUM,
+			-1,
+			-1,
+			3840,
+			1,
+			"px"
+	);
+
 	private static boolean registered;
 
 	private UndefinedSBConfig() {
@@ -432,5 +473,9 @@ public final class UndefinedSBConfig {
 		config.register(PARTY_REQUIRE_TANK_SWAP);
 		config.register(PARTY_REQUIRE_ACTIVE_PET);
 		config.register(PARTY_CUSTOM_ITEMS);
+		config.register(IMUSEUM_ENABLED);
+		config.register(IMUSEUM_OPEN_ON_MUSEUM);
+		config.register(IMUSEUM_WINDOW_X);
+		config.register(IMUSEUM_WINDOW_Y);
 	}
 }

@@ -5,6 +5,7 @@ import com.mojang.brigadier.context.CommandContext;
 
 import dev.undefinedsb.client.config.GuiPositionsScreen;
 import dev.undefinedsb.client.config.UndefinedConfigScreen;
+import dev.undefinedsb.client.imuseum.IronmanMuseumScreen;
 import dev.undefinedsb.client.party.PartyFinderScreen;
 import dev.undefinedsb.client.ping.PingService;
 
@@ -24,6 +25,7 @@ public final class UndefinedSBCommand {
 						.executes(UndefinedSBCommand::openConfig)
 						.then(ClientCommands.literal("gui").executes(UndefinedSBCommand::openGui))
 						.then(ClientCommands.literal("party").executes(UndefinedSBCommand::openParty))
+						.then(ClientCommands.literal("imuseum").executes(UndefinedSBCommand::openIronmanMuseum))
 						.then(ClientCommands.literal("ping").executes(UndefinedSBCommand::ping))
 		));
 	}
@@ -43,6 +45,12 @@ public final class UndefinedSBCommand {
 	private static int openParty(CommandContext<FabricClientCommandSource> context) {
 		FabricClientCommandSource source = context.getSource();
 		source.getClient().execute(() -> source.getClient().setScreenAndShow(new PartyFinderScreen()));
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int openIronmanMuseum(CommandContext<FabricClientCommandSource> context) {
+		FabricClientCommandSource source = context.getSource();
+		source.getClient().execute(() -> source.getClient().setScreenAndShow(new IronmanMuseumScreen()));
 		return Command.SINGLE_SUCCESS;
 	}
 

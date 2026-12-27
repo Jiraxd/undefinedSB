@@ -3,6 +3,7 @@
 	"package": "dev.undefinedsb.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractContainerScreenAccessor",
 		"AvatarRendererMixin",
 		"ClientPacketListenerMixin",
 		"MinecraftSwingMixin"

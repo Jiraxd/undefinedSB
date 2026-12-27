@@ -7,6 +7,8 @@ import dev.undefinedsb.client.drops.DropDetector;
 import dev.undefinedsb.client.drops.DropValueManager;
 import dev.undefinedsb.client.drops.SackTracker;
 import dev.undefinedsb.client.dungeon.TerminalTracker;
+import dev.undefinedsb.client.imuseum.IronmanMuseumManager;
+import dev.undefinedsb.client.imuseum.IronmanMuseumService;
 import dev.undefinedsb.client.notes.NotesOverlay;
 import dev.undefinedsb.client.party.PartyManager;
 import dev.undefinedsb.client.party.PartyProfileService;
@@ -37,6 +39,7 @@ public final class UndefinedSBClient implements ClientModInitializer {
 				DropValueManager.INSTANCE.applyPriceSource();
 			} else if ("party.apiKey".equals(id)) {
 				PartyProfileService.INSTANCE.refreshAll(true);
+				IronmanMuseumService.INSTANCE.refresh(true);
 			}
 		});
 
@@ -46,9 +49,11 @@ public final class UndefinedSBClient implements ClientModInitializer {
 		DropValueManager.INSTANCE.refreshIfEnabled();
 		PingService.INSTANCE.register();
 		NotesOverlay.register();
+		IronmanMuseumService.INSTANCE.init();
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> SkyBlockTracker.INSTANCE.update(client));
 		PartyManager.INSTANCE.register();
+		IronmanMuseumManager.INSTANCE.register();
 
 		UndefinedSBCommand.register();
 	}
