@@ -11,6 +11,8 @@ import dev.undefinedsb.config.BooleanOption;
 import dev.undefinedsb.config.ColorOption;
 import dev.undefinedsb.config.ConfigOption;
 import dev.undefinedsb.config.IntOption;
+import dev.undefinedsb.config.StringListOption;
+import dev.undefinedsb.config.StringOption;
 import dev.undefinedsb.config.UndefinedConfig;
 import dev.undefinedsb.config.UndefinedSBConfig;
 import dev.undefinedsb.drops.DropCategory;
@@ -357,6 +359,43 @@ public final class UndefinedConfigScreen extends Screen {
 			this.renderIntOption(graphics, integer, rowX, rowY, rowWidth, clipTop, clipBottom);
 		} else if (option instanceof ColorOption color) {
 			this.renderColorOption(graphics, color, rowX, rowY, rowWidth, clipTop, clipBottom);
+		} else if (option instanceof StringOption stringOption) {
+			this.renderStringOption(graphics, stringOption, rowX, rowY, rowWidth, clipTop, clipBottom);
+		} else if (option instanceof StringListOption listOption) {
+			this.renderStringListOption(graphics, listOption, rowX, rowY, rowWidth, clipTop, clipBottom);
+		}
+	}
+
+	private void renderStringOption(GuiGraphicsExtractor graphics, StringOption option, int rowX, int rowY, int rowWidth, int clipTop, int clipBottom) {
+		int buttonWidth = Math.max(86, Math.min(150, rowWidth / 3));
+		int buttonX = rowX + rowWidth - buttonWidth - 6;
+		graphics.text(this.font, option.title(), rowX + 6, rowY + 4, TEXT, true);
+		graphics.text(this.font, this.fit(option.description(), rowWidth - buttonWidth - 18), rowX + 6, rowY + 15, MUTED, false);
+		graphics.fill(buttonX, rowY + 6, buttonX + buttonWidth, rowY + 22, CONTROL_BACKGROUND);
+		graphics.outline(buttonX, rowY + 6, buttonWidth, 16, withAlpha(accent(), 0xAA));
+		graphics.centeredText(this.font, this.fit(option.displayValue(), buttonWidth - 8), buttonX + buttonWidth / 2, rowY + 10, option.get().isEmpty() ? DIM : 0xFFFDE68A);
+		int clippedTop = Math.max(rowY + 6, clipTop);
+		int clippedBottom = Math.min(rowY + 22, clipBottom);
+
+		if (clippedBottom > clippedTop) {
+			this.clickZones.add(new ClickZone(ZoneType.STRING_OPEN, option, buttonX, clippedTop, buttonWidth, clippedBottom - clippedTop));
+		}
+	}
+
+	private void renderStringListOption(GuiGraphicsExtractor graphics, StringListOption option, int rowX, int rowY, int rowWidth, int clipTop, int clipBottom) {
+		String label = "Edit (" + option.get().size() + ")";
+		int buttonWidth = Math.max(66, this.font.width(label) + 14);
+		int buttonX = rowX + rowWidth - buttonWidth - 6;
+		graphics.text(this.font, option.title(), rowX + 6, rowY + 4, TEXT, true);
+		graphics.text(this.font, this.fit(option.description(), rowWidth - buttonWidth - 18), rowX + 6, rowY + 15, MUTED, false);
+		graphics.fill(buttonX, rowY + 6, buttonX + buttonWidth, rowY + 22, CONTROL_BACKGROUND);
+		graphics.outline(buttonX, rowY + 6, buttonWidth, 16, withAlpha(accent(), 0xAA));
+		graphics.centeredText(this.font, label, buttonX + buttonWidth / 2, rowY + 10, accent());
+		int clippedTop = Math.max(rowY + 6, clipTop);
+		int clippedBottom = Math.min(rowY + 22, clipBottom);
+
+		if (clippedBottom > clippedTop) {
+			this.clickZones.add(new ClickZone(ZoneType.STRING_LIST_OPEN, option, buttonX, clippedTop, buttonWidth, clippedBottom - clippedTop));
 		}
 	}
 
@@ -866,6 +905,21 @@ public final class UndefinedConfigScreen extends Screen {
 			}
 			case ACTION_DEFAULTS -> DropSettings.resetToDefaults();
 			case ACTION_REFRESH -> DropValueManager.INSTANCE.refreshAsync(null);
+			case STRING_OPEN -> {
+				if (zone.data() instanceof StringOption option) {
+					Minecraft.getInstance().setScreenAndShow(new StringOptionScreen(option, () -> new UndefinedConfigScreen(this.selectedPage)));
+				}
+			}
+			case STRING_LIST_OPEN -> {
+				if (zone.data() instanceof StringListOption option) {
+					Minecraft.getInstance().setScreenAndShow(new StringListOptionScreen(
+							option,
+							() -> new UndefinedConfigScreen(this.selectedPage),
+							"Use 'Item' so at least one member must have it, 'Tank: Item' so members on that class must have it, or 'All: Item' so every member must have it.",
+							"Matches SkyBlock item IDs and display names. Examples: Terminator, Tank: Wand of Atonement, All: Dungeon Potion."
+					));
+				}
+			}
 		}
 	}
 
@@ -1239,7 +1293,9 @@ public final class UndefinedConfigScreen extends Screen {
 		INT_PLUS,
 		COLOR_OPEN,
 		ACTION_DEFAULTS,
-		ACTION_REFRESH
+		ACTION_REFRESH,
+		STRING_OPEN,
+		STRING_LIST_OPEN
 	}
 
 	private record ClickZone(ZoneType type, Object data, int x, int y, int width, int height) {

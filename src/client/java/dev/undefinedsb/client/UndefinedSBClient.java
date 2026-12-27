@@ -8,6 +8,8 @@ import dev.undefinedsb.client.drops.DropValueManager;
 import dev.undefinedsb.client.drops.SackTracker;
 import dev.undefinedsb.client.dungeon.TerminalTracker;
 import dev.undefinedsb.client.notes.NotesOverlay;
+import dev.undefinedsb.client.party.PartyManager;
+import dev.undefinedsb.client.party.PartyProfileService;
 import dev.undefinedsb.client.ping.PingService;
 import dev.undefinedsb.config.UndefinedConfig;
 import dev.undefinedsb.config.UndefinedSBConfig;
@@ -27,11 +29,14 @@ public final class UndefinedSBClient implements ClientModInitializer {
 		DropRegistry.INSTANCE.loadBundled();
 		SackTracker.INSTANCE.load();
 		DropValueManager.INSTANCE.loadCache();
+		PartyProfileService.INSTANCE.loadCache();
 		OneConfigCompat.init();
 		DropRegistry.INSTANCE.addChangeListener(OneConfigCompat::syncDrops);
 		UndefinedConfig.INSTANCE.addExternalListener(id -> {
 			if ("prices.useNpc".equals(id)) {
 				DropValueManager.INSTANCE.applyPriceSource();
+			} else if ("party.apiKey".equals(id)) {
+				PartyProfileService.INSTANCE.refreshAll(true);
 			}
 		});
 
@@ -43,6 +48,7 @@ public final class UndefinedSBClient implements ClientModInitializer {
 		NotesOverlay.register();
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> SkyBlockTracker.INSTANCE.update(client));
+		PartyManager.INSTANCE.register();
 
 		UndefinedSBCommand.register();
 	}

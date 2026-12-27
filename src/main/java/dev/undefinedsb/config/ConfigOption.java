@@ -11,7 +11,9 @@ public abstract class ConfigOption<T> {
 	public enum Kind {
 		BOOLEAN,
 		INT,
-		COLOR
+		COLOR,
+		STRING,
+		STRING_LIST
 	}
 
 	private final String id;

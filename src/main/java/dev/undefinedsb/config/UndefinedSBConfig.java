@@ -7,6 +7,7 @@ public final class UndefinedSBConfig {
 	public static final String CATEGORY_NOTES = "Notes";
 	public static final String CATEGORY_VIEWMODEL = "Viewmodel";
 	public static final String CATEGORY_DUNGEONS = "Dungeons";
+	public static final String CATEGORY_PARTY = "Party Checker";
 
 	public static final ColorOption UI_ACCENT_COLOR = new ColorOption(
 			"ui.accentColor",
@@ -296,6 +297,92 @@ public final class UndefinedSBConfig {
 			true
 	);
 
+	public static final BooleanOption PARTY_ENABLED = new BooleanOption(
+			"party.enabled",
+			"Enable Party Checker",
+			"Track your party, scan members' SkyBlock profiles and flag gear/synergy bottlenecks before you warp into a run.",
+			CATEGORY_PARTY,
+			true
+	);
+
+	public static final BooleanOption PARTY_FULL_PROMPT = new BooleanOption(
+			"party.fullPrompt",
+			"Party Full Chat Prompt",
+			"Send a clickable chat message with an Open Party Check button when your party reaches full size while waiting for a lobby.",
+			CATEGORY_PARTY,
+			true
+	);
+
+	public static final StringOption PARTY_API_KEY = new StringOption(
+			"party.apiKey",
+			"Hypixel API Key",
+			"Required to scan party members' gear, pets, Magical Power, inventories and selected dungeon class. Create a key at developer.hypixel.net. Stored locally in config/undefinedsb.json.",
+			CATEGORY_PARTY,
+			"",
+			256,
+			true
+	);
+
+	public static final IntOption PARTY_MIN_MAGICAL_POWER = new IntOption(
+			"party.minMagicalPower",
+			"Minimum Magical Power",
+			"Flag party members below this Magical Power. Set to 0 to disable the MP check.",
+			CATEGORY_PARTY,
+			500,
+			0,
+			3000,
+			25,
+			"MP"
+	);
+
+	public static final BooleanOption PARTY_FLAG_DUPLICATE_CLASSES = new BooleanOption(
+			"party.flagDuplicateClasses",
+			"Duplicate Class Warning",
+			"Flag the team when more than one party member has the same dungeon class selected.",
+			CATEGORY_PARTY,
+			true
+	);
+
+	public static final BooleanOption PARTY_REQUIRE_CLEAR_BOW = new BooleanOption(
+			"party.requireClearBow",
+			"Require Clear Bow",
+			"Flag the team when nobody has a Terminator or Juju Shortbow for clear.",
+			CATEGORY_PARTY,
+			true
+	);
+
+	public static final BooleanOption PARTY_CLASS_CHECKS = new BooleanOption(
+			"party.classChecks",
+			"Class Gear Checks",
+			"Check each member's selected class for essential gear: Mage/Archer/Berserker weapons, Tank healing wand, and Healer support items.",
+			CATEGORY_PARTY,
+			true
+	);
+
+	public static final BooleanOption PARTY_REQUIRE_TANK_SWAP = new BooleanOption(
+			"party.requireTankSwap",
+			"Tank Armor Swap Check",
+			"Flag a Tank who does not have a complete alternate armor set stored in their wardrobe.",
+			CATEGORY_PARTY,
+			true
+	);
+
+	public static final BooleanOption PARTY_REQUIRE_ACTIVE_PET = new BooleanOption(
+			"party.requireActivePet",
+			"Require Active Pet",
+			"Flag party members who do not have an active pet equipped.",
+			CATEGORY_PARTY,
+			true
+	);
+
+	public static final StringListOption PARTY_CUSTOM_ITEMS = new StringListOption(
+			"party.customItems",
+			"Custom Required Items",
+			"Your own gear checks. Use 'Item' so at least one member must have it, 'Tank: Item' so members on that class must have it, or 'All: Item' so everyone must have it. Examples: Terminator, Tank: Wand of Atonement, All: Dungeon Potion.",
+			CATEGORY_PARTY,
+			java.util.List.of()
+	);
+
 	private static boolean registered;
 
 	private UndefinedSBConfig() {
@@ -335,5 +422,15 @@ public final class UndefinedSBConfig {
 		config.register(VISUAL_ITEM_Y);
 		config.register(VISUAL_SWING_SPEED);
 		config.register(DUNGEONS_TERMINAL_TRACKER);
+		config.register(PARTY_ENABLED);
+		config.register(PARTY_FULL_PROMPT);
+		config.register(PARTY_API_KEY);
+		config.register(PARTY_MIN_MAGICAL_POWER);
+		config.register(PARTY_FLAG_DUPLICATE_CLASSES);
+		config.register(PARTY_REQUIRE_CLEAR_BOW);
+		config.register(PARTY_CLASS_CHECKS);
+		config.register(PARTY_REQUIRE_TANK_SWAP);
+		config.register(PARTY_REQUIRE_ACTIVE_PET);
+		config.register(PARTY_CUSTOM_ITEMS);
 	}
 }

@@ -17,6 +17,20 @@ Requirements and building instructions are [below](#requirements). This reposito
     - Prints a client-side summary in chat when the Core entrance opens: `Name | xx levers | xx terminals | xx devices`
     - Only visible to you; nothing is sent to the server
 
+### Party Checker Features:
+- **Live Party Finder "Red Flag" & Gear Synergy Checker**
+    - Tracks your party from Party Finder, invites and `/p list`
+    - Sends a clickable chat prompt with an **Open Party Check** button when your party fills up before a run
+    - `/undefinedsb party` opens a full-screen interactive party overlay (Esc or Close to exit)
+    - **Party roster** (scrollable): player skins/faces, party leader, selected class, scan status and red-flag indicators
+    - **Player profile view**: 3D skin (drag to rotate), Magical Power, class, active pet, armor, equipment and missing essentials
+    - **Inventory viewer**: Gear, Inventory + hotbar, Wardrobe and Ender Chest tabs with item tooltips
+    - **Team synergy checks**: duplicate classes, missing Terminator/Juju clear bow, low Magical Power, missing class gear, Tank without healing wand or armor swap, no active pet, hidden inventory API
+    - **Custom required items** with team, class or all-member scopes (`Terminator`, `Tank: Wand of Atonement`, `All: Dungeon Potion`)
+    - **Refresh** button re-syncs `/p list` and rescans profiles
+    - Uses the official Hypixel API; set your API key in **Party Checker** config settings or directly from the overlay's **API Key** button
+    - Skin/UUID lookup still works without an API key, and the overlay shows a prompt to add one
+
 ### Rare Drop Features:
 - **Rare Drop Animations**
     - Pixel-art, no-background scenes using your Minecraft skin
@@ -145,6 +159,7 @@ ___
 |:------------------:|:------:|:--------------------------------------------------------------|
 |    /undefinedsb    |        | open config menu                                              |
 |  /undefinedsb gui  |        | open the UI position editor                                   |
+| /undefinedsb party |       | open the interactive Party Checker overlay                    |
 | /undefinedsb ping  |        | print `Current ping: xxxms` in your local chat                |
 
 ---
