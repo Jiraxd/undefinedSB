@@ -38,7 +38,6 @@ public final class IronmanMuseumOverlay {
 	private final IronmanFeature feature;
 	private static final int MARGIN = 8;
 	private static final int HEADER_H = 22;
-	private static final int FOOTER_H = 12;
 	private static final int FILTER_H = 15;
 	private static final int ROW_H = 30;
 
@@ -153,7 +152,7 @@ public final class IronmanMuseumOverlay {
 		Font font = Minecraft.getInstance().font;
 		int filterRows = this.filterRowCount(font, w);
 		int contentTop = this.py + 25 + filterRows * FILTER_H + (filterRows - 1) * 2 + 4;
-		int contentBottom = this.py + this.ph - FOOTER_H - 1;
+		int contentBottom = this.py + this.ph - 4;
 		int contentH = Math.max(24, contentBottom - contentTop);
 		int minDetail = Math.min(64, Math.max(8, contentH / 2));
 		int listH = Math.round(contentH * 0.40F);
@@ -208,7 +207,6 @@ public final class IronmanMuseumOverlay {
 		this.ensureSelection(visible);
 		this.renderList(graphics, font, mouseX, mouseY, visible, accent);
 		this.renderDetail(graphics, font, mouseX, mouseY, visible, snapshot, accent);
-		this.renderFooter(graphics, font, snapshot, accent);
 
 		if (this.apiKeyEditorOpen) {
 			this.zones.clear();
@@ -621,17 +619,6 @@ public final class IronmanMuseumOverlay {
 
 		height += 11 + estimate.breakdown.size() * 10;
 		return height;
-	}
-
-	private void renderFooter(GuiGraphicsExtractor graphics, Font font, MuseumSnapshot snapshot, int accent) {
-		int y = this.py + this.ph - FOOTER_H;
-		graphics.fill(this.px + 4, y, this.px + this.pw - 4, y + 1, withAlpha(accent, 0x33));
-		boolean loading = this.feature.service.isLoading();
-		String status = loading ? "Refreshing profile..." : snapshot.status();
-		if (status == null || status.isBlank()) {
-			status = "Ready";
-		}
-		graphics.text(font, this.fit(font, status, this.pw - 12), this.px + 6, y + 2, loading ? BLUE : DIM, false);
 	}
 
 	private void renderApiKeyModal(GuiGraphicsExtractor graphics, Font font, Screen screen, int mouseX, int mouseY, int accent) {

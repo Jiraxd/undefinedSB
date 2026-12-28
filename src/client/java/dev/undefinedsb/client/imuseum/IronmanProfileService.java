@@ -13,10 +13,12 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
@@ -49,6 +51,7 @@ public final class IronmanProfileService {
 	public static final IronmanProfileService INSTANCE = new IronmanProfileService();
 
 	private static final String PROFILES_URL = "https://api.hypixel.net/v2/skyblock/profiles?uuid=";
+	private static final String MUSEUM_URL = "https://api.hypixel.net/v2/skyblock/museum?profile=";
 	private static final String USER_AGENT = "undefinedSB/0.1.0 (Fabric)";
 	private static final long API_CACHE_MILLIS = 15_000L;
 	private static final int[] HOTM_XP = {0, 0, 3000, 9000, 25000, 60000, 100000, 150000, 210000, 290000, 400000};
@@ -167,7 +170,23 @@ public final class IronmanProfileService {
 	}
 
 	private MuseumSnapshot withStatus(MuseumSnapshot local, String status) {
-		return new MuseumSnapshot(local.ownedCounts(), local.collectionCounts(), local.slayerXpCounts(), local.hotmTier(), local.apiLoaded(), local.apiKeyConfigured(), local.coinsKnown(), local.coins(), local.updatedAt(), status);
+		return new MuseumSnapshot(local.ownedCounts(), local.collectionCounts(), local.slayerXpCounts(), local.hotmTier(), local.apiLoaded(), local.apiKeyConfigured(), local.coinsKnown(), local.coins(), local.updatedAt(), status, local.completedIds());
+	}
+
+	private static Set<String> computeCompleted(Map<String, Integer> owned, Set<String> donatedGroups) {
+		List<String> ownedIds = new ArrayList<>();
+
+		for (Map.Entry<String, Integer> entry : owned.entrySet()) {
+			if (entry.getValue() != null && entry.getValue() > 0) {
+				ownedIds.add(entry.getKey());
+			}
+		}
+
+		Set<String> completed = new HashSet<>();
+		completed.addAll(IronmanMuseumCatalog.MUSEUM.recipeAncestors(ownedIds));
+		completed.addAll(IronmanMuseumCatalog.ACCESSORIES.recipeAncestors(ownedIds));
+		completed.addAll(IronmanMuseumCatalog.MUSEUM.resolveDonatedGroups(donatedGroups));
+		return completed;
 	}
 
 	private MuseumSnapshot merge(MuseumSnapshot local, ApiData api, String status) {
@@ -192,7 +211,8 @@ public final class IronmanProfileService {
 				api.coinsKnown,
 				api.coins,
 				System.currentTimeMillis(),
-				status
+				status,
+				computeCompleted(owned, api.donatedGroups)
 		);
 	}
 
@@ -234,7 +254,7 @@ public final class IronmanProfileService {
 			status = "Local inventory + sack cache";
 		}
 
-		return new MuseumSnapshot(owned, Map.of(), Map.of(), -1, false, hasKey, false, 0.0D, System.currentTimeMillis(), status);
+		return new MuseumSnapshot(owned, Map.of(), Map.of(), -1, false, hasKey, false, 0.0D, System.currentTimeMillis(), status, computeCompleted(owned, Set.of()));
 	}
 
 	private void addLocalStack(ItemStack stack, Map<String, Integer> owned) {
@@ -332,7 +352,9 @@ public final class IronmanProfileService {
 					return FetchOutcome.error("Could not find your member data in the selected profile.");
 				}
 
+				String profileId = stringValue(profile, "profile_id", "");
 				ApiData data = parseMember(member);
+				data.donatedGroups = this.fetchMuseumGroups(profileId, compactUuid, apiKey);
 				data.status = "Hypixel profile synced";
 				return new FetchOutcome(data, null);
 			}
@@ -512,22 +534,6 @@ public final class IronmanProfileService {
 			}
 		}
 
-		JsonObject museum = member.getAsJsonObject("museum");
-
-		if (museum != null) {
-			JsonObject donatedItems = museum.getAsJsonObject("items");
-
-			if (donatedItems != null) {
-				for (Map.Entry<String, JsonElement> entry : donatedItems.entrySet()) {
-					String id = IronmanMuseumCatalog.resolveId(entry.getKey());
-
-					if (id != null) {
-						owned.putIfAbsent(id, 1);
-					}
-				}
-			}
-		}
-
 		Map<String, Integer> collection = new LinkedHashMap<>();
 		JsonObject collectionObject = member.getAsJsonObject("collection");
 
@@ -596,6 +602,82 @@ public final class IronmanProfileService {
 		}
 
 		return new ApiData(owned, collection, slayerXp, hotmTier, coinsKnown, coins, inventoryIncluded);
+	}
+
+	private Set<String> fetchMuseumGroups(String profileId, String compactUuid, String apiKey) {
+		if (profileId == null || profileId.isBlank()) {
+			return Set.of();
+		}
+
+		try {
+			String encodedProfile = URLEncoder.encode(profileId, StandardCharsets.UTF_8);
+			HttpRequest request = HttpRequest.newBuilder(URI.create(MUSEUM_URL + encodedProfile))
+					.header("API-Key", apiKey)
+					.header("Accept", "application/json")
+					.header("User-Agent", USER_AGENT)
+					.timeout(Duration.ofSeconds(20))
+					.GET()
+					.build();
+			HttpResponse<String> response = this.httpClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+
+			if (response.statusCode() != 200) {
+				UndefinedSB.LOGGER.debug("Museum API returned HTTP {}", response.statusCode());
+				return Set.of();
+			}
+
+			JsonObject root = parseObject(response.body());
+
+			if (root == null) {
+				return Set.of();
+			}
+
+			JsonObject members = root.getAsJsonObject("members");
+
+			if (members == null) {
+				return Set.of();
+			}
+
+			JsonObject member = null;
+
+			for (Map.Entry<String, JsonElement> entry : members.entrySet()) {
+				if (entry.getKey().replace("-", "").equalsIgnoreCase(compactUuid) && entry.getValue() != null && entry.getValue().isJsonObject()) {
+					member = entry.getValue().getAsJsonObject();
+					break;
+				}
+			}
+
+			if (member == null) {
+				return Set.of();
+			}
+
+			JsonObject items = member.getAsJsonObject("items");
+
+			if (items == null) {
+				return Set.of();
+			}
+
+			Set<String> groups = new HashSet<>();
+
+			for (String key : items.keySet()) {
+				if (key != null && !key.isBlank()) {
+					groups.add(key);
+				}
+			}
+
+			return groups;
+		} catch (HttpTimeoutException e) {
+			UndefinedSB.LOGGER.debug("Museum API request timed out");
+			return Set.of();
+		} catch (IOException e) {
+			UndefinedSB.LOGGER.debug("Museum API request failed: {}", e.toString());
+			return Set.of();
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			return Set.of();
+		} catch (RuntimeException e) {
+			UndefinedSB.LOGGER.debug("Failed to read museum API response", e);
+			return Set.of();
+		}
 	}
 
 	private static boolean decodeEncoded(JsonElement element, Map<String, Integer> owned) {
@@ -727,6 +809,7 @@ public final class IronmanProfileService {
 		private final boolean coinsKnown;
 		private final double coins;
 		private final boolean inventoryIncluded;
+		private Set<String> donatedGroups = Set.of();
 		private String status = "";
 
 		private ApiData(Map<String, Integer> owned, Map<String, Integer> collection, Map<String, Integer> slayerXp, int hotmTier, boolean coinsKnown, double coins, boolean inventoryIncluded) {

@@ -2,20 +2,26 @@ package dev.undefinedsb.client.imuseum;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.common.collect.LinkedHashMultimap;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
+import com.mojang.authlib.properties.PropertyMap;
 
 import dev.undefinedsb.UndefinedSB;
 
@@ -38,6 +44,9 @@ public final class IronmanMuseumCatalog {
 	private final Map<String, ItemDef> items = new HashMap<>();
 	private final Map<String, String> idByName = new HashMap<>();
 	private final List<ItemDef> entries = new ArrayList<>();
+	private final Map<String, List<String>> groups = new HashMap<>();
+	private final Map<String, List<String>> previousGroups = new HashMap<>();
+	private final Map<String, List<String>> lowerTierItems = new HashMap<>();
 	private volatile boolean loaded;
 
 	private IronmanMuseumCatalog(String resource, String label) {
@@ -108,12 +117,97 @@ public final class IronmanMuseumCatalog {
 					}
 				}
 
+				JsonObject groupsObject = root.getAsJsonObject("groups");
+
+				if (groupsObject != null) {
+					for (Map.Entry<String, JsonElement> groupEntry : groupsObject.entrySet()) {
+						if (groupEntry.getValue() == null || !groupEntry.getValue().isJsonArray()) {
+							continue;
+						}
+
+						List<String> members = new ArrayList<>();
+
+						for (JsonElement member : groupEntry.getValue().getAsJsonArray()) {
+							if (member != null && member.isJsonPrimitive()) {
+								members.add(member.getAsString());
+							}
+						}
+
+						if (!members.isEmpty()) {
+							this.groups.put(groupEntry.getKey(), List.copyOf(members));
+						}
+					}
+				}
+
+				JsonObject upgradesObject = root.getAsJsonObject("upgrades");
+
+				if (upgradesObject != null) {
+					for (Map.Entry<String, JsonElement> upgradeEntry : upgradesObject.entrySet()) {
+						JsonElement higher = upgradeEntry.getValue();
+
+						if (higher != null && higher.isJsonPrimitive()) {
+							this.previousGroups.computeIfAbsent(higher.getAsString(), key -> new ArrayList<>()).add(upgradeEntry.getKey());
+						}
+					}
+				}
+
+				this.buildTierChains();
 				this.loaded = true;
 				UndefinedSB.LOGGER.info("Loaded {} Ironman {} entries and {} recipe items", this.entries.size(), this.label.toLowerCase(Locale.ROOT), this.items.size());
 			} catch (Exception e) {
 				UndefinedSB.LOGGER.error("Failed to load bundled Ironman {} catalog", this.label, e);
 			}
 		}
+	}
+
+	private static final String[] TIER_SUFFIXES = {"TALISMAN", "RING", "ARTIFACT", "SIGIL", "RELIC", "HEIRLOOM"};
+
+	private void buildTierChains() {
+		Map<String, List<ItemDef>> grouped = new HashMap<>();
+
+		for (ItemDef def : this.entries) {
+			int rank = tierSuffixRank(def.id);
+
+			if (rank < 0) {
+				continue;
+			}
+
+			int separator = def.id.lastIndexOf('_');
+			String prefix = separator > 0 ? def.id.substring(0, separator) : def.id;
+			grouped.computeIfAbsent(prefix, key -> new ArrayList<>()).add(def);
+		}
+
+		for (List<ItemDef> group : grouped.values()) {
+			if (group.size() < 2) {
+				continue;
+			}
+
+			group.sort((a, b) -> Integer.compare(tierSuffixRank(a.id), tierSuffixRank(b.id)));
+
+			for (int i = 1; i < group.size(); i++) {
+				int currentRank = tierSuffixRank(group.get(i).id);
+
+				for (int j = 0; j < i; j++) {
+					if (tierSuffixRank(group.get(j).id) < currentRank) {
+						this.lowerTierItems.computeIfAbsent(group.get(i).id, key -> new ArrayList<>()).add(group.get(j).id);
+					}
+				}
+			}
+		}
+	}
+
+	private static int tierSuffixRank(String id) {
+		if (id == null) {
+			return -1;
+		}
+
+		for (int i = 0; i < TIER_SUFFIXES.length; i++) {
+			if (id.endsWith("_" + TIER_SUFFIXES[i])) {
+				return i;
+			}
+		}
+
+		return -1;
 	}
 
 	public ItemDef item(String id) {
@@ -134,6 +228,86 @@ public final class IronmanMuseumCatalog {
 		}
 
 		return this.idByName.get(normalizeName(rawName));
+	}
+
+	public Set<String> recipeAncestors(Collection<String> seeds) {
+		Set<String> completed = new HashSet<>();
+		ArrayDeque<String> queue = new ArrayDeque<>();
+
+		for (String seed : seeds) {
+			ItemDef def = this.item(seed);
+
+			if (def != null && def.tracked && completed.add(seed)) {
+				queue.add(seed);
+			}
+		}
+
+		while (!queue.isEmpty()) {
+			String id = queue.poll();
+			ItemDef def = this.item(id);
+
+			if (def == null) {
+				continue;
+			}
+
+			List<String> lowerTiers = this.lowerTierItems.get(id);
+
+			if (lowerTiers != null) {
+				for (String lower : lowerTiers) {
+					if (completed.add(lower)) {
+						queue.add(lower);
+					}
+				}
+			}
+
+			if (def.recipe == null) {
+				continue;
+			}
+
+			for (Ingredient ingredient : def.recipe.ingredients()) {
+				ItemDef child = this.item(ingredient.id());
+
+				if (child != null && child.tracked && completed.add(child.id)) {
+					queue.add(child.id);
+				}
+			}
+		}
+
+		return completed;
+	}
+
+	public Set<String> resolveDonatedGroups(Collection<String> donatedGroups) {
+		Set<String> completed = new HashSet<>();
+		ArrayDeque<String> queue = new ArrayDeque<>(donatedGroups);
+		Set<String> seen = new HashSet<>();
+
+		while (!queue.isEmpty()) {
+			String group = queue.poll();
+
+			if (group == null || !seen.add(group)) {
+				continue;
+			}
+
+			List<String> members = this.groups.get(group);
+
+			if (members != null) {
+				completed.addAll(members);
+			} else {
+				ItemDef def = this.item(group);
+
+				if (def != null && def.tracked) {
+					completed.add(def.id);
+				}
+			}
+
+			List<String> lower = this.previousGroups.get(group);
+
+			if (lower != null) {
+				queue.addAll(lower);
+			}
+		}
+
+		return completed;
 	}
 
 	public static ItemDef findItem(String id) {
@@ -520,11 +694,16 @@ public final class IronmanMuseumCatalog {
 			stack.set(DataComponents.CUSTOM_NAME, Component.literal(this.name).withStyle(style -> style.withColor(rarityLabelColor(this.tier))));
 
 			if (item == Items.PLAYER_HEAD && !this.texture.isEmpty()) {
-				GameProfile profile = new GameProfile(UUID.nameUUIDFromBytes(this.id.getBytes(StandardCharsets.UTF_8)), "MuseumItem");
 				Property property = this.signature.isEmpty()
 						? new Property("textures", this.texture)
 						: new Property("textures", this.texture, this.signature);
-				profile.properties().put("textures", property);
+				LinkedHashMultimap<String, Property> properties = LinkedHashMultimap.create();
+				properties.put("textures", property);
+				GameProfile profile = new GameProfile(
+						UUID.nameUUIDFromBytes(this.id.getBytes(StandardCharsets.UTF_8)),
+						"MuseumItem",
+						new PropertyMap(properties)
+				);
 				stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(profile));
 			}
 

@@ -62,6 +62,10 @@ public final class IronmanMuseumScreen extends Screen {
 	private int rightY;
 	private int rightW;
 	private int rightH;
+	private int areaX;
+	private int areaY;
+	private int areaW;
+	private int areaH;
 	private int filterY;
 	private int listTop;
 	private int listBottom;
@@ -137,8 +141,12 @@ public final class IronmanMuseumScreen extends Screen {
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		graphics.fillGradient(0, 0, this.width, this.height, 0xFF060A11, 0xFF0E1727);
-		graphics.fillGradient(0, 0, this.width, 96, withAlpha(accent(), 0x24), 0x00000000);
+		if (this.feature.windowedScreen) {
+			graphics.fillGradient(0, 0, this.width, this.height, 0x99060A11, 0x990E1727);
+		} else {
+			graphics.fillGradient(0, 0, this.width, this.height, 0xFF060A11, 0xFF0E1727);
+			graphics.fillGradient(0, 0, this.width, 96, withAlpha(accent(), 0x24), 0x00000000);
+		}
 	}
 
 	@Override
@@ -147,16 +155,30 @@ public final class IronmanMuseumScreen extends Screen {
 		int accent = accent();
 		int gap = this.width < 600 ? 5 : 8;
 		int headerH = 36;
-		int bodyTop = headerH + gap;
-		int bodyH = Math.max(40, this.height - bodyTop);
 
-		this.leftX = 0;
+		if (this.feature.windowedScreen) {
+			this.areaW = Math.max(260, Math.min(this.width - 16, Math.round(this.width * 0.70F)));
+			this.areaH = Math.max(170, Math.min(this.height - 16, Math.round(this.height * 0.70F)));
+			this.areaX = (this.width - this.areaW) / 2;
+			this.areaY = (this.height - this.areaH) / 2;
+		} else {
+			this.areaX = 0;
+			this.areaY = 0;
+			this.areaW = this.width;
+			this.areaH = this.height;
+		}
+
+		int bodyTop = this.areaY + headerH + gap;
+		int bodyH = Math.max(40, this.areaH - headerH - gap);
+
+		this.leftX = this.areaX;
 		this.leftY = bodyTop;
-		this.leftW = clamp((int) (this.width * 0.44F), 200, 460);
+		int minLeft = this.feature.windowedScreen ? Math.min(200, Math.max(100, this.areaW / 3)) : 200;
+		this.leftW = clamp((int) (this.areaW * 0.44F), minLeft, 460);
 		this.leftH = bodyH;
-		this.rightX = this.leftW + gap;
+		this.rightX = this.leftX + this.leftW + gap;
 		this.rightY = bodyTop;
-		this.rightW = Math.max(24, this.width - this.rightX);
+		this.rightW = Math.max(24, this.areaX + this.areaW - this.rightX);
 		this.rightH = bodyH;
 		this.filterY = this.leftY + 7;
 		int filterRows = this.filterRowCount(this.leftW);
@@ -181,11 +203,13 @@ public final class IronmanMuseumScreen extends Screen {
 	}
 
 	private void renderHeader(GuiGraphicsExtractor graphics, int mouseX, int mouseY, List<Estimate> all, MuseumSnapshot snapshot, int accent) {
-		int y = 0;
+		int x = this.areaX;
+		int y = this.areaY;
+		int w = this.areaW;
 		int h = 36;
-		graphics.fill(0, y, this.width, y + h, PANEL_BG);
-		graphics.outline(0, y, this.width, h, withAlpha(accent, 0x66));
-		graphics.fill(0, y, this.width, y + 2, accent);
+		graphics.fill(x, y, x + w, y + h, PANEL_BG);
+		graphics.outline(x, y, w, h, withAlpha(accent, 0x66));
+		graphics.fill(x, y, x + w, y + 2, accent);
 		boolean loading = this.feature.service.isLoading();
 		boolean keyConfigured = !UndefinedSBConfig.PARTY_API_KEY.get().trim().isEmpty();
 		int btnY = y + 9;
@@ -194,24 +218,23 @@ public final class IronmanMuseumScreen extends Screen {
 		int closeW = this.font.width("Close") + 16;
 		int refreshW = Math.max(this.font.width("Refreshing..."), this.font.width("Refresh")) + 16;
 		int configW = this.font.width("Config") + 16;
-		String keyLabel = this.width < 560 ? "Key" : "API Key";
+		String keyLabel = w < 560 ? "Key" : "API Key";
 		int keyW = this.font.width(keyLabel) + 16;
-		int cursor = this.width - 10;
+		int cursor = x + w - 10;
 		cursor = this.drawHeaderButton(graphics, mouseX, mouseY, "Close", cursor - closeW, btnY, closeW, btnH, ZoneType.CLOSE, accent, false) - btnGap;
 		String refreshLabel = loading ? "Refreshing" + ".".repeat(1 + (int) ((System.currentTimeMillis() / 350L) % 3)) : "Refresh";
 		cursor = this.drawHeaderButton(graphics, mouseX, mouseY, refreshLabel, cursor - refreshW, btnY, refreshW, btnH, ZoneType.REFRESH, accent, true) - btnGap;
 		cursor = this.drawHeaderButton(graphics, mouseX, mouseY, "Config", cursor - configW, btnY, configW, btnH, ZoneType.CONFIG, accent, false) - btnGap;
 		cursor = this.drawHeaderButton(graphics, mouseX, mouseY, keyLabel, cursor - keyW, btnY, keyW, btnH, ZoneType.API_KEY, accent, !keyConfigured) - btnGap;
-		int titleX = 12;
+		int titleX = x + 12;
 		int available = Math.max(20, cursor - titleX - 8);
-		String title = this.width < 600 ? this.feature.shortTitle : this.feature.title;
+		String title = w < 600 ? this.feature.shortTitle : this.feature.title;
 		graphics.text(this.font, Component.literal(this.fit(title, available)).withStyle(ChatFormatting.BOLD), titleX, y + 7, accent, true);
 
 		long ready = all.stream().filter(estimate -> estimate.status == EstimateStatus.READY).count();
 		long owned = all.stream().filter(estimate -> estimate.status == EstimateStatus.OWNED).count();
-		String status = snapshot.status();
-		String subtitle = all.size() + " " + this.feature.itemPlural + " · " + ready + " ready · " + owned + " owned · " + status;
-		graphics.text(this.font, this.fit(subtitle, available), titleX, y + 20, loading ? BLUE : MUTED, false);
+		String subtitle = all.size() + " " + this.feature.itemPlural + " · " + ready + " ready · " + owned + " owned";
+		graphics.text(this.font, this.fit(subtitle, available), titleX, y + 20, MUTED, false);
 	}
 
 	private int drawHeaderButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY, String label, int x, int y, int w, int h, ZoneType type, int accent, boolean primary) {

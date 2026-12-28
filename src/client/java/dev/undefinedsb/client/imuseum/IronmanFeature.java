@@ -8,6 +8,7 @@ public final class IronmanFeature {
 	public final String title;
 	public final String shortTitle;
 	public final String itemPlural;
+	public final boolean windowedScreen;
 	public final String configCategory;
 	public final IronmanMuseumCatalog catalog;
 	public final IronmanEstimateService service;
@@ -21,6 +22,7 @@ public final class IronmanFeature {
 			String title,
 			String shortTitle,
 			String itemPlural,
+			boolean windowedScreen,
 			String configCategory,
 			IronmanMuseumCatalog catalog,
 			IronmanEstimateService service,
@@ -33,6 +35,7 @@ public final class IronmanFeature {
 		this.title = title;
 		this.shortTitle = shortTitle;
 		this.itemPlural = itemPlural;
+		this.windowedScreen = windowedScreen;
 		this.configCategory = configCategory;
 		this.catalog = catalog;
 		this.service = service;

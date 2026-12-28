@@ -50,7 +50,7 @@ public final class IronmanMuseumEstimator {
 			return null;
 		}
 
-		if (snapshot.owned(item.id) > 0) {
+		if (snapshot.owned(item.id) > 0 || snapshot.completed(item.id)) {
 			return this.ownedEstimate(item);
 		}
 
@@ -95,8 +95,8 @@ public final class IronmanMuseumEstimator {
 	}
 
 	private Estimate ownedEstimate(ItemDef item) {
-		List<BreakdownLine> lines = List.of(new BreakdownLine("Already owned in your inventory, storage or sacks", 0.0D, 0, "owned"));
-		return new Estimate(item, 0.0D, EstimateStatus.OWNED, "Owned", "Already owned", List.of(), List.of(), lines, false);
+		List<BreakdownLine> lines = List.of(new BreakdownLine("Already obtained, owned or donated", 0.0D, 0, "owned"));
+		return new Estimate(item, 0.0D, EstimateStatus.OWNED, "Owned", "Already obtained", List.of(), List.of(), lines, false);
 	}
 
 	private Estimate limitedEstimate(ItemDef item) {

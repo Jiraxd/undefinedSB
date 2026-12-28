@@ -8,8 +8,7 @@ public final class UndefinedSBConfig {
 	public static final String CATEGORY_VIEWMODEL = "Viewmodel";
 	public static final String CATEGORY_DUNGEONS = "Dungeons";
 	public static final String CATEGORY_PARTY = "Party Checker";
-	public static final String CATEGORY_IMUSEUM = "Ironman Museum";
-	public static final String CATEGORY_IACCESSORY = "Accessory Helper";
+	public static final String CATEGORY_IRONMAN_HELPERS = "Ironman Helpers";
 
 	public static final ColorOption UI_ACCENT_COLOR = new ColorOption(
 			"ui.accentColor",
@@ -389,23 +388,23 @@ public final class UndefinedSBConfig {
 			"imuseum.enabled",
 			"Enable Ironman Museum Helper",
 			"Rank museum donation items by approximate Ironman obtain time using your inventory/sacks, recipes, collection tiers and slayer levels. Uses the Hypixel API Key from Party Checker settings for sack, collection, slayer and inventory data.",
-			CATEGORY_IMUSEUM,
+			CATEGORY_IRONMAN_HELPERS,
 			true
 	);
 
 	public static final BooleanOption IMUSEUM_OPEN_ON_MUSEUM = new BooleanOption(
 			"imuseum.openOnMuseum",
-			"Open When Museum Opens",
+			"Museum: Open When Museum Opens",
 			"Automatically show the movable Ironman Museum Helper window to the left of the Museum window when you open your Museum. Use /undefinedsb imuseum for the fullscreen overlay.",
-			CATEGORY_IMUSEUM,
+			CATEGORY_IRONMAN_HELPERS,
 			true
 	);
 
 	public static final IntOption IMUSEUM_WINDOW_X = new IntOption(
 			"imuseum.windowX",
-			"Window X Position",
+			"Museum: Window X Position",
 			"Horizontal position of the movable Ironman Museum Helper window. -1 places it automatically to the left of the Museum window.",
-			CATEGORY_IMUSEUM,
+			CATEGORY_IRONMAN_HELPERS,
 			-1,
 			-1,
 			3840,
@@ -415,9 +414,9 @@ public final class UndefinedSBConfig {
 
 	public static final IntOption IMUSEUM_WINDOW_Y = new IntOption(
 			"imuseum.windowY",
-			"Window Y Position",
+			"Museum: Window Y Position",
 			"Vertical position of the movable Ironman Museum Helper window. -1 places it automatically aligned with the Museum window.",
-			CATEGORY_IMUSEUM,
+			CATEGORY_IRONMAN_HELPERS,
 			-1,
 			-1,
 			3840,
@@ -429,23 +428,23 @@ public final class UndefinedSBConfig {
 			"iaccessory.enabled",
 			"Enable Accessory Helper",
 			"Rank accessories by approximate Ironman obtain time using your inventory/sacks, recipes, collection tiers and slayer levels. Separate from the Museum helper.",
-			CATEGORY_IACCESSORY,
+			CATEGORY_IRONMAN_HELPERS,
 			true
 	);
 
 	public static final BooleanOption IACCESSORY_OPEN_ON_BAG = new BooleanOption(
 			"iaccessory.openOnAccessoryBag",
-			"Open When Accessory Bag Opens",
+			"Accessory: Open When Bag Opens",
 			"Automatically show the movable Accessory Helper window to the left of the Accessory Bag window when you open it. Use /undefinedsb iaccessories for the fullscreen overlay.",
-			CATEGORY_IACCESSORY,
+			CATEGORY_IRONMAN_HELPERS,
 			true
 	);
 
 	public static final IntOption IACCESSORY_WINDOW_X = new IntOption(
 			"iaccessory.windowX",
-			"Window X Position",
+			"Accessory: Window X Position",
 			"Horizontal position of the movable Accessory Helper window. -1 places it automatically to the left of the Accessory Bag window.",
-			CATEGORY_IACCESSORY,
+			CATEGORY_IRONMAN_HELPERS,
 			-1,
 			-1,
 			3840,
@@ -455,9 +454,9 @@ public final class UndefinedSBConfig {
 
 	public static final IntOption IACCESSORY_WINDOW_Y = new IntOption(
 			"iaccessory.windowY",
-			"Window Y Position",
+			"Accessory: Window Y Position",
 			"Vertical position of the movable Accessory Helper window. -1 places it automatically aligned with the Accessory Bag window.",
-			CATEGORY_IACCESSORY,
+			CATEGORY_IRONMAN_HELPERS,
 			-1,
 			-1,
 			3840,

@@ -34,12 +34,13 @@ Requirements and building instructions are [below](#requirements). This reposito
 ### Ironman Helper Features:
 - **Ironman Museum Helper**
     - Ranks **museum donation items only** (weapons, armor, tools, etc.) by approximate time to obtain on Ironman; accessories are handled by the separate Accessory Helper
-    - Opens as a movable window to the left of the Museum window when you open your Museum (toggle in **Ironman Museum** config); drag its header to reposition it
+    - Syncs your Hypixel Museum donations (including items taken back out and lower tiers covered by donated upgrades), so donated items are marked obtained
+    - Opens as a movable window to the left of the Museum window when you open your Museum (toggle in **Ironman Helpers** config); drag its header to reposition it
     - `/undefinedsb imuseum` opens the fullscreen overlay version
 - **Accessory Helper** (separate feature)
-    - Ranks accessories by approximate time to obtain on Ironman
-    - Opens as a movable window to the left of the Accessory Bag window when you open it (toggle in **Accessory Helper** config); drag its header to reposition it
-    - `/undefinedsb iaccessories` opens the fullscreen overlay version
+    - Ranks accessories by approximate time to obtain on Ironman; owning a higher tier marks its lower upgrade tiers as already obtained
+    - Opens as a movable window to the left of the Accessory Bag window when you open it (toggle in **Ironman Helpers** config); drag its header to reposition it
+    - `/undefinedsb iaccessories` opens a centered window covering 70% of the screen with the game still visible behind it
 
 Both helpers share the same UI and estimator behavior:
     - Lists everything you can craft or buy right now first (`Ready now`), using your inventory, accessory bag, ender chest and sack contents

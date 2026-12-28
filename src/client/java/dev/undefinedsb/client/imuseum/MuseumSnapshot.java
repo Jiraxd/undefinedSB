@@ -1,6 +1,7 @@
 package dev.undefinedsb.client.imuseum;
 
 import java.util.Map;
+import java.util.Set;
 
 public final class MuseumSnapshot {
 	private final Map<String, Integer> owned;
@@ -13,6 +14,7 @@ public final class MuseumSnapshot {
 	private final double coins;
 	private final long updatedAt;
 	private final String status;
+	private final Set<String> completed;
 
 	public MuseumSnapshot(
 			Map<String, Integer> owned,
@@ -26,6 +28,22 @@ public final class MuseumSnapshot {
 			long updatedAt,
 			String status
 	) {
+		this(owned, collection, slayerXp, hotmTier, apiLoaded, apiKeyConfigured, coinsKnown, coins, updatedAt, status, Set.of());
+	}
+
+	public MuseumSnapshot(
+			Map<String, Integer> owned,
+			Map<String, Integer> collection,
+			Map<String, Integer> slayerXp,
+			int hotmTier,
+			boolean apiLoaded,
+			boolean apiKeyConfigured,
+			boolean coinsKnown,
+			double coins,
+			long updatedAt,
+			String status,
+			Set<String> completed
+	) {
 		this.owned = Map.copyOf(owned);
 		this.collection = Map.copyOf(collection);
 		this.slayerXp = Map.copyOf(slayerXp);
@@ -36,6 +54,7 @@ public final class MuseumSnapshot {
 		this.coins = coins;
 		this.updatedAt = updatedAt;
 		this.status = status == null ? "" : status;
+		this.completed = Set.copyOf(completed);
 	}
 
 	public static MuseumSnapshot empty() {
@@ -92,5 +111,13 @@ public final class MuseumSnapshot {
 
 	public String status() {
 		return this.status;
+	}
+
+	public boolean completed(String id) {
+		return id != null && this.completed.contains(id);
+	}
+
+	public Set<String> completedIds() {
+		return this.completed;
 	}
 }
